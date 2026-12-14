@@ -2,7 +2,7 @@
 // Set APPS_SCRIPT_URL to your deployed Google Apps Script Web App URL (https://script.google.com/macros/s/.../exec)
 // Leave APPS_SCRIPT_URL empty ("") to run in offline/local demo mode using browser storage.
 window.OMKOI_CONFIG = {
-  APPS_SCRIPT_URL: "",
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxEcc9uNmxBP2Gst0zhvE3RSZJ64NtnFalqKGKHVPZjcHKTo-xf4BgSDqMyENmf0MZcNw/exec",
   SMARTFARM_URL: "https://org02.rbru.ac.th/public/omkoi-xaiot2027/smartfarm/index.php",
   SMARTFARM_ADMIN_URL: "https://org02.rbru.ac.th/public/omkoi-xaiot2027/smartfarm/admin.php",
 };

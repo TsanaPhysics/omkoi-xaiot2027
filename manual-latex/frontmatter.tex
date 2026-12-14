@@ -1,0 +1,224 @@
+% =========================================================================
+% 1. FULL-BLEED 3D PIXAR-GHIBLI COVER (jct-cover standard + 4 LEQS Speakers)
+% =========================================================================
+\thispagestyle{empty}
+\begingroup
+\XeTeXlinebreakskip = 0pt
+\begin{tikzpicture}[remember picture, overlay]
+  \begin{scope}
+    \clip (current page.south west) rectangle (current page.north east);
+    \node[anchor=center, inner sep=0pt] at (current page.center) {%
+      \includegraphics[width=\paperwidth, height=\paperheight]{figures/cover_art.jpg}%
+    };
+  \end{scope}
+
+  % Smooth transparent gradient scrims (using path fading, no opaque haze!)
+  \fill[sfNavy!95!black, opacity=0.84, path fading=south]
+    (current page.north west) rectangle ([yshift=-9.2cm]current page.north east);
+  \fill[sfNavy!95!black, opacity=0.90, path fading=north]
+    (current page.south west) rectangle ([yshift=6.2cm]current page.south east);
+
+  % Top Series Pill — Exact Official Project Name
+  \node[anchor=north, yshift=-0.85cm, fill=sfTeal!95!black, draw=sfAmber!90, line width=1pt,
+        rounded corners=10pt, inner xsep=10pt, inner ysep=4pt,
+        text=white, font=\bfseries\fontsize{8.2}{10}\selectfont]
+    at (current page.north)
+    {โครงการอัจฉริยะเกษตรประณีตในโรงเรียน (Science Technology Innovation : STI)};
+
+  % Exact Official Thai Main Title ON TOP (Dual-Layer Drop Shadow, cleanly wrapped into 3 balanced lines)
+  \node[anchor=north, yshift=-1.82cm, xshift=1.5pt, align=center, text width=15.6cm,
+        text=black!92, font=\bfseries\fontsize{16.8}{22.5}\selectfont]
+    at (current page.north)
+    {คู่มือปฏิบัติการประยุกต์ใช้อินเทอร์เน็ตของสรรพสิ่ง\\และปัญญาประดิษฐ์ (AIoT) ในสมาร์ทฟาร์ม\\เชื่อมโยงการตรวจวัดสิ่งแวดล้อมภายใต้การเปลี่ยนแปลงสภาพภูมิอากาศ (GLOBE xAIoT)};
+  \node[anchor=north, yshift=-1.77cm, align=center, text width=15.6cm,
+        text=white, font=\bfseries\fontsize{16.8}{22.5}\selectfont]
+    at (current page.north)
+    {คู่มือปฏิบัติการประยุกต์ใช้อินเทอร์เน็ตของสรรพสิ่ง\\และปัญญาประดิษฐ์ (AIoT) ในสมาร์ทฟาร์ม\\เชื่อมโยงการตรวจวัดสิ่งแวดล้อมภายใต้การเปลี่ยนแปลงสภาพภูมิอากาศ (GLOBE xAIoT)};
+
+  % Gold divider rule (clean clearance below 4-line Thai title)
+  \draw[sfAmber!95!yellow, line width=2pt]
+    ([xshift=-5.4cm, yshift=-6.18cm]current page.north) --
+    ([xshift=5.4cm, yshift=-6.18cm]current page.north);
+
+  % English Title BELOW Thai Title (Dual-Layer Drop Shadow)
+  \node[anchor=north, yshift=-6.50cm, xshift=1.2pt, align=center,
+        text=black!90, font=\bfseries\fontsize{12.8}{15.5}\selectfont]
+    at (current page.north) {SMART FARM AIoT \& GLOBE xAIoT WORKSHOP MANUAL};
+  \node[anchor=north, yshift=-6.45cm, align=center,
+        text=sfAmber!35!yellow!45!white, font=\bfseries\fontsize{12.8}{15.5}\selectfont]
+    at (current page.north) {SMART FARM AIoT \& GLOBE xAIoT WORKSHOP MANUAL};
+
+  % Bottom Metadata — Exact Official Venue, Date, 4 LEQS Speakers
+  \node[anchor=south, yshift=3.75cm, xshift=0.8pt, align=center, text width=15.6cm,
+        text=black!88, font=\bfseries\fontsize{9.2}{12.8}\selectfont]
+    at (current page.south)
+    {วันที่ ๓๑ มกราคม พ.ศ. ๒๕๗๐\\ณ ห้องศูนย์นวัตกรรมและเทคโนโลยีเพื่อการศึกษา โรงเรียนอมก๋อยวิทยาคม อำเภออมก๋อย จังหวัดเชียงใหม่};
+  \node[anchor=south, yshift=3.78cm, align=center, text width=15.6cm,
+        text=sfAmber!35!yellow!45!white, font=\bfseries\fontsize{9.2}{12.8}\selectfont]
+    at (current page.south)
+    {วันที่ ๓๑ มกราคม พ.ศ. ๒๕๗๐\\ณ ห้องศูนย์นวัตกรรมและเทคโนโลยีเพื่อการศึกษา โรงเรียนอมก๋อยวิทยาคม อำเภออมก๋อย จังหวัดเชียงใหม่};
+
+  \node[anchor=south, yshift=2.12cm, xshift=1pt, align=center,
+        text=black!90, font=\bfseries\fontsize{11.4}{16}\selectfont]
+    at (current page.south)
+    {ผศ.อรรถกร คำฉัตร \quad • \quad ผศ.ดร.ชีวะ ทัศนา\\ผศ.ดร.ณมนรัก คำฉัตร \quad • \quad ผศ.ดร.จิรภัทร จันทมาลี};
+  \node[anchor=south, yshift=2.16cm, align=center,
+        text=white, font=\bfseries\fontsize{11.4}{16}\selectfont]
+    at (current page.south)
+    {ผศ.อรรถกร คำฉัตร \quad • \quad ผศ.ดร.ชีวะ ทัศนา\\ผศ.ดร.ณมนรัก คำฉัตร \quad • \quad ผศ.ดร.จิรภัทร จันทมาลี};
+
+  \node[anchor=south, yshift=0.62cm, align=center,
+        text=white!95, font=\fontsize{9.0}{12.5}\selectfont]
+    at (current page.south)
+    {หน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS)\\คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี};
+\end{tikzpicture}
+\endgroup
+\null
+\clearpage
+
+% =========================================================================
+% 2. COPYRIGHT & NATIONAL LIBRARY CIP DATA
+% =========================================================================
+\thispagestyle{empty}
+\vspace*{\fill}
+
+\begin{center}
+\textbf{\large ข้อมูลทางบรรณานุกรมของสำนักหอสมุดแห่งชาติ}\\
+\textbf{National Library of Thailand Cataloging in Publication Data}
+\end{center}
+
+\vspace{0.2cm}
+\begin{tcolorbox}[colback=white, colframe=black, boxrule=0.8pt, arc=0pt, left=10pt, right=10pt, top=8pt, bottom=8pt]
+\small
+อรรถกร คำฉัตร.\\
+\hspace*{1.5em}\textbf{คู่มือปฏิบัติการเกษตรอัจฉริยะ GLOBE xAIoT} = Smart Farm AIoT and GLOBE Workshop Manual / อรรถกร คำฉัตร, ชีวะ ทัศนา, ณมนรัก คำฉัตร และ จิรภัทร จันทมาลี. -- พิมพ์ครั้งที่ 1. -- จันทบุรี คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี, 2570.\\
+\hspace*{1.5em}\pageref*{LastPage} หน้า ภาพประกอบ, แผนภูมิ, ตาราง ; 25 ซม. (มาตรฐาน Academic B5)
+
+\vspace{0.3cm}
+\hspace*{1.5em}1. เกษตรอัจฉริยะ -- คู่มือปฏิบัติการ. 2. อินเทอร์เน็ตของสรรพสิ่งทางการเกษตร. 3. การตรวจวัดสิ่งแวดล้อม GLOBE. I. ชีวะ ทัศนา, ผู้แต่งร่วม. II. ณมนรัก คำฉัตร, ผู้แต่งร่วม. III. จิรภัทร จันทมาลี, ผู้แต่งร่วม. IV. ชื่อเรื่อง.
+
+\vspace{0.3cm}
+\noindent\textbf{LC S494.5.D3} \hfill \textbf{Dewey 630.2085}\\
+\textbf{เอกสารประกอบการอบรมเชิงปฏิบัติการ โครงการอัจฉริยะเกษตรประณีตในโรงเรียน (STI)}\\
+สงวนลิขสิทธิ์ พ.ศ. 2570 หน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS) คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\begin{center}
+\footnotesize
+จัดทำสำหรับโครงการอบรมเชิงปฏิบัติการ ณ โรงเรียนอมก๋อยวิทยาคม อำเภออมก๋อย จังหวัดเชียงใหม่\\
+วันอาทิตย์ที่ 31 มกราคม พ.ศ. 2570 จำนวนผู้เข้าร่วมอบรม 40 คน (แบ่ง 2 กลุ่ม ๆ ละ 20 คน)
+\end{center}
+\clearpage
+
+% =========================================================================
+% 3. PREFACE (คำนำ)
+% =========================================================================
+\chapter*{คำนำ}
+\addcontentsline{toc}{chapter}{คำนำ}
+
+การเปลี่ยนแปลงสภาพภูมิอากาศในพื้นที่สูงของภาคเหนือ โดยเฉพาะอำเภออมก๋อย จังหวัดเชียงใหม่ ซึ่งมีอุณหภูมิกลางวันและกลางคืนแตกต่างกันสูง มีหมอกและความชื้นสัมพัทธ์ผันผวนตามฤดูกาล ส่งผลโดยตรงต่อสรีรวิทยาการคายน้ำของพืช อัตราการสังเคราะห์แสง และความเสี่ยงต่อการระบาดของโรคเชื้อราในโรงเรือนเพาะปลูก การเตรียมความพร้อมให้เยาวชนระดับมัธยมศึกษาสามารถประยุกต์ใช้ความรู้ทางฟิสิกส์เกษตรดิจิทัล อินเทอร์เน็ตของสรรพสิ่ง (Internet of Things หรือ IoT) การตรวจวัดสิ่งแวดล้อมตามมาตรฐานโครงการ GLOBE และปัญญาประดิษฐ์ (Artificial Intelligence หรือ AI) จึงเป็นรากฐานสำคัญในการพัฒนาเกษตรประณีตของชุมชนอย่างยั่งยืน
+
+คู่มือปฏิบัติการฉบับนี้จัดทำขึ้นสำหรับโครงการอบรมเชิงปฏิบัติการการประยุกต์ใช้อินเทอร์เน็ตของสรรพสิ่งและปัญญาประดิษฐ์ (AIoT) ในสมาร์ทฟาร์ม เชื่อมโยงการตรวจวัดสิ่งแวดล้อมภายใต้การเปลี่ยนแปลงสภาพภูมิอากาศ (GLOBE xAIoT) ภายใต้โครงการอัจฉริยะเกษตรประณีตในโรงเรียน (Science Technology Innovation หรือ STI) ณ โรงเรียนอมก๋อยวิทยาคม ในวันอาทิตย์ที่ 31 มกราคม พ.ศ. 2570 โดยคณะวิทยากรจากหน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (Local Environmental Quality Service หรือ LEQS) คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี
+
+การออกแบบกระบวนการเรียนรู้ในคู่มือเล่มนี้บูรณาการกรอบการจัดการเรียนรู้เชิงรุก \textbf{ชัยพฤกษ์โมเดล (RBRU Chaiyapruek Model)} ซึ่งผสานรูปแบบการเรียนรู้ทั้งภาคบรรยายและภาคปฏิบัติอย่างเป็นระบบ ได้แก่ รูปแบบ PPP+P สำหรับความปลอดภัยทางไฟฟ้าและการติดตั้ง รูปแบบแคะ คิด ค้น คาย ครบ และ Infinity Knowledge สำหรับการตรวจวัดสิ่งแวดล้อม GLOBE รูปแบบ KDA Model สำหรับการฝึกควบคุมระบบน้ำและช่วงเผื่อ (Hysteresis) และรูปแบบ PC 5P 1C ผสาน 5B Model สำหรับการวิเคราะห์ข้อมูลด้วย AI และการออกแบบโครงงานของนักเรียน
+
+คณะผู้จัดทำหวังเป็นอย่างยิ่งว่า คู่มือปฏิบัติการฉบับนี้จะช่วยให้นักเรียน ครูผู้สอน และผู้สนใจสามารถเรียนรู้จากหลักการทางฟิสิกส์เชิงลึกไปสู่การปฏิบัติจริงในโรงเรือนได้อย่างปลอดภัย แม่นยำ และต่อยอดเป็นนวัตกรรมเกษตรประณีตเพื่อท้องถิ่นได้อย่างเป็นรูปธรรม
+
+\vspace{1.0cm}
+\begin{flushright}
+\textbf{คณะวิทยากรหน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS)}\\
+ผศ.อรรถกร คำฉัตร \quad ผศ.ดร.ชีวะ ทัศนา\\
+ผศ.ดร.ณมนรัก คำฉัตร \quad ผศ.ดร.จิรภัทร จันทมาลี\\
+คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี\\
+มกราคม พ.ศ. 2570
+\end{flushright}
+\clearpage
+
+% =========================================================================
+% 4. WORKSHOP PLAN & CHAIYAPRUEK MODEL MAPPING
+% =========================================================================
+\chapter*{แผนการจัดการอบรมและกรอบชัยพฤกษ์โมเดล}
+\addcontentsline{toc}{chapter}{แผนการจัดการอบรมและกรอบชัยพฤกษ์โมเดล}
+
+การอบรมเชิงปฏิบัติการจัดขึ้นตลอดวัน (เวลา 08.00--16.00 น.) สำหรับนักเรียนโรงเรียนอมก๋อยวิทยาคมจำนวน 40 คน แบ่งเป็น 2 กลุ่ม กลุ่มละ 20 คน เพื่อหมุนเวียนเรียนรู้ครบทั้ง 4 ฐานปฏิบัติการ โดยบูรณาการกรอบการจัดการเรียนรู้เชิงรุกชัยพฤกษ์โมเดล (RBRU Chaiyapruek Model) ควบคู่ระบบเว็บพอร์ทัลอบรม \texttt{omkoi-xaiot2027} ที่ใช้รหัสประจำตัวและรหัส PIN 4 หลักเชื่อมโยงการทดสอบก่อนเรียน การฝึกปฏิบัติ การทดสอบหลังเรียน การประเมินความพึงพอใจ และการออกเกียรติบัตรดิจิทัลพร้อมคิวอาร์โค้ดตรวจสอบย้อนหลังโดยอัตโนมัติ
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.9cm and 1.1cm,
+    box/.style={rectangle, rounded corners=6pt, draw=sfNavy, thick, fill=agriGrayBox,
+                text width=3.1cm, align=center, font=\footnotesize\bfseries, inner sep=6pt},
+    hub/.style={circle, draw=cpGold, very thick, fill=cpCream,
+                text width=2.4cm, align=center, font=\footnotesize\bfseries, inner sep=4pt},
+    arr/.style={-{Stealth[length=2.4mm]}, thick, color=agriGreen}
+]
+    \node[hub] (center) {ชัยพฤกษ์โมเดล\\GLOBE xAIoT\\อมก๋อย 2570};
+    \node[box, above left=0.8cm and 1.2cm of center] (s1) {ฐานที่ 1 ติดตั้ง \& ไฟฟ้า\\PPP+P Model\\สื่อสารสองทาง};
+    \node[box, above right=0.8cm and 1.2cm of center] (s2) {ฐานที่ 2 GLOBE\\แคะ คิด ค้น คาย ครบ\\+ IK Model};
+    \node[box, below left=0.8cm and 1.2cm of center] (s3) {ฐานที่ 3 ระบบน้ำ\\KDA Model\\Know--Drills--Action};
+    \node[box, below right=0.8cm and 1.2cm of center] (s4) {ฐานที่ 4 AIoT\\PC 5P 1C + 5B\\โครงงานชุมชน};
+
+    \draw[arr] (s1) -- (center);
+    \draw[arr] (s2) -- (center);
+    \draw[arr] (s3) -- (center);
+    \draw[arr] (s4) -- (center);
+    \draw[arr, dashed, color=cpGold] (s1) to[bend left=14] (s2);
+    \draw[arr, dashed, color=cpGold] (s2) to[bend left=14] (s4);
+    \draw[arr, dashed, color=cpGold] (s4) to[bend left=14] (s3);
+    \draw[arr, dashed, color=cpGold] (s3) to[bend left=14] (s1);
+\end{tikzpicture}
+\caption{วงจรการบูรณาการชัยพฤกษ์โมเดลทั้ง 4 ฐานปฏิบัติการสำหรับโรงเรียนอมก๋อยวิทยาคม}
+\label{fig:chaiyapruek_cycle}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{ตารางจับคู่ฐานปฏิบัติการ วิทยากรประจำฐาน และรูปแบบการสอนตามกรอบชัยพฤกษ์โมเดล}
+\label{tab:station_mapping}
+\small
+\begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.3cm}}
+\toprule
+\textbf{ฐาน} & \textbf{หัวข้อปฏิบัติการและผลลัพธ์การเรียนรู้ (CLOs)} & \textbf{รูปแบบชัยพฤกษ์โมเดล} & \textbf{คณะวิทยากร} \\
+\midrule
+1 & ส่วนประกอบ การติดตั้งระบบสมาร์ทฟาร์ม การตรวจเช็กบอร์ด HandySense และความปลอดภัยไฟฟ้า AC 220V & PPP+P และการสื่อสารสองทาง & ผศ.อรรถกร คำฉัตร\\ & & & ผศ.ดร.ชีวะ ทัศนา \\
+\midrule
+2 & การตรวจวัดสิ่งแวดล้อมตามแนวทาง GLOBE การคำนวณค่า VPD และความแม่นยำในการวัดบนพื้นที่สูง & แคะ คิด ค้น คาย ครบ และ IK Model & ผศ.ดร.ณมนรัก คำฉัตร\\ & & & ผศ.ดร.จิรภัทร จันทมาลี \\
+\midrule
+3 & การควบคุมสภาพแวดล้อม วาล์วไฟฟ้า BV2012-32 และตรรกะช่วงเผื่อ (Hysteresis) ป้องกันปั๊มเสียหาย & KDA Model (Know--Drills--Action) & ผศ.อรรถกร คำฉัตร\\ & & & ผศ.ดร.ณมนรัก คำฉัตร \\
+\midrule
+4 & GLOBE xAIoT จากเซนเซอร์สู่แดชบอร์ด วิเคราะห์ด้วย AI และออกแบบโครงงานเกษตรประณีต & PC 5P 1C และ 5B Model & ผศ.ดร.ชีวะ ทัศนา\\ & & & ผศ.ดร.จิรภัทร จันทมาลี \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{กำหนดการอบรมเชิงปฏิบัติการวันอาทิตย์ที่ 31 มกราคม พ.ศ. 2570 ณ โรงเรียนอมก๋อยวิทยาคม}
+\label{tab:schedule}
+\small
+\begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{เวลา} & \textbf{กิจกรรม} & \textbf{รายละเอียดการหมุนเวียนกลุ่ม (40 คน)} \\
+\midrule
+08.00--08.30 & ลงทะเบียนและ Pre-test & ยืนยันรหัสประจำตัวและ PIN 4 หลัก ทำแบบทดสอบก่อนเรียน 10 ข้อ \\
+08.30--09.00 & พิธีเปิดและแบ่งกลุ่ม & แบ่งนักเรียน 40 คน ออกเป็นกลุ่มที่ 1 และกลุ่มที่ 2 (กลุ่มละ 20 คน) \\
+09.00--10.30 & ปฏิบัติการเช้า รอบที่ 1 & กลุ่มที่ 1 เข้าฐานที่ 1 \quad กลุ่มที่ 2 เข้าฐานที่ 2 \\
+10.30--12.00 & ปฏิบัติการเช้า รอบที่ 2 & สลับฐาน กลุ่มที่ 1 เข้าฐานที่ 2 \quad กลุ่มที่ 2 เข้าฐานที่ 1 \\
+12.00--13.00 & พักรับประทานอาหาร & พักรับประทานอาหารกลางวันและตรวจความพร้อมอุปกรณ์ภาคบ่าย \\
+13.00--14.30 & ปฏิบัติการบ่าย รอบที่ 1 & กลุ่มที่ 1 เข้าฐานที่ 3 \quad กลุ่มที่ 2 เข้าฐานที่ 4 \\
+14.30--16.00 & ปฏิบัติการบ่าย รอบที่ 2 & สลับฐาน กลุ่มที่ 1 เข้าฐานที่ 4 \quad กลุ่มที่ 2 เข้าฐานที่ 3 และทำ Post-test พร้อมรับเกียรติบัตร \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\clearpage
+
+% =========================================================================
+% 5. TABLE OF CONTENTS, LIST OF FIGURES, LIST OF TABLES
+% =========================================================================
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage

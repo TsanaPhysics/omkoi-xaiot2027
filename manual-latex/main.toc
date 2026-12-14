@@ -1,0 +1,27 @@
+\xpg@aux {}{thai}
+\contentsline {chapter}{คำนำ}{iii}{chapter*.1}%
+\contentsline {chapter}{แผนการจัดการอบรมและกรอบชัยพฤกษ์โมเดล}{v}{chapter*.2}%
+\contentsline {chapter}{\numberline {1}ส่วนประกอบ การติดตั้งระบบสมาร์ทฟาร์ม และความปลอดภัยไฟฟ้า}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}โครงสร้างทางวิศวกรรมของระบบสมาร์ทฟาร์มในโรงเรือน}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}ฟิสิกส์พื้นฐานของไฟฟ้ากำลังและความปลอดภัยในโรงเรือน}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}กิจกรรมปฏิบัติการตามรูปแบบ PPP+P และการตรวจระบบเดิม}{4}{section.1.3}%
+\contentsline {section}{\numberline {1.4}คำถามท้ายบทที่ 1 (3 ระดับตาม Bloom's Taxonomy)}{4}{section.1.4}%
+\contentsline {chapter}{\numberline {2}การตรวจวัดสิ่งแวดล้อมตามแนวทาง GLOBE ภายใต้การเปลี่ยนแปลงสภาพภูมิอากาศ}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}ภูมิอากาศพื้นที่สูงอำเภออมก๋อยและมาตรฐานการตรวจวัด GLOBE}{5}{section.2.1}%
+\contentsline {section}{\numberline {2.2}ฟิสิกส์ของความดันไอบกพร่อง (VPD) และสรีรวิทยาพืช}{6}{section.2.2}%
+\contentsline {section}{\numberline {2.3}การประเมินความถูกต้องของเครื่องมือวัดและงานวิจัยร่วมสมัย}{7}{section.2.3}%
+\contentsline {section}{\numberline {2.4}คำถามท้ายบทที่ 2 (3 ระดับตาม Bloom's Taxonomy)}{8}{section.2.4}%
+\contentsline {chapter}{\numberline {3}การควบคุมสภาพแวดล้อมและระบบน้ำอัตโนมัติในโรงเรือน}{9}{chapter.3}%
+\contentsline {section}{\numberline {3.1}ตรรกะการควบคุมแบบมีช่วงเผื่อ (Hysteresis Control)}{9}{section.3.1}%
+\contentsline {section}{\numberline {3.2}การประสานงานระหว่างปั๊มน้ำหลักและวาล์วไฟฟ้า BV2012-32}{10}{section.3.2}%
+\contentsline {section}{\numberline {3.3}คำถามท้ายบทที่ 3 (3 ระดับตาม Bloom's Taxonomy)}{11}{section.3.3}%
+\contentsline {chapter}{\numberline {4}GLOBE xAIoT จากข้อมูลเซนเซอร์สู่แดชบอร์ดและปัญญาประดิษฐ์}{13}{chapter.4}%
+\contentsline {section}{\numberline {4.1}สถาปัตยกรรมเส้นทางข้อมูล (GLOBE xAIoT Data Pipeline)}{13}{section.4.1}%
+\contentsline {section}{\numberline {4.2}เหตุใด AI จึงไม่ควรเปิดปั๊มรดน้ำกำลังสูงเองโดยลำพัง}{14}{section.4.2}%
+\contentsline {section}{\numberline {4.3}ตัวอย่างโครงสร้างข้อมูล JSON สำหรับส่งค่าเซนเซอร์จาก ESP32}{14}{section.4.3}%
+\contentsline {section}{\numberline {4.4}การประเมินผลสัมฤทธิ์ทางการเรียนรู้ด้วยค่า Normalized Gain}{15}{section.4.4}%
+\contentsline {section}{\numberline {4.5}คำถามท้ายบทที่ 4 (3 ระดับตาม Bloom's Taxonomy)}{16}{section.4.5}%
+\contentsline {chapter}{คู่มือการใช้งานระบบเว็บพอร์ทัลอบรมและรหัส PIN 4 หลัก}{17}{appendix*.13}%
+\contentsline {chapter}{อภิธานศัพท์ (Glossary)}{18}{appendix*.14}%
+\contentsline {chapter}{เอกสารอ้างอิงและบรรณานุกรม}{19}{appendix*.15}%
+\contentsline {chapter}{ดัชนีคำค้นและศัพท์วิชาการ (Subject Index)}{20}{section*.16}%

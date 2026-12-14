@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="คู่มือประกอบการจัดกิจกรรม Omkoi STI Smart Farm xAIoT by LEQs SciRBRU รูปแบบบทเรียน MOOC อินเทอร์แอกทีฟ" />
+    <title>คู่มือประกอบการจัดกิจกรรม Omkoi STI Smart Farm xAIoT by LEQs SciRBRU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Thai:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        },
+        svg: { fontCache: 'global' }
+      };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" defer></script>
+  </head>
+  <body>
+    <header class="mooc-nav">
+      <div class="mooc-nav-inner">
+        <a class="mooc-brand" href="#top">
+          <span class="mooc-brand-badge">LEQs</span>
+          <span>
+            <strong>Omkoi STI Smart Farm xAIoT</strong>
+            <small>คู่มือการเรียนรู้ออนไลน์เชิงปฏิบัติการ · คณะวิทยาศาสตร์และเทคโนโลยี มรภ.รำไพพรรณี</small>
+          </span>
+        </a>
+        <nav class="mooc-links" aria-label="เมนูนำทางคู่มือ">
+          <a href="#chapters">บทเรียน 4 ฐาน</a>
+          <a href="#formulas">สมการฟิสิกส์เกษตร</a>
+          <a href="#mini-lab">ห้องปฏิบัติการจำลอง</a>
+          <a href="#leqs-team">ทีมวิทยากร</a>
+          <a class="btn-pdf-sm" href="../latex/Omkoi_STI_SmartFarm_xAIoT_Manual_LEQs_SciRBRU.pdf" target="_blank" rel="noopener">ดาวน์โหลด PDF</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="mooc-container">
+      <!-- 3D Animated SVG Cover Banner (760 x 220, 60 FPS CSS @keyframes) -->
+      <section class="hero-panel">
+        <div class="cover-svg-wrapper">
+          <svg class="cover-svg-anim" viewBox="0 0 760 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ภาพปกเวกเตอร์สามมิติเคลื่อนไหว Omkoi STI Smart Farm xAIoT">
+            <defs>
+              <linearGradient id="bgSpace" x1="0" y1="0" x2="760" y2="220" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#050b18" />
+                <stop offset="50%" stop-color="#0a1f2e" />
+                <stop offset="100%" stop-color="#07221d" />
+              </linearGradient>
+              <radialGradient id="coreGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.85" />
+                <stop offset="55%" stop-color="#10b981" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="cyanBeam" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#00f0ff" />
+                <stop offset="100%" stop-color="#34d399" />
+              </linearGradient>
+            </defs>
+
+            <rect width="760" height="220" rx="18" fill="url(#bgSpace)" />
+
+            <!-- 3D Perspective Grid Floor -->
+            <g stroke="#00f0ff" stroke-opacity="0.16" stroke-width="1">
+              <line x1="0" y1="158" x2="760" y2="158" />
+              <line x1="0" y1="176" x2="760" y2="176" />
+              <line x1="0" y1="198" x2="760" y2="198" />
+              <line x1="380" y1="115" x2="40" y2="220" />
+              <line x1="380" y1="115" x2="190" y2="220" />
+              <line x1="380" y1="115" x2="320" y2="220" />
+              <line x1="380" y1="115" x2="440" y2="220" />
+              <line x1="380" y1="115" x2="570" y2="220" />
+              <line x1="380" y1="115" x2="720" y2="220" />
+            </g>
+
+            <!-- Left Silhouette: Omkoi Precision Greenhouse -->
+            <g transform="translate(36, 62)">
+              <path d="M12 96 L12 42 Q64 4 116 42 L116 96 Z" fill="#0f2d2b" stroke="#34d399" stroke-width="2" />
+              <path d="M12 52 L116 52 M46 22 L46 96 M82 22 L82 96" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2" />
+              <circle cx="64" cy="44" r="6" fill="#00f0ff" class="anim-pulse" />
+              <text x="64" y="114" fill="#a7f3d0" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">OMKOI-GH01</text>
+            </g>
+
+            <!-- Right Silhouette: Highland Arabica Coffee & LoRaWAN Tower -->
+            <g transform="translate(598, 56)">
+              <path d="M0 102 Q36 62 72 86 Q102 52 134 102 Z" fill="#0d2a24" stroke="#10b981" stroke-width="1.8" />
+              <line x1="94" y1="74" x2="94" y2="26" stroke="#c084fc" stroke-width="2.2" />
+              <circle cx="94" cy="24" r="4.5" fill="#c084fc" class="anim-pulse" />
+              <path d="M82 18 Q94 8 106 18" stroke="#c084fc" stroke-width="1.5" stroke-linecap="round" class="anim-pulse" />
+              <path d="M74 12 Q94 -2 114 12" stroke="#c084fc" stroke-opacity="0.6" stroke-width="1.3" stroke-linecap="round" class="anim-pulse" />
+              <text x="68" y="120" fill="#e9d5ff" font-size="11" font-family="JetBrains Mono, monospace" text-anchor="middle">OMKOI-CF01 LoRaWAN</text>
+            </g>
+
+            <!-- Flowing Telemetry Paths -->
+            <path d="M156 108 C230 108 260 72 336 104" stroke="url(#cyanBeam)" stroke-width="2.4" stroke-dasharray="7 5" class="anim-ray" />
+            <path d="M604 108 C530 108 500 72 424 104" stroke="#c084fc" stroke-width="2.4" stroke-dasharray="7 5" class="anim-ray" />
+            <path d="M156 132 C240 156 270 144 336 118" stroke="#facc15" stroke-width="1.8" stroke-dasharray="5 5" class="anim-ray" />
+
+            <!-- Center Pulsing AIoT Core -->
+            <g transform="translate(380, 108)">
+              <circle r="56" fill="url(#coreGlow)" class="anim-pulse" />
+              <circle r="38" stroke="#00f0ff" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="8 6" class="anim-spin-slow" />
+              <circle r="26" fill="#071525" stroke="#34d399" stroke-width="2.2" />
+              <text x="0" y="-2" fill="#facc15" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle">xAIoT</text>
+              <text x="0" y="13" fill="#a7f3d0" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="middle">GLOBE 2027</text>
+            </g>
+
+            <!-- Key Formula Badges -->
+            <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">
+              <rect x="196" y="22" width="128" height="24" rx="12" fill="#0b172a" stroke="#00f0ff" stroke-opacity="0.5" />
+              <text x="260" y="38" fill="#facc15" text-anchor="middle">VPD = SVP(1-RH)</text>
+
+              <rect x="436" y="22" width="136" height="24" rx="12" fill="#0b172a" stroke="#34d399" stroke-opacity="0.5" />
+              <text x="504" y="38" fill="#6ee7b7" text-anchor="middle">Nernst pH · 25s</text>
+
+              <rect x="294" y="182" width="172" height="24" rx="12" fill="#0b172a" stroke="#c084fc" stroke-opacity="0.55" />
+              <text x="380" y="198" fill="#e9d5ff" text-anchor="middle">LoRaWAN · Edge AI</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-book-row">
+          <figure class="book-cover-frame">
+            <img src="../../assets/images/omkoi_cover_art.jpg" alt="หน้าปกคู่มือประกอบการจัดกิจกรรม Omkoi STI Smart Farm xAIoT โดยทีมวิทยากร LEQS SciRBRU ทั้ง 6 ท่าน" loading="eager" />
+            <figcaption>หน้าปกฉบับพิมพ์ Academic B5 · ทีมวิทยากร LEQS SciRBRU ทั้ง 6 ท่าน</figcaption>
+          </figure>
+          <div class="hero-copy">
+            <span class="hero-kicker">โรงเรียนอมก๋อยวิทยาคม · วันที่ 31 มกราคม พ.ศ. 2570 · หน่วย LEQS มรภ.รำไพพรรณี</span>
+            <h1>คู่มือประกอบการจัดกิจกรรม Omkoi STI Smart Farm xAIoT by LEQs SciRBRU</h1>
+            <p>สื่อการเรียนรู้เชิงปฏิบัติการแบบอินเทอร์แอกทีฟ ครบทั้ง 4 ฐานปฏิบัติการ สมการฟิสิกส์เกษตร ห้องปฏิบัติการจำลอง VPD และความเสี่ยงโรคราสนิมกาแฟ พร้อมลิงก์ตรงสู่ระบบควบคุมฟาร์มจริงและคู่มือฉบับพิมพ์ B5 ความยาว 26 หน้า</p>
+            <div class="hero-cta">
+              <a class="btn-mooc-primary" href="../latex/Omkoi_STI_SmartFarm_xAIoT_Manual_LEQs_SciRBRU.pdf" target="_blank" rel="noopener">ดาวน์โหลดคู่มือฉบับ PDF (Academic B5) ↓</a>
+              <a class="btn-mooc-ghost" href="../../smartfarm/index.php">เปิดระบบ Smart Farm จริง →</a>
+              <a class="btn-mooc-ghost" href="../../index.php">กลับหน้าหลักเว็บอบรม</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Interactive 3D Topic Cards Grid -->
+      <section id="chapters" class="mooc-section">
+        <div class="section-head">
+          <span class="kicker">โครงสร้างบทเรียน 4 ฐานปฏิบัติการ</span>
+          <h2>สารบัญบทเรียนและห้องปฏิบัติการออนไลน์</h2>
+          <p>เลือกบทเรียนเพื่อศึกษาแนวคิดหลักและเข้าสู่เครื่องมือปฏิบัติการจริงในแต่ละฐาน</p>
+        </div>
+
+        <div class="topics-grid-3d">
+          <article class="topic-card-3d">
+            <div class="card-top-header">
+              <div class="card-icon-3d" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M8 38V20L24 9L40 20V38H8Z" stroke="#00f0ff" stroke-width="2.4" fill="#0d2b38"/><path d="M18 38V26H30V38" stroke="#34d399" stroke-width="2.2"/><circle cx="24" cy="18" r="3" fill="#facc15"/></svg>
+              </div>
+              <span class="topic-badge">บทที่ 1</span>
+            </div>
+            <h3 class="topic-title">บทที่ 1 ภาพรวมโครงการและระบบสมาร์ทฟาร์มในโรงเรือน</h3>
+            <div class="formula-badge">AC 220V Safety · 12 Devices</div>
+            <p class="topic-summary">กำหนดการอบรม 4 ฐาน สถาปัตยกรรมโรงเรือนอัจฉริยะ การตรวจทดสอบตู้ควบคุมปั๊มน้ำและวาล์ว BV2012-32 ของโรงเรียนอย่างปลอดภัย</p>
+            <div class="card-links">
+              <a class="btn-enter-lesson" href="../../pages/assembly.php"><span>เข้าสู่คู่มือฐานกิจกรรม</span><span class="arrow-icon">→</span></a>
+              <a class="btn-sub-link" href="../../pages/diagnostics.php">ตรวจทดสอบระบบเดิม HandySense ↗</a>
+            </div>
+          </article>
+
+          <article class="topic-card-3d">
+            <div class="card-top-header">
+              <div class="card-icon-3d" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="#34d399" stroke-width="2.4" fill="#0b2c25"/><path d="M14 24H34M24 9C29 14 29 34 24 39M24 9C19 14 19 34 24 39" stroke="#00f0ff" stroke-width="1.8"/></svg>
+              </div>
+              <span class="topic-badge">บทที่ 2</span>
+            </div>
+            <h3 class="topic-title">บทที่ 2 การตรวจวัดสิ่งแวดล้อมตามแนวทาง GLOBE และฟิสิกส์เกษตร</h3>
+            <div class="formula-badge">VPD · Nernst pH · Leaf Wetness</div>
+            <p class="topic-summary">สมการเทเทนส์สำหรับ VPD สมการเนิร์นสต์สำหรับค่า pH ดิน หลักมาตรวิทยาเซนเซอร์ และโหนดกาแฟอะราบิกาวนเกษตร LoRaWAN อมก๋อย</p>
+            <div class="card-links">
+              <a class="btn-enter-lesson" href="#mini-lab"><span>ทดลองคำนวณ VPD และราสนิม</span><span class="arrow-icon">→</span></a>
+              <a class="btn-sub-link" href="../../smartfarm/index.php?device=OMKOI-CF01">ดูโหนดสวนกาแฟ OMKOI-CF01 ↗</a>
+            </div>
+          </article>
+
+          <article class="topic-card-3d">
+            <div class="card-top-header">
+              <div class="card-icon-3d" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M24 8C16 18 12 24 12 30A12 12 0 0 0 36 30C36 24 32 18 24 8Z" stroke="#00f0ff" stroke-width="2.4" fill="#0a2838"/><path d="M19 30A5 5 0 0 0 24 35" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </div>
+              <span class="topic-badge">บทที่ 3</span>
+            </div>
+            <h3 class="topic-title">บทที่ 3 การควบคุมสภาพแวดล้อมและระบบน้ำอัตโนมัติ</h3>
+            <div class="formula-badge">Interlock 25s · Max Run-Time</div>
+            <p class="topic-summary">ระบบแสดงผลและควบคุมโรงเรือนของโรงเรียน โหมด Manual / Auto / Timer กลไก Fail-Safe ป้องกันท่อแตก ปั๊มไหม้ และการแจ้งเตือนอัตโนมัติ</p>
+            <div class="card-links">
+              <a class="btn-enter-lesson" href="../../smartfarm/index.php"><span>เปิดห้องควบคุม Smart Farm</span><span class="arrow-icon">→</span></a>
+              <a class="btn-sub-link" href="../../smartfarm/admin.php">จัดการหลังบ้านและตั้งค่า Fail-Safe ↗</a>
+            </div>
+          </article>
+
+          <article class="topic-card-3d">
+            <div class="card-top-header">
+              <div class="card-icon-3d" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><rect x="12" y="12" width="24" height="24" rx="5" stroke="#c084fc" stroke-width="2.4" fill="#1d1638"/><path d="M18 6V12M30 6V12M18 36V42M30 36V42M6 18H12M6 30H12M36 18H42M36 30H42" stroke="#00f0ff" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="24" r="4" fill="#facc15"/></svg>
+              </div>
+              <span class="topic-badge">บทที่ 4</span>
+            </div>
+            <h3 class="topic-title">บทที่ 4 แดชบอร์ดปัญญาประดิษฐ์และใบงานปฏิบัติการ</h3>
+            <div class="formula-badge">y = g·x + b · Edge AI</div>
+            <p class="topic-summary">การสอบเทียบเซนเซอร์เชิงเส้น ตรรกะควบคุม ESP32 และ Python Edge AI การออกแบบโครงงานสมาร์ทฟาร์ม และแบบทดสอบวัดความเข้าใจ 10 ข้อ</p>
+            <div class="card-links">
+              <a class="btn-enter-lesson" href="../../pages/coding.php"><span>เปิดเครื่องจำลองโค้ด xAIoT</span><span class="arrow-icon">→</span></a>
+              <a class="btn-sub-link" href="../../pages/quiz.php">ทำแบบทดสอบก่อนและหลังเรียน 10 ข้อ ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Cyber Obsidian Zero-Tofu Formula Cards -->
+      <section id="formulas" class="mooc-section">
+        <div class="section-head">
+          <span class="kicker">สมการหลักทางฟิสิกส์เกษตรดิจิทัล</span>
+          <h2>ชุดสมการมาตรฐานสำหรับการตรวจวัดและควบคุมอัจฉริยะ</h2>
+          <p>สรุปสมการสำคัญพร้อมคำอธิบายตัวแปรและนัยสำคัญเชิงกายภาพในโรงเรือนและสวนกาแฟพื้นที่สูง</p>
+        </div>
+
+        <div class="formula-grid">
+          <article class="obsidian-card">
+            <h3>1. สมการความดันไอน้ำอิ่มตัวเทเทนส์และค่าความขาดดุลความดันไอน้ำ</h3>
+            <div class="obsidian-eq">
+              <span>$\text{SVP}(T) = 0.61078 \exp\!\left(\dfrac{17.27\,T}{T + 237.3}\right)$</span>
+              <span class="eq-divider"></span>
+              <span>$\text{VPD} = \text{SVP}(T) \times \left(1 - \dfrac{\text{RH}}{100}\right)$</span>
+            </div>
+            <p class="eq-vars">โดย $T$ คืออุณหภูมิอากาศ ($^\circ\text{C}$), $\text{RH}$ คือความชื้นสัมพัทธ์อากาศ ($\%$), $\text{SVP}$ และ $\text{VPD}$ มีหน่วยเป็น $\text{kPa}$</p>
+            <div class="eq-significance">นัยสำคัญทางกายภาพ ค่า VPD ช่วง $0.4\text{--}1.2\,\text{kPa}$ เหมาะต่อการคายน้ำของพืช หากต่ำกว่า $0.4\,\text{kPa}$ เสี่ยงโรคเชื้อรา และหากสูงกว่า $1.6\,\text{kPa}$ พืชจะปิดปากใบเพื่อลดการสูญเสียน้ำ</div>
+          </article>
+
+          <article class="obsidian-card">
+            <h3>2. สมการเนิร์นสต์สำหรับค่าความเป็นกรดด่างของดิน</h3>
+            <div class="obsidian-eq">
+              <span class="vec-frac-row">
+                <span>$E = E^0 - $</span>
+                <span class="vec-frac">
+                  <span class="vec-num">2.303 R T</span>
+                  <span class="vec-den">n F</span>
+                </span>
+                <span>$\,\text{pH}$</span>
+              </span>
+            </div>
+            <p class="eq-vars">โดย $E$ คือศักย์ไฟฟ้าหัววัด ($\text{V}$), $R = 8.314\,\text{J}\cdot\text{mol}^{-1}\cdot\text{K}^{-1}$, $T$ คืออุณหภูมิสัมบูรณ์ ($\text{K}$), $F = 96{,}485\,\text{C}\cdot\text{mol}^{-1}$ ที่ $25\,^\circ\text{C}$ ความชันเท่ากับ $-59.16\,\text{mV/pH}$</p>
+            <div class="eq-significance">นัยสำคัญทางกายภาพ อุณหภูมิดินบนพื้นที่สูงอมก๋อยเปลี่ยนแปลงมากระหว่างเช้าและเที่ยง จึงต้องชดเชยอุณหภูมิร่วมกับการสอบเทียบเสมอเพื่อให้ได้ค่า pH แม่นยำ</div>
+          </article>
+
+          <article class="obsidian-card">
+            <h3>3. สมการสอบเทียบเชิงเส้นและเกณฑ์ความเสี่ยงโรคราสนิมกาแฟ</h3>
+            <div class="obsidian-eq">
+              <span>$y_{\text{cal}} = g \cdot x_{\text{raw}} + b$</span>
+              <span class="eq-divider"></span>
+              <span>$\text{Rust Risk High} \iff \text{LW} \ge 70\% \;\land\; 18\,^\circ\text{C} \le T \le 26\,^\circ\text{C}$</span>
+            </div>
+            <p class="eq-vars">โดย $g$ คือค่าชดเชยความชัน (Gain), $b$ คือค่าชดเชยจุดตัด (Offset), $x_{\text{raw}}$ คือค่าดิบจากเซนเซอร์ และ $\text{LW}$ คือร้อยละความเปียกใบ (Leaf Wetness)</p>
+            <div class="eq-significance">นัยสำคัญทางกายภาพ ช่วยปรับค่าเซนเซอร์ภาคสนามให้ตรงมาตรฐาน GLOBE พร้อมแจ้งเตือนความเสี่ยงโรคราสนิมกาแฟ <em>Hemileia vastatrix</em> ล่วงหน้าก่อนเกิดการระบาด</div>
+          </article>
+
+          <article class="obsidian-card">
+            <h3>4. กฎความปลอดภัยการหน่วงเวลาวาล์วและปั๊มน้ำ 25 วินาที</h3>
+            <div class="obsidian-eq">
+              <span>$t_{\text{pump,ON}} \ge t_{\text{valve,OPEN}} + 25\,\text{s}$</span>
+              <span class="eq-divider"></span>
+              <span>$\Delta t_{\text{run}} \le t_{\text{max}} = 15\,\text{min}$</span>
+            </div>
+            <p class="eq-vars">โดย $t_{\text{valve,OPEN}}$ คือเวลาสั่งเปิดวาล์ว BV2012-32, $t_{\text{pump,ON}}$ คือเวลาสั่งเปิดคอนแทคเตอร์ปั๊มน้ำ Mitsubishi S-T12 และ $t_{\text{max}}$ คือขีดจำกัดเวลาทำงานต่อเนื่อง</p>
+            <div class="eq-significance">นัยสำคัญทางกายภาพ ป้องกันแรงดันน้ำกระแทกท่อแตกขณะบอลวาล์วยังหมุนเปิดไม่สุด และตัดปั๊มอัตโนมัติเมื่อระบบเครือข่ายขัดข้อง</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Interactive Live Mini-Lab Widget -->
+      <section id="mini-lab" class="mooc-section">
+        <div class="section-head">
+          <span class="kicker">ห้องปฏิบัติการจำลองแบบเรียลไทม์</span>
+          <h2>เครื่องจำลองค่า VPD ความเสี่ยงราสนิมกาแฟ และระบบ Interlock 25 วินาที</h2>
+          <p>เลื่อนแถบปรับค่าสภาพอากาศและทดสอบลำดับการเปิดวาล์วและปั๊มน้ำอย่างปลอดภัยได้ทันทีในหน้านี้</p>
+        </div>
+
+        <div class="minilab-grid">
+          <div class="minilab-panel">
+            <div class="minilab-sliders">
+              <label>อุณหภูมิอากาศ <output id="ml-temp-out">22.0 °C</output>
+                <input id="ml-temp" type="range" min="10" max="42" step="0.5" value="22" />
+              </label>
+              <label>ความชื้นสัมพัทธ์อากาศ <output id="ml-rh-out">72 %</output>
+                <input id="ml-rh" type="range" min="20" max="98" step="1" value="72" />
+              </label>
+              <label>ความเปียกใบในแปลงกาแฟ <output id="ml-lw-out">45 %</output>
+                <input id="ml-lw" type="range" min="0" max="100" step="1" value="45" />
+              </label>
+            </div>
+            <div class="minilab-presets">
+              <button type="button" data-ml-preset="morning">เช้าอมก๋อยเย็นชื้น</button>
+              <button type="button" data-ml-preset="rust">ฝนปรอยเสี่ยงราสนิม</button>
+              <button type="button" data-ml-preset="hot">บ่ายร้อนจัด VPD สูง</button>
+            </div>
+
+            <div class="interlock-box">
+              <div class="interlock-head">
+                <strong>จำลองลำดับ Pump–Valve Interlock 25 วินาที (เร่งเวลา 5×)</strong>
+                <span id="ml-interlock-state" class="ml-badge ml-idle">ระบบหยุดนิ่ง</span>
+              </div>
+              <div class="interlock-bar"><div id="ml-interlock-fill"></div></div>
+              <div class="interlock-actions">
+                <button type="button" class="btn-mooc-primary" id="ml-start-interlock">เริ่มเปิดวาล์วแล้วหน่วงปั๊ม</button>
+                <button type="button" class="btn-mooc-ghost" id="ml-stop-interlock">หยุดปั๊มแล้วปิดวาล์ว</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="minilab-panel minilab-outputs">
+            <div class="gauge-card" id="ml-vpd-card">
+              <span class="gauge-label">ค่าความขาดดุลความดันไอน้ำ (VPD)</span>
+              <strong id="ml-vpd-val">0.74 kPa</strong>
+              <span id="ml-vpd-status" class="ml-badge ml-ok">เหมาะสมต่อการเจริญเติบโต</span>
+              <small id="ml-svp-val">SVP = 2.64 kPa</small>
+            </div>
+
+            <div class="gauge-card" id="ml-rust-card">
+              <span class="gauge-label">ดัชนีความเสี่ยงโรคราสนิมกาแฟ</span>
+              <strong id="ml-rust-val">ความเสี่ยงต่ำ</strong>
+              <span id="ml-rust-advice" class="gauge-advice">ผิวใบแห้งเหมาะสม ความเสี่ยงต่อการงอกสปอร์อยู่ในระดับต่ำ</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6-Member LEQS SciRBRU Team Showcase -->
+      <section id="leqs-team" class="mooc-section">
+        <div class="section-head">
+          <span class="kicker">หน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น คณะวิทยาศาสตร์และเทคโนโลยี มรภ.รำไพพรรณี</span>
+          <h2>คณะวิทยากรและทีมงานวิชาการ LEQS SciRBRU</h2>
+          <p>บูรณาการผู้เชี่ยวชาญด้านฟิสิกส์เกษตร จุลชีววิทยา สิ่งแวดล้อม และเคมีวิเคราะห์ จำนวน 6 ท่าน</p>
+        </div>
+
+        <div class="team-grid-3x2">
+          <article class="team-card">
+            <div class="team-avatar"><img src="../../assets/images/speakers/ghibli_pixar_attakorn.jpg" alt="ผศ.อรรถกร คำฉัตร" loading="lazy" /></div>
+            <span class="topic-badge">ฐานที่ 1 และ ฐานที่ 3</span>
+            <h3>ผศ.อรรถกร คำฉัตร</h3>
+            <p>วิทยากรประจำระบบสมาร์ทฟาร์มและการควบคุมสภาพแวดล้อมและระบบน้ำในโรงเรือน</p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-avatar"><img src="../../assets/images/speakers/ghibli_pixar_chewa.jpg" alt="ผศ.ดร.ชีวะ ทัศนา" loading="lazy" /></div>
+            <span class="topic-badge">ฐานที่ 1 และ ฐานที่ 4</span>
+            <h3>ผศ.ดร.ชีวะ ทัศนา</h3>
+            <p>วิทยากรประจำฟิสิกส์เกษตรดิจิทัล การติดตั้งระบบสมาร์ทฟาร์ม และแดชบอร์ดปัญญาประดิษฐ์ GLOBE xAIoT</p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-avatar"><img src="../../assets/images/speakers/ghibli_pixar_namonrak.jpg" alt="ผศ.ดร.ณมนรัก คำฉัตร" loading="lazy" /></div>
+            <span class="topic-badge">ฐานที่ 2 และ ฐานที่ 3</span>
+            <h3>ผศ.ดร.ณมนรัก คำฉัตร</h3>
+            <p>วิทยากรประจำการตรวจวัดสิ่งแวดล้อมตามแนวทาง GLOBE และการควบคุมสภาพแวดล้อมในโรงเรือน</p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-avatar"><img src="../../assets/images/speakers/ghibli_pixar_jirapat.jpg" alt="ผศ.ดร.จิรภัทร จันทมาลี" loading="lazy" /></div>
+            <span class="topic-badge">ฐานที่ 2 และ ฐานที่ 4</span>
+            <h3>ผศ.ดร.จิรภัทร จันทมาลี</h3>
+            <p>วิทยากรประจำจุลชีววิทยาสิ่งแวดล้อม การตรวจวัด GLOBE และระบบข้อมูล GLOBE xAIoT</p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-avatar"><img src="../../assets/images/speakers/ghibli_pixar_nipat.jpg" alt="รศ.ดร.นิภัทร เปี่ยมอรุณ" loading="lazy" /></div>
+            <span class="topic-badge">ทีมงานวิชาการ LEQS</span>
+            <h3>รศ.ดร.นิภัทร เปี่ยมอรุณ</h3>
+            <p>สาขาวิชาเคมีวิเคราะห์ การวิเคราะห์คุณภาพสิ่งแวดล้อมและมาตรฐานห้องปฏิบัติการ</p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-avatar"><img src="../../assets/images/speakers/ghibli_pixar_nantaporn.jpg" alt="รศ.ดร.นันทพร มูลรังษี" loading="lazy" /></div>
+            <span class="topic-badge">ทีมงานวิชาการ LEQS</span>
+            <h3>รศ.ดร.นันทพร มูลรังษี</h3>
+            <p>สาขาวิชาเคมีวิเคราะห์ การตรวจวิเคราะห์คุณภาพดิน น้ำ และสิ่งแวดล้อมเพื่อชุมชน</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Field Gallery Strip -->
+      <section id="field-strip" class="mooc-section">
+        <div class="section-head">
+          <span class="kicker">ภาพถ่ายอุปกรณ์ภาคสนามจริง โรงเรียนอมก๋อยวิทยาคม</span>
+          <h2>คลังภาพตู้ควบคุมและบอร์ด HandySense เดิมในโรงเรือน</h2>
+        </div>
+
+        <div class="field-strip-grid">
+          <figure class="field-card"><img src="../../assets/images/field/system-overview.jpg" alt="ภาพรวมระบบสมาร์ทฟาร์มเดิม" loading="lazy" /><figcaption>ภาพรวมระบบสมาร์ทฟาร์มเดิม</figcaption></figure>
+          <figure class="field-card"><img src="../../assets/images/field/pump-control-cabinet.jpg" alt="ตู้ควบคุมปั๊มน้ำหลัก" loading="lazy" /><figcaption>ตู้ควบคุมปั๊มน้ำหลัก AC 220V</figcaption></figure>
+          <figure class="field-card"><img src="../../assets/images/field/control-cabinet-detail.jpg" alt="รายละเอียดการเดินสายในตู้ควบคุม" loading="lazy" /><figcaption>รายละเอียดการเดินสายภายในตู้</figcaption></figure>
+          <figure class="field-card"><img src="../../assets/images/field/sub-control-relay-box.jpg" alt="ตู้ควบคุมย่อยและรีเลย์" loading="lazy" /><figcaption>ตู้ควบคุมย่อยและรีเลย์ MY2NJ</figcaption></figure>
+          <figure class="field-card"><img src="../../assets/images/field/esp32-handysense-board.jpg" alt="บอร์ด HandySense ESP32" loading="lazy" /><figcaption>บอร์ด HandySense ESP32</figcaption></figure>
+          <figure class="field-card"><img src="../../assets/images/field/valve-enclosure.jpg" alt="วาล์วไฟฟ้า BV2012-32" loading="lazy" /><figcaption>ชุดวาล์วไฟฟ้า BV2012-32</figcaption></figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mooc-footer">
+      <p>คู่มือประกอบการจัดกิจกรรม Omkoi STI Smart Farm xAIoT by LEQs SciRBRU · โรงเรียนอมก๋อยวิทยาคม จ.เชียงใหม่</p>
+      <div class="footer-nav">
+        <a href="../latex/Omkoi_STI_SmartFarm_xAIoT_Manual_LEQs_SciRBRU.pdf" target="_blank" rel="noopener">ดาวน์โหลด PDF</a>
+        <a href="../../index.php">เว็บอบรมหลัก</a>
+        <a href="../../smartfarm/index.php">Smart Farm Cockpit</a>
+        <a href="../../pages/evaluation.php">แบบประเมิน 5 หัวใจ</a>
+      </div>
+    </footer>
+
+    <script src="mooc.js" defer></script>
+  </body>
+</html>

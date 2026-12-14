@@ -1,0 +1,855 @@
+/* ==========================================================================
+   LEQs xAIoT · Next-Gen Digital Agriculture + AI Deep Learning + AR/XR Theme
+   Vibrant Emerald · Cyber-Cyan · Solar-Amber · Neural-Violet
+   Zero-CDN, Offline-Resilient, High-Contrast Thai Readability
+   ========================================================================== */
+
+:root {
+  --ng-emerald: #10b981;
+  --ng-emerald-deep: #047857;
+  --ng-emerald-bright: #34d399;
+  --ng-cyan: #06b6d4;
+  --ng-cyan-bright: #22d3ee;
+  --ng-amber: #f59e0b;
+  --ng-amber-hot: #f97316;
+  --ng-violet: #8b5cf6;
+  --ng-violet-bright: #a855f7;
+  --ng-indigo: #4f46e5;
+  --ng-hud-bg: #07141c;
+  --ng-hud-card: rgba(11, 29, 40, 0.74);
+  --ng-glass: rgba(255, 255, 255, 0.78);
+  --ng-glass-strong: rgba(255, 255, 255, 0.9);
+  --ng-border-glow: rgba(6, 182, 212, 0.24);
+  --ng-grad-main: linear-gradient(135deg, #059669 0%, #06b6d4 52%, #7c3aed 100%);
+  --ng-grad-warm: linear-gradient(135deg, #f59e0b 0%, #f97316 55%, #ec4899 100%);
+  --ng-grad-cyber: linear-gradient(135deg, #06b6d4 0%, #10b981 55%, #84cc16 100%);
+  --ng-grad-neural: linear-gradient(135deg, #6366f1 0%, #8b5cf6 52%, #06b6d4 100%);
+}
+
+/* --- Subtle Vibrant Atmospheric Canvas --- */
+body {
+  background:
+    radial-gradient(circle at 8% 12%, rgba(16, 185, 129, 0.08), transparent 34%),
+    radial-gradient(circle at 92% 8%, rgba(6, 182, 212, 0.09), transparent 32%),
+    radial-gradient(circle at 84% 58%, rgba(139, 92, 246, 0.06), transparent 30%),
+    radial-gradient(circle at 14% 78%, rgba(245, 158, 11, 0.07), transparent 30%),
+    #f4f7f4;
+}
+
+/* --- Luminous Glassmorphism Header & Dropdowns --- */
+.site-header {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.16);
+  box-shadow: 0 6px 28px rgba(7, 20, 28, 0.06);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, #10b981, #06b6d4, #8b5cf6, #f59e0b, #10b981);
+  background-size: 220% 100%;
+  opacity: 0.78;
+  animation: ng-ribbon-flow 12s linear infinite;
+  pointer-events: none;
+}
+
+.main-nav > a::after {
+  background: var(--ng-grad-main);
+  height: 2.5px;
+  border-radius: 99px;
+}
+
+.nav-dropdown-trigger:hover,
+.nav-dropdown.is-open .nav-dropdown-trigger {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), rgba(6, 182, 212, 0.11));
+  color: var(--ng-emerald-deep);
+}
+
+.nav-dropdown-menu {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  box-shadow:
+    0 22px 48px rgba(7, 20, 28, 0.14),
+    0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+  min-width: 276px;
+}
+
+.nav-dropdown-menu a:hover {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(6, 182, 212, 0.1));
+  color: var(--ng-emerald-deep);
+}
+
+.nav-dropdown-menu a.nav-item-nextgen {
+  border: 1px solid transparent;
+  margin: 2px 0;
+}
+
+.nav-dropdown-menu a.nav-item-ar {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.08), rgba(16, 185, 129, 0.08));
+  border-color: rgba(6, 182, 212, 0.22);
+}
+
+.nav-dropdown-menu a.nav-item-ar:hover {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(16, 185, 129, 0.16));
+  color: #0e7490;
+}
+
+.nav-dropdown-menu a.nav-item-ai {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.09), rgba(6, 182, 212, 0.08));
+  border-color: rgba(139, 92, 246, 0.24);
+}
+
+.nav-dropdown-menu a.nav-item-ai:hover {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.17), rgba(6, 182, 212, 0.14));
+  color: #6d28d9;
+}
+
+.nav-pill-tag {
+  font-style: normal;
+  font-family: "Space Grotesk", "Noto Sans Thai", sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: #ffffff;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(7, 20, 28, 0.14);
+}
+
+.nav-tag-cyan {
+  background: linear-gradient(135deg, #06b6d4, #10b981);
+}
+
+.nav-tag-violet {
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+}
+
+.nav-cta-pill {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 60%, #db2777 100%);
+  box-shadow: 0 8px 22px rgba(234, 88, 12, 0.3);
+}
+
+.nav-cta-pill:hover {
+  box-shadow: 0 12px 28px rgba(234, 88, 12, 0.42);
+}
+
+.nav-student-chip {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.16));
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: #065f46;
+}
+
+/* --- Elevated Hero Section --- */
+.hero {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(16, 185, 129, 0.2), transparent 34%),
+    radial-gradient(circle at 82% 24%, rgba(6, 182, 212, 0.24), transparent 34%),
+    radial-gradient(circle at 68% 82%, rgba(139, 92, 246, 0.16), transparent 32%),
+    radial-gradient(circle at 26% 86%, rgba(245, 158, 11, 0.16), transparent 28%),
+    linear-gradient(135deg, #f3faf7 0%, #eef7fb 52%, #f5f3ff 100%);
+}
+
+.hero::before {
+  border: 1.5px dashed rgba(6, 182, 212, 0.26);
+  box-shadow: 0 0 80px rgba(6, 182, 212, 0.12) inset;
+}
+
+.eyebrow,
+.kicker {
+  color: var(--ng-emerald-deep);
+}
+
+.eyebrow span {
+  background: var(--ng-grad-main);
+  height: 3px;
+  border-radius: 99px;
+}
+
+.hero h1 .hero-kicker-line {
+  background: linear-gradient(120deg, #047857 0%, #0891b2 55%, #6d28d9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-workshop-title {
+  border-left: 4px solid transparent;
+  border-image: linear-gradient(180deg, #f59e0b, #10b981, #06b6d4) 1;
+  color: #0f3f36;
+}
+
+.hero-meta-list {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(6, 182, 212, 0.22);
+  box-shadow: 0 14px 34px rgba(7, 20, 28, 0.06);
+}
+
+.hero-meta-badge {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.16));
+  color: #065f46;
+}
+
+.button-primary {
+  background: linear-gradient(135deg, #0f3a2e 0%, #047857 52%, #0891b2 100%);
+  box-shadow: 0 14px 30px rgba(8, 145, 178, 0.26);
+}
+
+.button-primary:hover {
+  box-shadow: 0 18px 36px rgba(8, 145, 178, 0.36);
+}
+
+.button-ghost {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(16, 185, 129, 0.26);
+  backdrop-filter: blur(10px);
+}
+
+.button-ghost:hover {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--ng-cyan);
+  color: #0e7490;
+}
+
+.orbit-one {
+  border-color: rgba(6, 182, 212, 0.26);
+}
+
+.orbit-two {
+  border-color: rgba(139, 92, 246, 0.22);
+}
+
+/* --- Elevated Guided Journey Bar --- */
+.journey-shell {
+  position: relative;
+  overflow: hidden;
+  background: var(--ng-glass-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  box-shadow: 0 18px 46px rgba(7, 20, 28, 0.07);
+}
+
+.journey-shell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #10b981, #06b6d4, #8b5cf6, #f59e0b);
+}
+
+.journey-status-pill {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.13), rgba(6, 182, 212, 0.14));
+  border: 1px solid rgba(6, 182, 212, 0.26);
+  color: #065f46;
+}
+
+.journey-step {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(22, 53, 43, 0.1);
+}
+
+.journey-step:hover {
+  border-color: var(--ng-cyan);
+  box-shadow: 0 14px 28px rgba(6, 182, 212, 0.15);
+}
+
+.journey-step.is-done {
+  background: linear-gradient(145deg, rgba(236, 253, 245, 0.95), rgba(236, 254, 255, 0.92));
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.journey-num {
+  background: linear-gradient(135deg, #047857, #0891b2);
+  box-shadow: 0 6px 14px rgba(8, 145, 178, 0.24);
+}
+
+/* ==========================================================================
+   NEXT-GEN SHOWCASE PORTAL SECTION (AR/XR 3D · AI Deep Learning · Live Farm)
+   ========================================================================== */
+.nextgen-showcase {
+  padding: 26px clamp(20px, 6vw, 92px) 54px;
+  position: relative;
+}
+
+.ng-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  padding: clamp(26px, 4vw, 48px) clamp(20px, 3.6vw, 44px);
+  color: #f0fdfa;
+  background:
+    radial-gradient(circle at 10% 15%, rgba(6, 182, 212, 0.24), transparent 36%),
+    radial-gradient(circle at 52% 10%, rgba(139, 92, 246, 0.24), transparent 38%),
+    radial-gradient(circle at 90% 85%, rgba(245, 158, 11, 0.2), transparent 36%),
+    radial-gradient(circle at 18% 92%, rgba(16, 185, 129, 0.24), transparent 36%),
+    linear-gradient(145deg, #06131c 0%, #0a1f28 48%, #101733 100%);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow:
+    0 28px 70px rgba(6, 19, 28, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+
+.ng-hud-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.14) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
+}
+
+.ng-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.ng-title-block {
+  max-width: 760px;
+}
+
+.ng-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(6, 182, 212, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.34);
+  color: #67e8f9;
+  font-family: "Space Grotesk", "Noto Sans Thai", sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.ng-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 12px #34d399;
+  animation: ng-pulse 1.8s ease-in-out infinite;
+}
+
+.ng-header h2 {
+  margin: 14px 0 10px;
+  font-size: clamp(26px, 3.2vw, 42px);
+  line-height: 1.18;
+  letter-spacing: -0.8px;
+  color: #ffffff;
+}
+
+.ng-header h2 .ng-grad-text {
+  background: linear-gradient(120deg, #34d399 0%, #22d3ee 42%, #c084fc 75%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ng-subtitle {
+  margin: 0;
+  font-size: clamp(14.5px, 1.2vw, 16.5px);
+  line-height: 1.75;
+  color: rgba(226, 242, 248, 0.84);
+}
+
+/* Jarvis-inspired HUD Emblem on Header Right */
+.ng-hud-badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: 20px;
+  background: rgba(15, 36, 49, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  backdrop-filter: blur(12px);
+}
+
+.ng-jarvis-core {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ng-ring-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(34, 211, 238, 0.8);
+  animation: ng-spin-cw 14s linear infinite;
+}
+
+.ng-ring-inner {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(168, 85, 247, 0.78);
+  border-left-color: transparent;
+  border-right-color: transparent;
+  animation: ng-spin-ccw 8s linear infinite;
+}
+
+.ng-core-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #22d3ee 55%, #10b981 100%);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.9);
+}
+
+.ng-hud-meta {
+  display: grid;
+  gap: 2px;
+}
+
+.ng-hud-meta strong {
+  font-family: "Space Grotesk", "Noto Sans Thai", sans-serif;
+  font-size: 13px;
+  color: #ffffff;
+  letter-spacing: 0.4px;
+}
+
+.ng-hud-meta span {
+  font-size: 12px;
+  color: rgba(165, 243, 252, 0.82);
+}
+
+/* --- 3 Interactive Feature Portals Grid --- */
+.ng-portal-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ng-portal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(16, 38, 52, 0.86), rgba(9, 21, 34, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.ng-portal-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.ng-portal-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  opacity: 0.92;
+}
+
+.ng-portal-card:hover {
+  transform: translateY(-7px);
+}
+
+.ng-portal-card:hover::before {
+  opacity: 1;
+}
+
+/* Portal Color Themes */
+.ng-portal-ar::after {
+  background: linear-gradient(90deg, #06b6d4, #10b981, #34d399);
+}
+.ng-portal-ar::before {
+  background: radial-gradient(circle at 80% 10%, rgba(34, 211, 238, 0.2), transparent 55%);
+}
+.ng-portal-ar:hover {
+  border-color: rgba(34, 211, 238, 0.65);
+  box-shadow: 0 24px 52px rgba(6, 182, 212, 0.24);
+}
+
+.ng-portal-ai::after {
+  background: linear-gradient(90deg, #8b5cf6, #ec4899, #06b6d4);
+}
+.ng-portal-ai::before {
+  background: radial-gradient(circle at 80% 10%, rgba(168, 85, 247, 0.24), transparent 55%);
+}
+.ng-portal-ai:hover {
+  border-color: rgba(168, 85, 247, 0.68);
+  box-shadow: 0 24px 52px rgba(139, 92, 246, 0.26);
+}
+
+.ng-portal-farm::after {
+  background: linear-gradient(90deg, #f59e0b, #f97316, #10b981);
+}
+.ng-portal-farm::before {
+  background: radial-gradient(circle at 80% 10%, rgba(251, 191, 36, 0.2), transparent 55%);
+}
+.ng-portal-farm:hover {
+  border-color: rgba(251, 191, 36, 0.65);
+  box-shadow: 0 24px 52px rgba(245, 158, 11, 0.24);
+}
+
+.ng-portal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.ng-portal-badge {
+  font-family: "Space Grotesk", "Noto Sans Thai", sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.ng-portal-ar .ng-portal-badge {
+  background: rgba(6, 182, 212, 0.18);
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  color: #67e8f9;
+}
+
+.ng-portal-ai .ng-portal-badge {
+  background: rgba(139, 92, 246, 0.2);
+  border: 1px solid rgba(192, 132, 252, 0.42);
+  color: #e9d5ff;
+}
+
+.ng-portal-farm .ng-portal-badge {
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  color: #fde68a;
+}
+
+.ng-portal-index {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+/* Portal Visual Stage */
+.ng-portal-visual {
+  position: relative;
+  height: 124px;
+  border-radius: 18px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ng-portal-ar .ng-portal-visual {
+  background: radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.24), rgba(4, 22, 30, 0.85));
+}
+
+.ng-portal-ai .ng-portal-visual {
+  background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.26), rgba(14, 15, 38, 0.88));
+}
+
+.ng-portal-farm .ng-portal-visual {
+  background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.22), rgba(11, 26, 22, 0.88));
+}
+
+.ng-portal-visual svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ng-scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c084fc, #22d3ee, transparent);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.85);
+  animation: ng-scan-y 3.6s ease-in-out infinite;
+}
+
+.ng-waveform {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+
+.ng-waveform i {
+  display: block;
+  width: 3px;
+  border-radius: 2px;
+  background: #fbbf24;
+  animation: ng-wave 1.1s ease-in-out infinite;
+}
+
+.ng-waveform i:nth-child(2) { animation-delay: 0.15s; background: #34d399; }
+.ng-waveform i:nth-child(3) { animation-delay: 0.3s; background: #22d3ee; }
+.ng-waveform i:nth-child(4) { animation-delay: 0.45s; background: #fbbf24; }
+
+.ng-portal-card h3 {
+  margin: 0 0 8px;
+  font-size: clamp(19px, 1.55vw, 22px);
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.ng-portal-card p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: rgba(226, 242, 248, 0.78);
+}
+
+.ng-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 20px;
+}
+
+.ng-chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(240, 253, 250, 0.9);
+}
+
+.ng-portal-cta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.ng-portal-ar .ng-portal-cta {
+  background: linear-gradient(135deg, #0891b2, #059669);
+  box-shadow: 0 10px 24px rgba(6, 182, 212, 0.28);
+}
+
+.ng-portal-ai .ng-portal-cta {
+  background: linear-gradient(135deg, #7c3aed, #0891b2);
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.3);
+}
+
+.ng-portal-farm .ng-portal-cta {
+  background: linear-gradient(135deg, #d97706, #ea580c);
+  box-shadow: 0 10px 24px rgba(234, 88, 12, 0.3);
+}
+
+.ng-portal-cta span:last-child {
+  font-size: 17px;
+  transition: transform 0.2s ease;
+}
+
+.ng-portal-card:hover .ng-portal-cta {
+  filter: brightness(1.08);
+}
+
+.ng-portal-card:hover .ng-portal-cta span:last-child {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   ELEVATED EXISTING SECTIONS (Metric Strip, Stations, Dashboard, Learning)
+   ========================================================================== */
+.metric-strip {
+  background: linear-gradient(120deg, #061b20 0%, #0b332d 50%, #152142 100%);
+  border-top: 1px solid rgba(34, 211, 238, 0.22);
+  border-bottom: 1px solid rgba(139, 92, 246, 0.22);
+}
+
+.metric-strip article:nth-child(1) strong { color: #34d399; }
+.metric-strip article:nth-child(2) strong { color: #22d3ee; }
+.metric-strip article:nth-child(3) strong { color: #fbbf24; }
+.metric-strip article:nth-child(4) strong { color: #c084fc; }
+
+/* Luminous Glassmorphism Station Cards */
+.station-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(22, 53, 43, 0.11);
+  box-shadow: 0 12px 30px rgba(7, 20, 28, 0.05);
+}
+
+.station-green { border-top: 4px solid #10b981; }
+.station-blue { border-top: 4px solid #06b6d4; }
+.station-orange { border-top: 4px solid #f59e0b; }
+.station-purple { border-top: 4px solid #8b5cf6; }
+
+.station-green:hover { box-shadow: 0 24px 50px rgba(16, 185, 129, 0.16); }
+.station-blue:hover { box-shadow: 0 24px 50px rgba(6, 182, 212, 0.16); }
+.station-orange:hover { box-shadow: 0 24px 50px rgba(245, 158, 11, 0.16); }
+.station-purple:hover { box-shadow: 0 24px 50px rgba(139, 92, 246, 0.16); }
+
+/* Dashboard Section */
+.dashboard-section {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(16, 185, 129, 0.22), transparent 36%),
+    radial-gradient(circle at 86% 80%, rgba(6, 182, 212, 0.22), transparent 38%),
+    linear-gradient(135deg, #071921 0%, #0d2b2b 52%, #131c3a 100%);
+}
+
+.dashboard-copy .kicker {
+  color: #34d399;
+}
+
+.dashboard {
+  border: 1px solid rgba(34, 211, 238, 0.24);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34);
+}
+
+/* Learning & Speaker Cards */
+.learning-card,
+.speaker-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(6, 182, 212, 0.16);
+}
+
+.learning-card:hover,
+.speaker-card:hover {
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow: 0 20px 44px rgba(8, 145, 178, 0.12);
+}
+
+.guide-card {
+  background: linear-gradient(135deg, #d1fae5 0%, #cffafe 52%, #ede9fe 100%);
+  border: 1px solid rgba(6, 182, 212, 0.26);
+  box-shadow: 0 20px 50px rgba(7, 20, 28, 0.08);
+}
+
+/* Mobile Bottom Nav Accent */
+.mobile-guide-disc {
+  background: linear-gradient(145deg, #10b981 0%, #0891b2 65%, #4f46e5 100%);
+}
+
+/* ==========================================================================
+   ANIMATIONS & RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@keyframes ng-ribbon-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 220% 50%; }
+}
+
+@keyframes ng-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.7; }
+}
+
+@keyframes ng-spin-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ng-spin-ccw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes ng-scan-y {
+  0%, 100% { top: 10%; opacity: 0.3; }
+  50% { top: 86%; opacity: 1; }
+}
+
+@keyframes ng-wave {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+
+@media (max-width: 1080px) {
+  .ng-portal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .nextgen-showcase {
+    padding: 18px 16px 40px;
+  }
+  .ng-shell {
+    border-radius: 24px;
+    padding: 24px 18px;
+  }
+  .ng-header {
+    margin-bottom: 22px;
+  }
+  .ng-hud-badge {
+    width: 100%;
+  }
+  .ng-portal-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .ng-portal-card {
+    padding: 20px;
+  }
+  .ng-portal-visual {
+    height: 112px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header::after,
+  .ng-pulse-dot,
+  .ng-ring-outer,
+  .ng-ring-inner,
+  .ng-scan-beam,
+  .ng-waveform i {
+    animation: none !important;
+  }
+}

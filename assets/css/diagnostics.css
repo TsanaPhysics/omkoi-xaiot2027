@@ -1,0 +1,187 @@
+.diagnostics-page { padding-top: 84px; }
+.diag-hero {
+  padding: 74px clamp(24px, 8vw, 120px) 64px;
+  background: linear-gradient(135deg, #f8f6ef, #e5eed9);
+}
+.diag-hero h1 { margin: 14px 0; font-size: clamp(38px, 5.5vw, 66px); line-height: 1.08; letter-spacing: -2.5px; }
+.diag-hero p { max-width: 780px; margin: 0 0 26px; font-size: 17px; line-height: 1.8; opacity: .78; }
+
+.diag-container { max-width: 1180px; margin: 0 auto; padding: 36px 24px 96px; }
+.diag-section { padding: 48px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 28px; }
+.diag-section:last-child { border-bottom: 0; }
+.diag-heading { margin-bottom: 26px; }
+.diag-heading h2 { margin: 10px 0 8px; font-size: clamp(28px, 3.6vw, 42px); letter-spacing: -1.5px; }
+.diag-heading p { margin: 0; max-width: 720px; line-height: 1.75; opacity: .72; }
+
+/* High-Voltage Safety Notice */
+.safety-banner {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 18px;
+  align-items: start;
+  padding: 22px 24px;
+  border: 2px solid #b94a3f;
+  border-radius: 20px;
+  background: #fff3ee;
+  color: #6b221a;
+}
+.safety-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #b94a3f;
+  color: #fff;
+  font-size: 24px;
+}
+.safety-banner strong { display: block; margin-bottom: 6px; font-size: 16px; }
+.safety-banner p { margin: 0; font-size: 14px; line-height: 1.8; }
+
+/* Field Photo Gallery */
+.photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.photo-card {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.photo-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(22, 53, 43, .09); }
+.photo-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #dce3d5;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.photo-trigger img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform .3s ease;
+}
+.photo-trigger:hover img { transform: scale(1.04); }
+.photo-zoom-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(22, 53, 43, .78);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.photo-card figcaption { padding: 14px 16px 16px; display: grid; gap: 5px; }
+.photo-card figcaption strong { font-size: 15px; line-height: 1.45; }
+.photo-card figcaption span { font-size: 13px; line-height: 1.65; opacity: .72; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+.diag-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.diag-table th, .diag-table td { padding: 13px 15px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.65; }
+.diag-table th { background: #eef2e5; font-size: 12px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.diag-table tr:last-child td { border-bottom: 0; }
+.diag-table code { padding: 2px 7px; border-radius: 6px; background: #eef2e5; font-size: 12px; }
+.inv-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #e4edd4; color: var(--green); font-family: "Space Grotesk", sans-serif; font-size: 12px; font-weight: 800; }
+.nowrap { white-space: nowrap; font-size: 12px; opacity: .75; }
+
+/* Diagnostic Status Summary & Log Form */
+.status-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+.status-pill { padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--paper); display: flex; align-items: center; justify-content: space-between; }
+.status-pill span { font-size: 13px; font-weight: 700; }
+.status-pill strong { font-family: "Space Grotesk", sans-serif; font-size: 26px; }
+.status-ok { background: #e8f3e8; color: #1f5436; border-color: rgba(31, 84, 54, .2); }
+.status-warning { background: #fff3e0; color: #834e18; border-color: rgba(131, 78, 24, .2); }
+.status-fault { background: #fdece9; color: #9c2f24; border-color: rgba(156, 47, 36, .2); }
+.status-untested { background: #efeee8; color: #4d5c55; }
+
+.diag-log-grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 22px; align-items: start; }
+.diag-card { padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); box-shadow: 0 14px 34px rgba(22, 53, 43, .05); }
+.diag-card h3 { margin: 0 0 16px; font-size: 20px; }
+.diag-form { display: grid; gap: 14px; }
+.diag-form label { display: grid; gap: 7px; font-size: 13px; font-weight: 700; }
+.diag-form input[type="text"],
+.diag-form select,
+.diag-form textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+  font: 400 14px/1.6 "Noto Sans Thai", sans-serif;
+}
+.diag-form input:focus, .diag-form select:focus, .diag-form textarea:focus { outline: 2px solid var(--green); outline-offset: 2px; }
+.safety-check { display: flex !important; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 12px; background: #fff4ee; color: #7a2c22; font-weight: 600 !important; line-height: 1.6; }
+.safety-check input { margin-top: 4px; accent-color: #b94a3f; flex: none; }
+.diag-form button:disabled { opacity: .5; cursor: not-allowed; }
+.empty-log { margin: 0; padding: 22px; border-radius: 14px; background: #f4f3ec; font-size: 14px; opacity: .72; line-height: 1.7; }
+.log-note { display: block; margin-top: 4px; color: var(--green); font-size: 12px; }
+
+.badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.badge-ok { background: #e6f2e6; color: #1f5436; }
+.badge-warning { background: #fff0d6; color: #834e18; }
+.badge-fault { background: #fdece9; color: #9c2f24; }
+.badge-untested { background: #ecebe4; color: #4d5c55; }
+
+.form-notice { padding: 13px 16px; border-radius: 12px; margin-bottom: 14px; font-size: 13px; line-height: 1.7; }
+.form-notice ul { margin: 6px 0 0; padding-left: 18px; }
+.form-notice.success { background: #e6f2e6; color: #1f5436; }
+.form-notice.warning { background: #fff0df; color: #75472c; }
+
+/* Troubleshooting Matrix & Preventive Maintenance */
+.matrix-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 22px; }
+.matrix-card { padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
+.matrix-card h3 { margin: 0 0 12px; font-size: 17px; color: var(--green); }
+.matrix-card ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; line-height: 1.7; }
+
+.maint-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.pm-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.pm-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.pm-badge { display: inline-block; margin-bottom: 6px; padding: 3px 10px; border-radius: 999px; background: #eaf1dd; color: var(--green); font-size: 11px; font-weight: 800; }
+.pm-item p { margin: 0; font-size: 14px; line-height: 1.7; opacity: .8; }
+.diag-check-item { display: flex; align-items: flex-start; gap: 11px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.65; cursor: pointer; }
+.diag-check-item:last-child { border-bottom: 0; }
+.diag-check-item input { margin-top: 5px; accent-color: var(--green); flex: none; }
+
+/* HandySense Quick Guide */
+.hs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.hs-card { padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
+.hs-step { display: inline-block; margin-bottom: 8px; color: var(--green); font-family: "Space Grotesk", "Noto Sans Thai", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+.hs-card h3 { margin: 0 0 10px; font-size: 18px; }
+.hs-card p, .hs-card li { font-size: 14px; line-height: 1.75; opacity: .82; }
+.hs-card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.hs-card a { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.hs-card code { padding: 2px 6px; border-radius: 6px; background: #eef2e5; font-size: 12px; }
+
+/* Lightbox Dialog */
+.photo-lightbox { width: min(920px, calc(100vw - 32px)); padding: 20px; border-radius: 22px; background: var(--paper); }
+.photo-lightbox img { display: block; width: 100%; max-height: 70vh; object-fit: contain; border-radius: 14px; background: #142720; }
+.lightbox-caption { padding: 14px 4px 2px; }
+.lightbox-caption h3 { margin: 0 0 4px; font-size: 18px; }
+.lightbox-caption p { margin: 0; font-size: 14px; opacity: .75; line-height: 1.65; }
+
+@media (max-width: 980px) {
+  .photo-grid { grid-template-columns: repeat(2, 1fr); }
+  .diag-log-grid, .matrix-grid, .maint-grid, .hs-grid { grid-template-columns: 1fr; }
+  .status-summary { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .photo-grid { grid-template-columns: 1fr; }
+  .safety-banner { grid-template-columns: 1fr; }
+  .diag-container { padding: 24px 16px 72px; }
+}
+@media print {
+  .site-header, .mobile-bottom-nav, footer, .grain, .hero-actions, .photo-zoom-hint, .diag-form, #toast { display: none !important; }
+  .diagnostics-page { padding-top: 0; }
+  .diag-hero { padding: 0 0 18px; background: none; }
+  .diag-log-grid { grid-template-columns: 1fr; }
+}

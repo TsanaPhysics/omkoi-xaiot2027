@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="อบรมเชิงปฏิบัติการ LEQs xAIoT สมาร์ทฟาร์มและการตรวจวัดสิ่งแวดล้อม โครงการอัจฉริยะเกษตรประณีตในโรงเรียน (STI) โรงเรียนอมก๋อยวิทยาคม โดย LEQS มหาวิทยาลัยราชภัฏรำไพพรรณี" />
+  <title>LEQs xAIoT - STI | โรงเรียนอมก๋อยวิทยาคม</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/leqs-xaiot-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+  <link rel="stylesheet" href="assets/css/training-portal.css" />
+  <link rel="stylesheet" href="assets/css/nextgen-theme.css" />
+  </head>
+
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <img class="brand-logo" src="assets/images/leqs-xaiot-logo.svg" alt="LEQs xAIoT — Local Environmental Quality Service" />
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span class="sr-only">เปิดเมนู</span>
+    </button>
+    <nav id="main-nav" class="main-nav" aria-label="เมนูหลัก">
+      <a href="#top">หน้าหลัก</a>
+      <a href="#schedule">กำหนดการ</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          บทเรียนและเครื่องมือ
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="pages/materials.html"><span>คลังเอกสาร PDF (5 เล่ม)<small>คู่มือประกอบทั้ง 4 ฐาน</small></span></a>
+          <a href="pages/assembly.html"><span>คู่มือจัดฐานปฏิบัติการ<small>ขั้นตอนทั้ง 4 ฐาน</small></span></a>
+          <a href="pages/coding.html"><span>จำลองโค้ดและตรรกะ AIoT<small>ทดลองเงื่อนไขรดน้ำและ AI</small></span></a>
+          <a href="pages/ar_xr_lab.html" class="nav-item-nextgen nav-item-ar"><span>AR / XR 3D Lab<small>จำลองโรงเรือน 3 มิติ &amp; ท่าทางมือ</small></span><em class="nav-pill-tag nav-tag-cyan">3D AR</em></a>
+          <a href="pages/ai_deep_learning.html" class="nav-item-nextgen nav-item-ai"><span>AI Deep Learning Vision<small>วิเคราะห์ใบพืช &amp; เทรน TinyML MLP</small></span><em class="nav-pill-tag nav-tag-violet">AI</em></a>
+          <a href="pages/diagnostics.html"><span>ตรวจระบบเดิม HandySense<small>ภาพภาคสนามและบันทึกตรวจเช็ก</small></span></a>
+          <a href="pages/project.html"><span>ใบงานออกแบบโครงงาน<small>วางตัวแปรและเซนเซอร์ของกลุ่ม</small></span></a>
+          <a href="pages/ai_assistant.html"><span>ผู้ช่วยตอบคำถาม (FAQ)<small>ค้นคำตอบเกี่ยวกับกิจกรรม</small></span></a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          ระบบประเมินและเกียรติบัตร
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="pages/participants.html"><span>รายชื่อ · ยืนยัน PIN · ลงทะเบียน<small>ผู้เข้าอบรม 40 คน &amp; หน้างาน</small></span></a>
+          <a href="pages/pretest.html"><span>แบบทดสอบก่อนเรียน (Pre-test)<small>10 ข้อ ครอบคลุม 4 ฐาน</small></span></a>
+          <a href="pages/posttest.html"><span>แบบทดสอบหลังเรียน (Post-test)<small>วัดความก้าวหน้าหลังอบรม</small></span></a>
+          <a href="pages/evaluation.html"><span>แบบประเมินความพึงพอใจ<small>ไม่ระบุตัวตน (Anonymous)</small></span></a>
+          <a href="pages/certificate.html"><span>รับเกียรติบัตรออนไลน์<small>ปลดล็อกอัตโนมัติพร้อม QR Verify</small></span></a>
+          <a href="sys_report.html"><span>รายงานผลการดำเนินงาน<small>สรุปสถิติ Pre/Post &amp; ความพึงพอใจ</small></span></a>
+        </div>
+      </div>
+
+      <a href="#gallery">ภาพกิจกรรม</a>
+
+      
+      <a class="nav-cta-pill" href="https://org02.rbru.ac.th/public/omkoi-xaiot2027/smartfarm/index.php" data-smartfarm-link="display" target="_blank" rel="noopener noreferrer">Omkoi-STI ↗</a>
+    </nav>
+  </header>
+
+  <nav class="mobile-bottom-nav" aria-label="เมนูหลักด้านล่าง">
+    <a class="mobile-bottom-link" href="#top">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" />
+      </svg>
+      <span>หน้าแรก</span>
+    </a>
+    <a class="mobile-bottom-link" href="pages/participants.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm11 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+      </svg>
+      <span>ลงทะเบียน</span>
+    </a>
+    <a class="mobile-bottom-guide" href="pages/materials.html" aria-label="LEQs xAIoT — คลังเอกสาร PDF">
+      <span class="mobile-guide-disc"><strong>LEQs</strong><small>PDF</small></span>
+      <span class="mobile-guide-label">เอกสาร</span>
+    </a>
+    <a class="mobile-bottom-link" href="pages/pretest.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+      </svg>
+      <span>ทดสอบ</span>
+    </a>
+    <a class="mobile-bottom-link" href="pages/certificate.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="8" r="5" />
+        <path d="M9 13 7 22l5-3 5 3-2-9" />
+      </svg>
+      <span>เกียรติบัตร</span>
+    </a>
+  </nav>
+<main id="top">
+  <section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span></span> โรงเรียนอมก๋อยวิทยาคม · 31 มกราคม 2570</div>
+    <h1><span class="hero-kicker-line">โครงการอัจฉริยะเกษตรประณีตในโรงเรียน</span><span class="hero-main-line">GLOBE LEQs xAIoT · STI</span></h1>
+    <p class="hero-workshop-title">อบรมเชิงปฏิบัติการการประยุกต์ใช้อินเทอร์เน็ตของสรรพสิ่งและปัญญาประดิษฐ์ ในสมาร์ทฟาร์ม เชื่อมโยงการตรวจวัดสิ่งแวดล้อมภายใต้การเปลี่ยนแปลงสภาพภูมิอากาศ โครงการอัจฉริยะเกษตรประณีตในโรงเรียน</p>
+    <ul class="hero-meta-list" aria-label="รายละเอียดวัน เวลา และสถานที่จัดอบรม">
+      <li>
+        <span class="hero-meta-badge">วันที่</span>
+        <span>31 มกราคม พ.ศ. 2570</span>
+      </li>
+      <li>
+        <span class="hero-meta-badge">สถานที่</span>
+        <span>ห้องศูนย์นวัตกรรมและเทคโนโลยีเพื่อการศึกษา โรงเรียนอมก๋อยวิทยาคม</span>
+      </li>
+      <li>
+        <span class="hero-meta-badge">จัดโดย</span>
+        <span>หน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS)<br>คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี</span>
+      </li>
+    </ul>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#stations">เริ่มกิจกรรม <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 18 6-6-6-6" />
+        </svg></a>
+      <a class="button button-ghost" href="pages/assembly.html">ดูคู่มือจัดกิจกรรม</a>
+    </div>
+  </div>
+  <div class="hero-visual" aria-label="สไลด์จำลอง 3 มิติ 4 ฐานปฏิบัติการ และแดชบอร์ดสมาร์ทฟาร์มโรงเรียนอมก๋อยวิทยาคม">
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+
+    <div id="hero-sim-stage" class="hero-sim-stage">
+      <div class="sim-topbar">
+        <span id="sim-slide-badge" class="sim-badge">ภาพรวม · GLOBE xAIoT</span>
+        <div class="sim-nav-btns">
+          <button type="button" class="sim-mini-btn" data-sim-autoplay>⏸ อัตโนมัติ</button>
+          <button type="button" class="sim-arrow-btn" data-sim-prev aria-label="สไลด์ก่อนหน้า">‹</button>
+          <button type="button" class="sim-arrow-btn" data-sim-next aria-label="สไลด์ถัดไป">›</button>
+        </div>
+      </div>
+
+      <div class="sim-tabs" role="tablist" aria-label="เลือกสไลด์ภาพรวมและจำลอง 3 มิติ">
+        <button type="button" role="tab" class="sim-tab is-active" data-sim-slide="0" aria-selected="true">ภาพรวม</button>
+        <button type="button" role="tab" class="sim-tab" data-sim-slide="1" aria-selected="false">ฐาน 1</button>
+        <button type="button" role="tab" class="sim-tab" data-sim-slide="2" aria-selected="false">ฐาน 2</button>
+        <button type="button" role="tab" class="sim-tab" data-sim-slide="3" aria-selected="false">ฐาน 3</button>
+        <button type="button" role="tab" class="sim-tab" data-sim-slide="4" aria-selected="false">ฐาน 4</button>
+        <button type="button" role="tab" class="sim-tab sim-tab-live" data-sim-slide="5" aria-selected="false">● ฟาร์มสด</button>
+      </div>
+
+      <div class="sim-viewport">
+        <div id="hero-original-scene" class="hero-original-scene">
+          <div class="orig-status"><span class="status-dot"></span>ระบบกำลังทำงาน</div>
+          <div class="orig-chips">
+            <span class="orig-chip">ดิน <strong>เหมาะสม</strong></span>
+            <span class="orig-chip">AI <strong>กำลังวิเคราะห์</strong></span>
+          </div>
+          <div class="field-scene orig-field-scene">
+            <div class="sun"></div>
+            <div class="cloud cloud-one"></div>
+            <div class="cloud cloud-two"></div>
+            <div class="hill hill-back"></div>
+            <div class="hill hill-front"></div>
+            <div class="plant-row row-one"></div>
+            <div class="plant-row row-two"></div>
+          </div>
+          <div class="orig-sensor-grid">
+            <article><span class="sensor-icon">T</span><div><small>อุณหภูมิ</small><strong>28°C</strong></div></article>
+            <article><span class="sensor-icon">H</span><div><small>ความชื้น</small><strong>64%</strong></div></article>
+            <article><span class="sensor-icon">S</span><div><small>ความชื้นดิน</small><strong>72%</strong></div></article>
+          </div>
+        </div>
+        <canvas id="hero-3d-canvas" aria-label="พื้นที่จำลอง 3 มิติ ลากเพื่อหมุนมุมมองได้" style="display:none;"></canvas>
+        <div id="hero-live-dash" class="hero-live-dash" hidden></div>
+        <span id="sim-drag-hint" class="sim-drag-hint" hidden>🖱 ลากหมุนมุมมอง 3D</span>
+      </div>
+
+      <div class="sim-info">
+        <h3 id="sim-slide-title">ภาพรวมฟาร์มอัจฉริยะ GLOBE LEQs xAIoT</h3>
+        <p id="sim-slide-desc">เชื่อมโยงเซนเซอร์โรงเรือน การตรวจวัดสิ่งแวดล้อม GLOBE และปัญญาประดิษฐ์สำหรับโรงเรียนอมก๋อยวิทยาคม</p>
+        <div id="sim-slide-controls" class="sim-controls"></div>
+        <div id="sim-slide-hud" class="sim-hud"></div>
+        <a id="sim-slide-link" class="sim-detail-link" href="#stations">สำรวจทั้ง 4 ฐานปฏิบัติการ →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="assets/js/hero-3d-sim.js" defer></script>  <section id="journey" class="journey-section" aria-labelledby="journey-title">
+  <div class="journey-shell">
+    <div class="journey-head">
+      <div>
+        <span class="kicker">One-Day Guided Journey · เส้นทางอบรม 5 ขั้นตอน</span>
+        <h2 id="journey-title">ทำตามลำดับครบ 5 ขั้น ปลดล็อกเกียรติบัตรจริงอัตโนมัติ</h2>
+      </div>
+              <a class="journey-status-pill" href="pages/participants.html">
+          🔑 ยืนยันตัวตนด้วยรหัส/PIN 4 หลัก หรือลงทะเบียนหน้างาน →
+        </a>
+          </div>
+
+    <div class="journey-grid">
+      <a class="journey-step " href="pages/participants.html">
+        <div class="journey-step-top">
+          <span class="journey-num">1</span>
+          <span class="journey-badge">เปิดรับลงทะเบียน</span>
+        </div>
+        <h3>ตรวจสอบรายชื่อ &amp; PIN</h3>
+        <p>กรอกรหัส 4 หลักสำหรับผู้มีรายชื่อ 40 คน หรือลงทะเบียนเพิ่มหน้างานทันที</p>
+      </a>
+
+      <a class="journey-step " href="pages/pretest.html">
+        <div class="journey-step-top">
+          <span class="journey-num">2</span>
+          <span class="journey-badge ">เปิดสอบ</span>
+        </div>
+        <h3>แบบทดสอบก่อนเรียน</h3>
+        <p>Pre-test 10 ข้อ วัดพื้นฐานก่อนเข้าฐานปฏิบัติการทั้ง 4 ฐาน</p>
+      </a>
+
+      <a class="journey-step" href="pages/materials.html">
+        <div class="journey-step-top">
+          <span class="journey-num">3</span>
+          <span class="journey-badge">4 ฐาน + 5 PDF</span>
+        </div>
+        <h3>ปฏิบัติการ 4 ฐาน &amp; สื่อ</h3>
+        <p>หมุนเวียนเรียนรู้ครบ 4 ฐาน พร้อมเอกสารคู่มือ PDF 5 เล่ม และฟาร์มจริง</p>
+      </a>
+
+      <a class="journey-step " href="pages/posttest.html">
+        <div class="journey-step-top">
+          <span class="journey-num">4</span>
+          <span class="journey-badge ">Post-test + ประเมิน</span>
+        </div>
+        <h3>Post-test &amp; ประเมินผล</h3>
+        <p>วัดความก้าวหน้าหลังอบรมและประเมินความพึงพอใจแบบไม่ระบุตัวตน</p>
+      </a>
+
+      <a class="journey-step " href="pages/certificate.html">
+        <div class="journey-step-top">
+          <span class="journey-num">5</span>
+          <span class="journey-badge">ปลดล็อกอัตโนมัติ</span>
+        </div>
+        <h3>รับเกียรติบัตรจริง (QR)</h3>
+        <p>ออกเลขที่เอกสารอัตโนมัติพร้อม QR Code ตรวจสอบความถูกต้องย้อนหลัง</p>
+      </a>
+    </div>
+  </div>
+</section>
+  <section id="nextgen-showcase" class="nextgen-showcase" aria-labelledby="ng-showcase-title">
+  <div class="ng-shell">
+    <div class="ng-hud-grid" aria-hidden="true"></div>
+
+    <div class="ng-header">
+      <div class="ng-title-block">
+        <span class="ng-eyebrow">
+          <span class="ng-pulse-dot" aria-hidden="true"></span>
+          Next-Gen Agri-AI Ecosystem · AR/XR · Deep Learning · Live IoT
+        </span>
+        <h2 id="ng-showcase-title">
+          ห้องปฏิบัติการอนาคต <span class="ng-grad-text">AR/XR 3D · AI Vision · Smart Farm</span>
+        </h2>
+        <p class="ng-subtitle">
+          ยกระดับการเรียนรู้เกษตรแม่นยำด้วยเทคโนโลยีจำลองโรงเรือน 3 มิติแบบโต้ตอบด้วยท่าทางมือ การวิเคราะห์โรคใบพืชด้วย Deep Learning &amp; Edge TinyML และการเชื่อมโยงข้อมูลสภาพอากาศจริงจากโรงเรียนอมก๋อยวิทยาคม
+        </p>
+      </div>
+
+      <div class="ng-hud-badge" aria-label="สถานะระบบปฏิบัติการอัจฉริยะ">
+        <div class="ng-jarvis-core" aria-hidden="true">
+          <span class="ng-ring-outer"></span>
+          <span class="ng-ring-inner"></span>
+          <span class="ng-core-dot"></span>
+        </div>
+        <div class="ng-hud-meta">
+          <strong>xAIoT HUD · 3 LAB PORTALS</strong>
+          <span>พร้อมใช้งานทั้งเดสก์ท็อปและมือถือ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ng-portal-grid">
+      <!-- Portal 1: AR / XR 3D Lab -->
+      <a class="ng-portal-card ng-portal-ar" href="pages/ar_xr_lab.html">
+        <div class="ng-portal-top">
+          <span class="ng-portal-badge">AR / XR 3D · Hand-Gesture</span>
+          <span class="ng-portal-index">01</span>
+        </div>
+
+        <div class="ng-portal-visual" aria-hidden="true">
+          <svg viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ngArStroke" x1="40" y1="20" x2="280" y2="115" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#22d3ee" />
+                <stop offset="1" stop-color="#34d399" />
+              </linearGradient>
+            </defs>
+            <!-- Wireframe 3D Smart Greenhouse -->
+            <path d="M58 98 L58 58 Q130 14 202 58 L202 98 Z" stroke="url(#ngArStroke)" stroke-width="2" fill="rgba(6,182,212,0.12)" />
+            <path d="M88 98 L88 46 Q130 22 172 46 L172 98" stroke="#67e8f9" stroke-width="1.4" stroke-dasharray="4 3" />
+            <path d="M58 98 L202 98 M58 76 L202 76 M130 33 L130 98" stroke="rgba(52,211,153,0.7)" stroke-width="1.3" />
+            <!-- Mist & Plant Nodes -->
+            <circle cx="96" cy="86" r="5" fill="#34d399" />
+            <circle cx="130" cy="86" r="5" fill="#22d3ee" />
+            <circle cx="164" cy="86" r="5" fill="#34d399" />
+            <!-- Hand Gesture Target Ring -->
+            <circle cx="246" cy="64" r="28" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="5 4" />
+            <circle cx="246" cy="64" r="18" stroke="#34d399" stroke-width="1.5" />
+            <path d="M238 68 V56 M244 68 V52 M250 68 V54 M256 68 V58 M236 68 C236 76 256 76 256 68" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round" />
+            <text x="16" y="24" fill="#67e8f9" font-size="10" font-family="Space Grotesk, sans-serif" font-weight="700">3D VPD SCENE</text>
+            <text x="218" y="110" fill="#a7f3d0" font-size="9.5" font-family="Space Grotesk, sans-serif" font-weight="700">GESTURE AR</text>
+          </svg>
+        </div>
+
+        <h3>AR / XR 3D Smart Greenhouse</h3>
+        <p>
+          สำรวจโรงเรือนอัจฉริยะ 3 มิติแบบเรียลไทม์ ทดลองควบคุมพ่นหมอก แสงสว่าง และการระบายอากาศผ่าน Hand-Gesture AR Simulation
+        </p>
+
+        <div class="ng-chip-row">
+          <span class="ng-chip">Three.js 3D</span>
+          <span class="ng-chip">Hand-Gesture AR</span>
+          <span class="ng-chip">Microclimate Sim</span>
+        </div>
+
+        <div class="ng-portal-cta">
+          <span>เปิดห้องแล็บ AR / XR 3D</span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <!-- Portal 2: AI Deep Learning Vision & Edge TinyML -->
+      <a class="ng-portal-card ng-portal-ai" href="pages/ai_deep_learning.html">
+        <div class="ng-portal-top">
+          <span class="ng-portal-badge">AI Deep Learning · TinyML</span>
+          <span class="ng-portal-index">02</span>
+        </div>
+
+        <div class="ng-portal-visual" aria-hidden="true">
+          <div class="ng-scan-beam"></div>
+          <svg viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ngAiStroke" x1="30" y1="20" x2="290" y2="110" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#c084fc" />
+                <stop offset="1" stop-color="#22d3ee" />
+              </linearGradient>
+            </defs>
+            <!-- Leaf Vision Scanner Box -->
+            <rect x="28" y="24" width="96" height="82" rx="12" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="6 4" fill="rgba(139,92,246,0.12)" />
+            <path d="M76 92 C54 84 48 54 78 36 C104 52 98 84 76 92 Z" fill="rgba(52,211,153,0.34)" stroke="#34d399" stroke-width="2" />
+            <path d="M76 92 L77 45 M76 74 L65 65 M77 62 L88 55" stroke="#a7f3d0" stroke-width="1.5" stroke-linecap="round" />
+            <!-- Neural Network MLP Layers -->
+            <g stroke="url(#ngAiStroke)" stroke-width="1.2" opacity="0.72">
+              <line x1="162" y1="36" x2="216" y2="28" />
+              <line x1="162" y1="36" x2="216" y2="64" />
+              <line x1="162" y1="64" x2="216" y2="28" />
+              <line x1="162" y1="64" x2="216" y2="64" />
+              <line x1="162" y1="64" x2="216" y2="100" />
+              <line x1="162" y1="92" x2="216" y2="64" />
+              <line x1="162" y1="92" x2="216" y2="100" />
+              <line x1="216" y1="28" x2="274" y2="48" />
+              <line x1="216" y1="64" x2="274" y2="48" />
+              <line x1="216" y1="64" x2="274" y2="82" />
+              <line x1="216" y1="100" x2="274" y2="82" />
+            </g>
+            <circle cx="162" cy="36" r="6" fill="#22d3ee" />
+            <circle cx="162" cy="64" r="6" fill="#22d3ee" />
+            <circle cx="162" cy="92" r="6" fill="#22d3ee" />
+            <circle cx="216" cy="28" r="6.5" fill="#c084fc" />
+            <circle cx="216" cy="64" r="6.5" fill="#a855f7" />
+            <circle cx="216" cy="100" r="6.5" fill="#c084fc" />
+            <circle cx="274" cy="48" r="7.5" fill="#34d399" />
+            <circle cx="274" cy="82" r="7.5" fill="#f472b6" />
+            <text x="150" y="118" fill="#e9d5ff" font-size="9.5" font-family="Space Grotesk, sans-serif" font-weight="700">CNN VISION + TINYML MLP</text>
+          </svg>
+        </div>
+
+        <h3>AI Leaf Vision &amp; Edge TinyML</h3>
+        <p>
+          ห้องแล็บจำแนกสุขภาพใบพืชด้วย Deep Learning Vision พร้อมทดลองเทรนโครงข่ายประสาทเทียม TinyML MLP บนเบราว์เซอร์
+        </p>
+
+        <div class="ng-chip-row">
+          <span class="ng-chip">Leaf Vision CNN</span>
+          <span class="ng-chip">Edge TinyML MLP</span>
+          <span class="ng-chip">Explainable xAI</span>
+        </div>
+
+        <div class="ng-portal-cta">
+          <span>เข้าสู่แล็บ AI Deep Learning</span>
+          <span aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <!-- Portal 3: Omkoi-STI Live Telemetry & VPD Control Cockpit -->
+      <a class="ng-portal-card ng-portal-farm" href="https://org02.rbru.ac.th/public/omkoi-xaiot2027/smartfarm/index.php" data-smartfarm-link="display" target="_blank" rel="noopener noreferrer">
+        <div class="ng-portal-top">
+          <span class="ng-portal-badge">Live Telemetry · VPD Cockpit</span>
+          <span class="ng-portal-index">03</span>
+        </div>
+
+        <div class="ng-portal-visual" aria-hidden="true">
+          <svg viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ngFarmLine" x1="20" y1="95" x2="220" y2="35" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f59e0b" />
+                <stop offset="0.55" stop-color="#34d399" />
+                <stop offset="1" stop-color="#22d3ee" />
+              </linearGradient>
+              <linearGradient id="ngFarmArea" x1="0" y1="30" x2="0" y2="112" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#34d399" stop-opacity="0.34" />
+                <stop offset="1" stop-color="#34d399" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <!-- Telemetry Graph -->
+            <path d="M22 98 C52 84, 72 52, 102 64 C132 76, 152 38, 184 44 C202 47, 212 36, 224 32 L224 106 L22 106 Z" fill="url(#ngFarmArea)" />
+            <path d="M22 98 C52 84, 72 52, 102 64 C132 76, 152 38, 184 44 C202 47, 212 36, 224 32" stroke="url(#ngFarmLine)" stroke-width="3" stroke-linecap="round" />
+            <circle cx="102" cy="64" r="4.5" fill="#fbbf24" />
+            <circle cx="184" cy="44" r="4.5" fill="#34d399" />
+            <circle cx="224" cy="32" r="5" fill="#22d3ee" />
+            <!-- VPD Gauge Arc -->
+            <path d="M244 82 A28 28 0 1 1 298 82" stroke="rgba(255,255,255,0.16)" stroke-width="6" stroke-linecap="round" />
+            <path d="M244 82 A28 28 0 0 1 288 46" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" />
+            <text x="271" y="72" text-anchor="middle" fill="#ffffff" font-size="12" font-family="Space Grotesk, sans-serif" font-weight="700">0.95</text>
+            <text x="271" y="85" text-anchor="middle" fill="#fde68a" font-size="8.5" font-family="Space Grotesk, sans-serif" font-weight="700">VPD kPa</text>
+            <text x="22" y="24" fill="#fde68a" font-size="10" font-family="Space Grotesk, sans-serif" font-weight="700">OMKOI-STI LIVE STREAM</text>
+          </svg>
+          <span class="ng-waveform"><i></i><i></i><i></i><i></i></span>
+        </div>
+
+        <h3>Omkoi-STI Live Telemetry Cockpit</h3>
+        <p>
+          ติดตามค่าเซนเซอร์สภาพอากาศ ความชื้นดิน ค่า VPD และการควบคุมระบบน้ำในโรงเรือนจริงของโรงเรียนอมก๋อยวิทยาคมแบบสด
+        </p>
+
+        <div class="ng-chip-row">
+          <span class="ng-chip">Live IoT Feed</span>
+          <span class="ng-chip">VPD Control</span>
+          <span class="ng-chip">GLOBE Climate</span>
+        </div>
+
+        <div class="ng-portal-cta">
+          <span>เปิดแดชบอร์ด Omkoi-STI</span>
+          <span aria-hidden="true">↗</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+  <section class="metric-strip" aria-label="ภาพรวมโครงการ">
+  <article><strong>4</strong><span>ฐานปฏิบัติการ</span></article>
+  <article><strong>40</strong><span>นักเรียน (2 กลุ่ม ๆ ละ 20 คน)</span></article>
+  <article><strong>31 ม.ค.</strong><span>พ.ศ. 2570 · อมก๋อยวิทยาคม</span></article>
+  <article><strong>xAIoT</strong><span>GLOBE &amp; Smart Farm AI</span></article>
+</section>
+  <section id="school" class="school-profile section" aria-labelledby="school-profile-title">
+  <div class="school-profile-image">
+    <a href="https://omkoi.ac.th/" target="_blank" rel="noopener noreferrer">
+      <img
+        src="assets/images/omkoi-school-banner.jpg"
+        alt="แบนเนอร์โรงเรียนอมก๋อยวิทยาคม แสดงตราสัญลักษณ์ ชื่อโรงเรียน และภาพอาคารเรียน"
+        width="1700"
+        height="680"
+        loading="lazy"
+      />
+    </a>
+    <p>ภาพและตราสัญลักษณ์: <a href="https://omkoi.ac.th/" target="_blank" rel="noopener noreferrer">เว็บไซต์ทางการโรงเรียนอมก๋อยวิทยาคม</a></p>
+  </div>
+  <div class="school-profile-copy">
+    <span class="kicker">Omkoi Wittayakom School</span>
+    <h2 id="school-profile-title">โรงเรียนอมก๋อยวิทยาคม</h2>
+    <p>สถานศึกษาในสังกัดสำนักงานเขตพื้นที่การศึกษามัธยมศึกษาเชียงใหม่ ผู้อำนวยการโรงเรียน นายทัณฑธร อินทะวงศ์ ร่วมจัดโครงการอัจฉริยะเกษตรประณีตในโรงเรียน (STI) ตามหนังสืออ้างอิง ที่ ศธ 04371.32/ ลงวันที่ 11 ธันวาคม 2569 ร่วมกับหน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS) คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี</p>
+    <address>ห้องศูนย์นวัตกรรมและเทคโนโลยีเพื่อการศึกษา โรงเรียนอมก๋อยวิทยาคม<br />หมู่ 1 ตำบลอมก๋อย อำเภออมก๋อย จังหวัดเชียงใหม่ 50310</address>
+    <div class="school-contact">
+      <a href="tel:+66851072019"><span>ผู้ประสานงาน · ว่าที่ ร.ต.หญิง กันตนา ธรรมวรรณ์</span><strong>08 5107 2019</strong></a>
+      <a href="tel:+6653467061"><span>กลุ่มบริหารวิชาการ</span><strong>0 5346 7061</strong></a>
+      <a href="mailto:admin@omkoi.ac.th"><span>อีเมล</span><strong>admin@omkoi.ac.th</strong></a>
+    </div>
+    <a class="school-official-link" href="https://omkoi.ac.th/" target="_blank" rel="noopener noreferrer">
+      เยี่ยมชมเว็บไซต์โรงเรียน <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+  <section id="stations" class="stations section">
+  <div class="section-heading">
+    <div><span class="kicker">สำรวจตามฐาน</span><h2>4 ฐานปฏิบัติการ GLOBE xAIoT</h2></div>
+    <p>นักเรียน 40 คน แบ่งเป็น 2 กลุ่ม ๆ ละ 20 คน หมุนเวียนเรียนรู้ครบทั้ง 4 ฐาน ตลอดวัน</p>
+  </div>
+  <div class="station-grid">
+    <article class="station-card station-green">
+      <div class="station-number">01</div><div class="station-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54V28M32 28C18 28 12 18 12 10c14 0 20 8 20 18Zm0 9C46 37 52 27 52 19c-14 0-20 8-20 18Z"/></svg></div>
+      <h3>ส่วนประกอบและการติดตั้งระบบสมาร์ทฟาร์มในโรงเรือน</h3><p>เรียนรู้โครงสร้าง อุปกรณ์ และการตรวจเช็กตู้ควบคุมปั๊มน้ำและบอร์ด ESP32 HandySense เดิมของโรงเรียน · วิทยากร: ผศ.อรรถกร คำฉัตร, ผศ.ดร.ชีวะ ทัศนา</p><button type="button" class="station-link" data-station="1">ดูรายละเอียด <span>→</span></button>
+    </article>
+    <article class="station-card station-blue">
+      <div class="station-number">02</div><div class="station-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20"/><path d="M32 12c8 8 12 14 12 20 0 7-5 12-12 12s-12-5-12-12c0-6 4-12 12-20Z"/></svg></div>
+      <h3>การตรวจวัดสิ่งแวดล้อมตามแนวทาง GLOBE ภายใต้การเปลี่ยนแปลงสภาพภูมิอากาศ</h3><p>ฝึกตรวจวัดและบันทึกข้อมูลสิ่งแวดล้อมตามหลักการ GLOBE · วิทยากร: ผศ.ดร.ณมนรัก คำฉัตร, ผศ.ดร.จิรภัทร จันทมาลี</p><button type="button" class="station-link" data-station="2">ดูการวัด <span>→</span></button>
+    </article>
+    <article class="station-card station-orange">
+      <div class="station-number">03</div><div class="station-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 44V22h28v22M24 44V32h16v12M32 22V12M12 50h40"/></svg></div>
+      <h3>การควบคุมสภาพแวดล้อมและระบบน้ำในโรงเรือน</h3><p>ตั้งค่าเงื่อนไขควบคุมสภาพแวดล้อม ทดสอบตู้ควบคุมวาล์วไฟฟ้า BV2012-32 และระบบให้น้ำ HandySense · วิทยากร: ผศ.อรรถกร คำฉัตร, ผศ.ดร.ณมนรัก คำฉัตร</p><button type="button" class="station-link" data-station="3">ลองตั้งค่า <span>→</span></button>
+    </article>
+    <article class="station-card station-purple">
+      <div class="station-number">04</div><div class="station-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="16" width="32" height="32" rx="6"/><path d="M24 24h16v16H24zM24 8v8M40 8v8M24 48v8M40 48v8M8 24h8M8 40h8M48 24h8M48 40h8"/></svg></div>
+      <h3>GLOBE xAIoT จากข้อมูลเซนเซอร์สู่แดชบอร์ดและปัญญาประดิษฐ์</h3><p>เชื่อมโยงข้อมูลเซนเซอร์สู่แดชบอร์ดและการวิเคราะห์ด้วย AI · วิทยากร: ผศ.ดร.ชีวะ ทัศนา, ผศ.ดร.จิรภัทร จันทมาลี</p><button type="button" class="station-link" data-station="4">เรียนรู้ระบบ <span>→</span></button>
+    </article>
+  </div>
+</section>
+    <section id="dashboard" class="dashboard-section section">
+  <div class="dashboard-copy">
+    <span class="kicker">Realtime GLOBE xAIoT Simulator</span><h2>แดชบอร์ด AIoT</h2>
+    <p>จำลองข้อมูลสิ่งแวดล้อมตามแนวทาง GLOBE ภายใต้สภาพอากาศอำเภออมก๋อย พร้อมสลับโหมดรดน้ำอัตโนมัติ (Auto) หรือสั่งงานด้วยตนเอง (Manual)</p>
+    <div class="dashboard-presets" role="group" aria-label="เลือกสถานการณ์จำลองสภาพอากาศอมก๋อย">
+      <button type="button" class="preset-btn is-active" data-preset="morning">เช้าอากาศเย็น</button>
+      <button type="button" class="preset-btn" data-preset="noon">แดดจัดดินแห้ง</button>
+      <button type="button" class="preset-btn" data-preset="rain">ฝนตกความชื้นสูง</button>
+    </div>
+    <div class="irrigation-panel">
+      <div><span>โหมดควบคุมอัตโนมัติ (Auto AIoT)</span><strong id="auto-mode-label">เปิดอัตโนมัติ</strong></div>
+      <label class="switch"><input id="auto-mode-toggle" type="checkbox" checked /><span></span><span class="sr-only">สลับโหมดอัตโนมัติ</span></label>
+    </div>
+    <div class="irrigation-panel">
+      <div><span>สถานะปั๊มรดน้ำในโรงเรือน</span><strong id="pump-status">ปิดอยู่</strong></div>
+      <label class="switch"><input id="pump-toggle" type="checkbox" /><span></span><span class="sr-only">เปิดระบบรดน้ำ</span></label>
+    </div>
+    <p style="margin-top:20px;margin-bottom:0;opacity:1;">
+      <a class="button button-light" href="https://org02.rbru.ac.th/public/omkoi-xaiot2027/smartfarm/index.php" data-smartfarm-link="display" target="_blank" rel="noopener noreferrer">เปิดระบบควบคุมฟาร์มจริง (Standalone Smart Farm) <span>→</span></a>
+    </p>
+  </div>
+  <div class="dashboard">
+    <div class="dashboard-top"><div><span class="live-badge"><i></i> SIMULATED LIVE</span><h3>โรงเรือนอัจฉริยะ — อมก๋อยวิทยาคม</h3></div><span id="clock">--:--:--</span></div>
+    <div class="dashboard-metrics">
+      <article><span>อุณหภูมิอากาศ</span><strong id="metric-temp">22.5°C</strong><small>GLOBE Air Temp</small></article>
+      <article><span>ความชื้นสัมพัทธ์</span><strong id="metric-humidity">74.0%</strong><small>Air Humidity</small></article>
+      <article><span>ความชื้นดิน</span><strong id="metric-soil">68.0%</strong><small class="trend-up">เหมาะสม</small></article>
+      <article><span>ความเข้มแสง</span><strong id="metric-light">18,400 lx</strong><small>Solar Lux</small></article>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title"><div><span>แนวโน้มความชื้นดิน (จำลอง)</span><strong>ข้อมูลเซนเซอร์ต่อเนื่อง</strong></div><div class="chart-legend"><i></i> ความชื้นดิน (%)</div></div>
+      <svg class="chart" viewBox="0 0 700 220" role="img" aria-label="กราฟความชื้นดินจำลอง">
+        <g class="grid"><line x1="40" y1="30" x2="680" y2="30"/><line x1="40" y1="75" x2="680" y2="75"/><line x1="40" y1="120" x2="680" y2="120"/><line x1="40" y1="165" x2="680" y2="165"/></g>
+        <path id="soil-chart-area" class="chart-area" d="M40 150 C90 140 115 145 150 126 S220 98 255 112 S320 150 355 132 S420 78 465 92 S530 136 565 118 S630 58 680 72 L680 190 L40 190Z"/>
+        <path id="soil-chart-line" class="chart-line" d="M40 150 C90 140 115 145 150 126 S220 98 255 112 S320 150 355 132 S420 78 465 92 S530 136 565 118 S630 58 680 72"/>
+        <g class="chart-labels"><text x="40" y="210">T-6</text><text x="150" y="210">T-5</text><text x="255" y="210">T-4</text><text x="355" y="210">T-3</text><text x="465" y="210">T-2</text><text x="565" y="210">T-1</text><text x="650" y="210">Now</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+  <section id="learning" class="learning-section section">
+  <div class="section-heading">
+    <div><span class="kicker">Learn by doing</span><h2>เรียนรู้เป็นขั้นตอน</h2></div>
+    <p>เริ่มจากเตรียมระบบ ทำความเข้าใจข้อมูล แล้วนำความรู้ไปออกแบบแนวคิด Smart Farm</p>
+  </div>
+  <div class="learning-grid">
+    <a class="learning-card" href="pages/assembly.html">
+      <span class="learning-count">01 / เตรียม</span>
+      <h3>คู่มือประกอบกิจกรรม</h3>
+      <p>เตรียมพื้นที่ อุปกรณ์ และแนวทางหมุนเวียนฐานสำหรับผู้จัด</p>
+      <span class="learning-action">เปิดคู่มือ <b>→</b></span>
+    </a>
+    <a class="learning-card" href="pages/coding.html">
+      <span class="learning-count">02 / ทดลอง</span>
+      <h3>อ่านค่าและตรรกะควบคุม</h3>
+      <p>ทดลองอ่านค่าความชื้นและเงื่อนไขการให้คำแนะนำรดน้ำ</p>
+      <span class="learning-action">เริ่มบทเรียน <b>→</b></span>
+    </a>
+    <a class="learning-card" href="pages/project.html">
+      <span class="learning-count">03 / ออกแบบ</span>
+      <h3>ใบงานออกแบบโครงงาน</h3>
+      <p>วางปัญหา ตัวแปร เซนเซอร์ และแนวทางทดสอบโครงงานของกลุ่ม</p>
+      <span class="learning-action">เปิดใบงาน <b>→</b></span>
+    </a>
+    <a class="learning-card learning-card-soft" href="pages/quiz.html">
+      <span class="learning-count">04 / วัดผล</span>
+      <h3>แบบทดสอบก่อน-หลังเรียน</h3>
+      <p>ประเมินความเข้าใจทั้ง 4 ฐานปฏิบัติการ GLOBE xAIoT พร้อมเฉลยอธิบายทันที</p>
+      <span class="learning-action">เริ่มทำแบบทดสอบ <b>→</b></span>
+    </a>
+  </div>
+  <a class="assistant-shortcut" href="pages/diagnostics.html">
+    <span aria-hidden="true">⚙</span>
+    <span><strong>ตรวจทดสอบระบบเดิม HandySense และตู้ควบคุมของโรงเรียน</strong><small>ดูภาพอุปกรณ์จริง 6 จุด ตารางอุปกรณ์ 12 รายการ คู่มือซ่อมบำรุง และบันทึกผลตรวจภาคสนาม</small></span>
+    <b>→</b>
+  </a>
+  <a class="assistant-shortcut" href="pages/ai_assistant.html">
+    <span aria-hidden="true">?</span>
+    <span><strong>มีคำถามเกี่ยวกับกิจกรรม?</strong><small>เปิดคลังคำตอบและคำถามที่พบบ่อย</small></span>
+    <b>→</b>
+  </a>
+</section>
+  <section id="schedule" class="schedule-section section">
+  <div class="section-heading">
+    <div>
+      <span class="kicker">วันอาทิตย์ที่ 31 มกราคม พ.ศ. 2570</span>
+      <h2>กำหนดการอบรมเชิงปฏิบัติการ</h2>
+      <span id="schedule-status" class="schedule-status" aria-live="polite">วันจัดกิจกรรม 31 มกราคม พ.ศ. 2570</span>
+    </div>
+    <p>ณ ห้องศูนย์นวัตกรรมและเทคโนโลยีเพื่อการศึกษา โรงเรียนอมก๋อยวิทยาคม · นักเรียน 40 คน (แบ่ง 2 กลุ่ม ๆ ละ 20 คน)</p>
+  </div>
+  <div class="timeline">
+    <article class="schedule-item" data-start="2027-01-31T08:00:00+07:00" data-end="2027-01-31T08:30:00+07:00"><time>08.00–08.30</time><div><span>01</span><h3>ลงทะเบียน</h3><p>รับเอกสารประกอบการอบรมและตรวจสอบรายชื่อผู้เข้าร่วมอบรม</p></div></article>
+    <article class="schedule-item" data-start="2027-01-31T08:30:00+07:00" data-end="2027-01-31T08:50:00+07:00"><time>08.30–08.50</time><div><span>02</span><h3>พิธีเปิด</h3><p>กล่าวเปิดโครงการและชี้แจงวัตถุประสงค์โครงการอัจฉริยะเกษตรประณีตในโรงเรียน (STI)</p></div></article>
+    <article class="schedule-item" data-start="2027-01-31T08:50:00+07:00" data-end="2027-01-31T09:00:00+07:00"><time>08.50–09.00</time><div><span>03</span><h3>จัดกลุ่มผู้เข้าอบรม</h3><p>แบ่งนักเรียน 40 คน ออกเป็น 2 กลุ่ม ๆ ละ 20 คน เพื่อหมุนเวียนเข้าฐานปฏิบัติการ</p></div></article>
+    <article class="schedule-item" data-start="2027-01-31T09:00:00+07:00" data-end="2027-01-31T10:30:00+07:00"><time>09.00–10.30</time><div><span>04</span><h3>ปฏิบัติการรอบเช้า (รอบที่ 1)</h3><p>กลุ่ม 1: ฐานที่ 1 ส่วนประกอบและการติดตั้งระบบสมาร์ทฟาร์มในโรงเรือน (ผศ.อรรถกร คำฉัตร, ผศ.ดร.ชีวะ ทัศนา) · กลุ่ม 2: ฐานที่ 2 การตรวจวัดสิ่งแวดล้อมตามแนวทาง GLOBE ภายใต้การเปลี่ยนแปลงสภาพภูมิอากาศ (ผศ.ดร.ณมนรัก คำฉัตร, ผศ.ดร.จิรภัทร จันทมาลี)</p></div></article>
+    <article class="schedule-item" data-start="2027-01-31T10:30:00+07:00" data-end="2027-01-31T12:00:00+07:00"><time>10.30–12.00</time><div><span>05</span><h3>ปฏิบัติการรอบเช้า (รอบที่ 2 — สลับฐาน)</h3><p>กลุ่ม 1: ฐานที่ 2 การตรวจวัดสิ่งแวดล้อมตามแนวทาง GLOBE ฯ (ผศ.ดร.ณมนรัก คำฉัตร, ผศ.ดร.จิรภัทร จันทมาลี) · กลุ่ม 2: ฐานที่ 1 ส่วนประกอบและการติดตั้งระบบสมาร์ทฟาร์มในโรงเรือน (ผศ.อรรถกร คำฉัตร, ผศ.ดร.ชีวะ ทัศนา)</p></div></article>
+    <article class="schedule-item" data-start="2027-01-31T12:00:00+07:00" data-end="2027-01-31T13:00:00+07:00"><time>12.00–13.00</time><div><span>06</span><h3>พักรับประทานอาหารกลางวัน</h3><p>พักรับประทานอาหารกลางวันและเตรียมความพร้อมสำหรับกิจกรรมภาคบ่าย</p></div></article>
+    <article class="schedule-item" data-start="2027-01-31T13:00:00+07:00" data-end="2027-01-31T14:30:00+07:00"><time>13.00–14.30</time><div><span>07</span><h3>ปฏิบัติการรอบบ่าย (รอบที่ 1)</h3><p>กลุ่ม 1: ฐานที่ 3 การควบคุมสภาพแวดล้อมและระบบน้ำในโรงเรือน (ผศ.อรรถกร คำฉัตร, ผศ.ดร.ณมนรัก คำฉัตร) · กลุ่ม 2: ฐานที่ 4 GLOBE xAIoT จากข้อมูลเซนเซอร์สู่แดชบอร์ดและปัญญาประดิษฐ์ (ผศ.ดร.ชีวะ ทัศนา, ผศ.ดร.จิรภัทร จันทมาลี)</p></div></article>
+    <article class="schedule-item" data-start="2027-01-31T14:30:00+07:00" data-end="2027-01-31T16:00:00+07:00"><time>14.30–16.00</time><div><span>08</span><h3>ปฏิบัติการรอบบ่าย (รอบที่ 2 — สลับฐาน)</h3><p>กลุ่ม 1: ฐานที่ 4 GLOBE xAIoT จากข้อมูลเซนเซอร์สู่แดชบอร์ดและปัญญาประดิษฐ์ (ผศ.ดร.ชีวะ ทัศนา, ผศ.ดร.จิรภัทร จันทมาลี) · กลุ่ม 2: ฐานที่ 3 การควบคุมสภาพแวดล้อมและระบบน้ำในโรงเรือน (ผศ.อรรถกร คำฉัตร, ผศ.ดร.ณมนรัก คำฉัตร)</p></div></article>
+  </div>
+</section>
+  <section id="speakers" class="speakers-section section" aria-labelledby="speakers-title">
+  <div class="section-heading">
+    <div>
+      <span class="kicker">ทีมวิทยากร · LEQS RBRU</span>
+      <h2 id="speakers-title">คณะวิทยากรประจำฐานปฏิบัติการ</h2>
+    </div>
+    <p>หน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS) คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี</p>
+  </div>
+  <div class="speakers-grid">
+          <article class="speaker-card">
+        <div class="speaker-avatar">
+          <img
+            src="assets/images/speakers/ghibli_pixar_attakorn.jpg"
+            alt="ภาพวิทยากร ผศ.อรรถกร คำฉัตร"
+            width="112"
+            height="112"
+            loading="lazy"
+          />
+        </div>
+        <span class="speaker-badge">ฐานที่ 1 &amp; ฐานที่ 3</span>
+        <h3>ผศ.อรรถกร คำฉัตร</h3>
+        <p class="speaker-role">วิทยากรประจำระบบสมาร์ทฟาร์มและการควบคุมในโรงเรือน</p>
+        <ul class="speaker-stations">
+                      <li>ฐานที่ 1: ส่วนประกอบและการติดตั้งระบบสมาร์ทฟาร์มในโรงเรือน</li>
+                      <li>ฐานที่ 3: การควบคุมสภาพแวดล้อมและระบบน้ำในโรงเรือน</li>
+                  </ul>
+      </article>
+          <article class="speaker-card">
+        <div class="speaker-avatar">
+          <img
+            src="assets/images/speakers/ghibli_pixar_chewa.jpg"
+            alt="ภาพวิทยากร ผศ.ดร.ชีวะ ทัศนา"
+            width="112"
+            height="112"
+            loading="lazy"
+          />
+        </div>
+        <span class="speaker-badge">ฐานที่ 1 &amp; ฐานที่ 4</span>
+        <h3>ผศ.ดร.ชีวะ ทัศนา</h3>
+        <p class="speaker-role">วิทยากรประจำระบบสมาร์ทฟาร์มและ GLOBE xAIoT</p>
+        <ul class="speaker-stations">
+                      <li>ฐานที่ 1: ส่วนประกอบและการติดตั้งระบบสมาร์ทฟาร์มในโรงเรือน</li>
+                      <li>ฐานที่ 4: GLOBE xAIoT จากข้อมูลเซนเซอร์สู่แดชบอร์ดและปัญญาประดิษฐ์</li>
+                  </ul>
+      </article>
+          <article class="speaker-card">
+        <div class="speaker-avatar">
+          <img
+            src="assets/images/speakers/ghibli_pixar_namonrak.jpg"
+            alt="ภาพวิทยากร ผศ.ดร.ณมนรัก คำฉัตร"
+            width="112"
+            height="112"
+            loading="lazy"
+          />
+        </div>
+        <span class="speaker-badge">ฐานที่ 2 &amp; ฐานที่ 3</span>
+        <h3>ผศ.ดร.ณมนรัก คำฉัตร</h3>
+        <p class="speaker-role">วิทยากรประจำการตรวจวัดสิ่งแวดล้อม GLOBE และระบบโรงเรือน</p>
+        <ul class="speaker-stations">
+                      <li>ฐานที่ 2: การตรวจวัดสิ่งแวดล้อมตามแนวทาง GLOBE ภายใต้การเปลี่ยนแปลงสภาพภูมิอากาศ</li>
+                      <li>ฐานที่ 3: การควบคุมสภาพแวดล้อมและระบบน้ำในโรงเรือน</li>
+                  </ul>
+      </article>
+          <article class="speaker-card">
+        <div class="speaker-avatar">
+          <img
+            src="assets/images/speakers/ghibli_pixar_jirapat.jpg"
+            alt="ภาพวิทยากร ผศ.ดร.จิรภัทร จันทมาลี"
+            width="112"
+            height="112"
+            loading="lazy"
+          />
+        </div>
+        <span class="speaker-badge">ฐานที่ 2 &amp; ฐานที่ 4</span>
+        <h3>ผศ.ดร.จิรภัทร จันทมาลี</h3>
+        <p class="speaker-role">วิทยากรประจำการตรวจวัดสิ่งแวดล้อม GLOBE และ GLOBE xAIoT</p>
+        <ul class="speaker-stations">
+                      <li>ฐานที่ 2: การตรวจวัดสิ่งแวดล้อมตามแนวทาง GLOBE ภายใต้การเปลี่ยนแปลงสภาพภูมิอากาศ</li>
+                      <li>ฐานที่ 4: GLOBE xAIoT จากข้อมูลเซนเซอร์สู่แดชบอร์ดและปัญญาประดิษฐ์</li>
+                  </ul>
+      </article>
+          <article class="speaker-card">
+        <div class="speaker-avatar">
+          <img
+            src="assets/images/speakers/ghibli_pixar_nipat.jpg"
+            alt="ภาพวิทยากร รศ.ดร.นิภัทร เปี่ยมอรุณ"
+            width="112"
+            height="112"
+            loading="lazy"
+          />
+        </div>
+        <span class="speaker-badge">ทีมงานวิชาการ LEQS</span>
+        <h3>รศ.ดร.นิภัทร เปี่ยมอรุณ</h3>
+        <p class="speaker-role">ทีมงานวิชาการหน่วย LEQS · สาขาวิชาเคมีวิเคราะห์ คณะวิทยาศาสตร์และเทคโนโลยี มรภ.รำไพพรรณี</p>
+        <ul class="speaker-stations">
+                      <li>การวิเคราะห์คุณภาพสิ่งแวดล้อมและมาตรฐานห้องปฏิบัติการ</li>
+                      <li>ที่ปรึกษาเชิงวิชาการด้านเคมีวิเคราะห์และการสอบเทียบ</li>
+                  </ul>
+      </article>
+          <article class="speaker-card">
+        <div class="speaker-avatar">
+          <img
+            src="assets/images/speakers/ghibli_pixar_nantaporn.jpg"
+            alt="ภาพวิทยากร รศ.ดร.นันทพร มูลรังษี"
+            width="112"
+            height="112"
+            loading="lazy"
+          />
+        </div>
+        <span class="speaker-badge">ทีมงานวิชาการ LEQS</span>
+        <h3>รศ.ดร.นันทพร มูลรังษี</h3>
+        <p class="speaker-role">ทีมงานวิชาการหน่วย LEQS · สาขาวิชาเคมีวิเคราะห์ คณะวิทยาศาสตร์และเทคโนโลยี มรภ.รำไพพรรณี</p>
+        <ul class="speaker-stations">
+                      <li>การตรวจวิเคราะห์คุณภาพดิน น้ำ และสิ่งแวดล้อม</li>
+                      <li>ที่ปรึกษาเชิงวิชาการด้านการตรวจวัดและประเมินคุณภาพสิ่งแวดล้อม</li>
+                  </ul>
+      </article>
+      </div>
+</section>
+    <section id="guide" class="guide-section section">
+  <div class="guide-card">
+    <div><span class="kicker">สำหรับผู้จัดและครูผู้ประสานงาน</span><h2>เตรียมพร้อมจัดกิจกรรม</h2><p>ตรวจระบบ แนะนำอุปกรณ์ และอธิบายผลการทดลองด้วยคู่มือประกอบการจัดกิจกรรม</p></div>
+    <div class="guide-actions">
+      <a class="button button-primary" href="pages/assembly.html">เปิดคู่มือ <span>↗</span></a>
+      <button class="button button-light" type="button" id="copy-link">คัดลอกลิงก์ <span>⌁</span></button>
+    </div>
+  </div>
+</section>
+</main>
+
+    <footer class="site-footer" aria-label="ส่วนท้ายเว็บไซต์">
+      <div class="site-footer-inner">
+        <div class="site-footer-grid">
+          <!-- Column 1: Brand & Partnership -->
+          <div class="footer-col">
+            <a class="footer-brand-wrap" href="index.html">
+              <img class="footer-logo-img" src="assets/images/leqs-xaiot-logo.svg" alt="LEQs xAIoT — Local Environmental Quality Service" />
+            </a>
+            <p class="footer-desc">
+              ศูนย์การเรียนรู้และอบรมเชิงปฏิบัติการ <strong>GLOBE LEQs xAIoT</strong> ภายใต้โครงการอัจฉริยะเกษตรประณีตในโรงเรียน (Science Technology Innovation : STI)
+              ความร่วมมือระหว่าง <strong>คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี (LEQS)</strong> และ <strong>โรงเรียนอมก๋อยวิทยาคม จังหวัดเชียงใหม่</strong>
+            </p>
+            <div class="footer-partner-pills">
+              <span>LEQS RBRU</span>
+              <span>โรงเรียนอมก๋อยวิทยาคม</span>
+              <span>GLOBE xAIoT</span>
+            </div>
+          </div>
+
+          <!-- Column 2: เมนูหลัก & บทเรียน -->
+          <div class="footer-col">
+            <h3 class="footer-heading">เมนูหลักและบทเรียน</h3>
+            <ul class="footer-link-list">
+              <li><a href="index.html">หน้าหลักโครงการ</a></li>
+              <li><a href="https://org02.rbru.ac.th/public/omkoi-xaiot2027/smartfarm/index.php" data-smartfarm-link="display" target="_blank" rel="noopener noreferrer">Omkoi-STI (Smart Farm สด) ↗</a></li>
+              <li><a href="pages/materials.html">คลังเอกสารคู่มือ PDF</a></li>
+              <li><a href="pages/assembly.html">คู่มือจัดฐานปฏิบัติการ 4 ฐาน</a></li>
+              <li><a href="pages/coding.html">จำลองโค้ดและตรรกะ AIoT</a></li>
+              <li><a href="pages/diagnostics.html">ตรวจระบบเดิม HandySense</a></li>
+              <li><a href="pages/project.html">ใบงานออกแบบโครงงาน</a></li>
+              <li><a href="pages/ai_assistant.html">ผู้ช่วยตอบคำถาม (FAQ)</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: ระบบประเมิน ติดต่อ & ผู้ดูแลระบบ -->
+          <div class="footer-col">
+            <h3 class="footer-heading">ระบบประเมินและข้อมูลติดต่อ</h3>
+            <ul class="footer-link-list">
+              <li><a href="pages/participants.html">ประกาศรายชื่อ · ยืนยัน PIN · ลงทะเบียน</a></li>
+              <li><a href="pages/pretest.html">แบบทดสอบก่อนเรียน (Pre-test)</a></li>
+              <li><a href="pages/posttest.html">แบบทดสอบหลังเรียน (Post-test)</a></li>
+              <li><a href="pages/evaluation.html">แบบประเมินความพึงพอใจ</a></li>
+              <li><a href="pages/certificate.html">ดาวน์โหลดเกียรติบัตรออนไลน์</a></li>
+              <li><a href="verify.html">ตรวจสอบเกียรติบัตร (QR Verify)</a></li>
+              <li><a href="sys_report.html">📊 รายงานผลการดำเนินงาน</a></li>
+            </ul>
+            <div class="footer-contact-box">
+              <strong>โรงเรียนอมก๋อยวิทยาคม จังหวัดเชียงใหม่</strong>
+              <span>หมู่ 1 ต.อมก๋อย อ.อมก๋อย จ.เชียงใหม่ 50310</span>
+              <span>โทร. 0 5346 7061 · <a href="mailto:admin@omkoi.ac.th">admin@omkoi.ac.th</a> · <a href="https://omkoi.ac.th/" target="_blank" rel="noopener">omkoi.ac.th</a></span>
+            </div>
+            <div class="footer-admin-links">
+              <a href="admin/login.html">🔐 ผู้ดูแลระบบอบรม (Admin)</a>
+              <a href="pages/evaluation_admin.html">💗 จัดการคำถามแบบประเมิน</a>
+              <a href="https://org02.rbru.ac.th/public/omkoi-xaiot2027/smartfarm/admin.php" data-smartfarm-link="admin" target="_blank" rel="noopener noreferrer">⚙️ Smart Farm Admin</a>
+            </div>
+          </div>
+
+          <!-- Column 4: พิกัดศูนย์การเรียนรู้ (2 แห่ง) -->
+          <div class="footer-col">
+            <h3 class="footer-heading">พิกัดศูนย์การเรียนรู้</h3>
+            <div class="footer-map-tabs" role="tablist" aria-label="เลือกพิกัดแผนที่">
+              <button type="button" class="footer-map-tab is-active" data-footer-map="omkoi" aria-selected="true">ร.ร.อมก๋อยวิทยาคม</button>
+              <button type="button" class="footer-map-tab" data-footer-map="leqs" aria-selected="false">LEQS มรภ.รำไพพรรณี</button>
+            </div>
+            <p id="footer-map-label" class="footer-map-label">ห้องศูนย์นวัตกรรมและเทคโนโลยีเพื่อการศึกษา<br />โรงเรียนอมก๋อยวิทยาคม อ.อมก๋อย จ.เชียงใหม่</p>
+            <div class="footer-map-frame">
+              <iframe
+                id="footer-map-iframe"
+                title="แผนที่โรงเรียนอมก๋อยวิทยาคม อำเภออมก๋อย จังหวัดเชียงใหม่"
+                src="https://maps.google.com/maps?q=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%AD%E0%B8%A1%E0%B8%81%E0%B9%8B%E0%B8%AD%E0%B8%A2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%84%E0%B8%A1+%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B8%AD%E0%B8%A1%E0%B8%81%E0%B9%8B%E0%B8%AD%E0%B8%A2+%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="footer-map-links">
+              <a
+                class="footer-map-btn"
+                href="https://www.google.com/maps/search/?api=1&query=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%AD%E0%B8%A1%E0%B8%81%E0%B9%8B%E0%B8%AD%E0%B8%A2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%84%E0%B8%A1+%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88"
+                target="_blank"
+                rel="noopener noreferrer"
+              >📍 ร.ร.อมก๋อยวิทยาคม ↗</a>
+              <a
+                class="footer-map-btn"
+                href="https://www.google.com/maps/search/?api=1&query=%E0%B8%84%E0%B8%93%E0%B8%B0%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%84%E0%B9%82%E0%B8%99%E0%B9%82%E0%B8%A5%E0%B8%A2%E0%B8%B5+%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A5%E0%B8%B1%E0%B8%A2%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%A0%E0%B8%B1%E0%B8%8F%E0%B8%A3%E0%B8%B3%E0%B9%84%E0%B8%9E%E0%B8%9E%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%B5"
+                target="_blank"
+                rel="noopener noreferrer"
+              >📍 LEQS มรภ.รำไพพรรณี ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="site-footer-bottom">
+          <span>© พ.ศ. 2570 หน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS) คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี</span>
+          <span>ร่วมกับ โรงเรียนอมก๋อยวิทยาคม จังหวัดเชียงใหม่ · <a href="https://chewa.rbru.ac.th" target="_blank" rel="noopener">chewa.rbru.ac.th</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="station-dialog">
+      <button class="dialog-close" type="button" aria-label="ปิด">×</button>
+      <span id="dialog-number" class="dialog-number">01</span>
+      <h2 id="dialog-title">ชื่อฐาน</h2>
+      <p id="dialog-description"></p>
+      <ul id="dialog-list"></ul>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite">คัดลอกลิงก์แล้ว</div>
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/site.js" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // Dropdown click support (mobile + touch)
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            var parent = btn.closest('.nav-dropdown');
+            var isOpen = parent.classList.contains('is-open');
+            document.querySelectorAll('.nav-dropdown.is-open').forEach(function (el) {
+              el.classList.remove('is-open');
+              var t = el.querySelector('.nav-dropdown-trigger');
+              if (t) t.setAttribute('aria-expanded', 'false');
+            });
+            if (!isOpen) {
+              parent.classList.add('is-open');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest('.nav-dropdown')) {
+            document.querySelectorAll('.nav-dropdown.is-open').forEach(function (el) {
+              el.classList.remove('is-open');
+            });
+          }
+        });
+
+        // Footer dual-location map switcher (Omkoi School / LEQS RBRU)
+        var mapIframe = document.getElementById('footer-map-iframe');
+        var mapLabel = document.getElementById('footer-map-label');
+        var mapTabs = document.querySelectorAll('[data-footer-map]');
+        if (mapIframe && mapLabel && mapTabs.length) {
+          var mapLocations = {
+            omkoi: {
+              label: 'ห้องศูนย์นวัตกรรมและเทคโนโลยีเพื่อการศึกษา<br />โรงเรียนอมก๋อยวิทยาคม อ.อมก๋อย จ.เชียงใหม่',
+              title: 'แผนที่โรงเรียนอมก๋อยวิทยาคม อำเภออมก๋อย จังหวัดเชียงใหม่',
+              src: 'https://maps.google.com/maps?q=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%AD%E0%B8%A1%E0%B8%81%E0%B9%8B%E0%B8%AD%E0%B8%A2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%84%E0%B8%A1+%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B8%AD%E0%B8%A1%E0%B8%81%E0%B9%8B%E0%B8%AD%E0%B8%A2+%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88&t=&z=14&ie=UTF8&iwloc=&output=embed'
+            },
+            leqs: {
+              label: 'หน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS)<br />คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี จ.จันทบุรี',
+              title: 'แผนที่คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี',
+              src: 'https://maps.google.com/maps?q=%E0%B8%84%E0%B8%93%E0%B8%B0%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%84%E0%B9%82%E0%B8%99%E0%B9%82%E0%B8%A5%E0%B8%A2%E0%B8%B5+%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A5%E0%B8%B1%E0%B8%A2%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%A0%E0%B8%B1%E0%B8%8F%E0%B8%A3%E0%B8%B3%E0%B9%84%E0%B8%9E%E0%B8%9E%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%B5&t=&z=15&ie=UTF8&iwloc=&output=embed'
+            }
+          };
+          mapTabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+              var key = tab.getAttribute('data-footer-map');
+              var loc = mapLocations[key];
+              if (!loc) return;
+              mapTabs.forEach(function (t) {
+                var active = (t === tab);
+                t.classList.toggle('is-active', active);
+                t.setAttribute('aria-selected', active ? 'true' : 'false');
+              });
+              mapLabel.innerHTML = loc.label;
+              mapIframe.title = loc.title;
+              mapIframe.src = loc.src;
+            });
+          });
+        }
+
+        // Gallery lightbox
+        var lb = document.getElementById('gallery-lightbox');
+        if (lb) {
+          var lbImg = document.getElementById('lightbox-img');
+          var lbTitle = document.getElementById('lightbox-title');
+          var lbCap = document.getElementById('lightbox-caption');
+          var lbClose = document.getElementById('lightbox-close');
+          document.querySelectorAll('[data-lightbox-src]').forEach(function (card) {
+            card.addEventListener('click', function () {
+              lbImg.src = card.getAttribute('data-lightbox-src') || '';
+              lbImg.alt = card.getAttribute('data-lightbox-title') || '';
+              lbTitle.textContent = card.getAttribute('data-lightbox-title') || '';
+              lbCap.textContent = card.getAttribute('data-lightbox-caption') || '';
+              lb.showModal();
+            });
+          });
+          if (lbClose) lbClose.addEventListener('click', function () { lb.close(); });
+          lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+\begin{theindex}
+
+  \item Human-in-the-Loop, \hyperpage{14}, \hyperpage{18}
+
+  \indexspace
+
+  \item Normalized Learning Gain, \hyperpage{15}
+
+  \indexspace
+
+  \item ความดันไอบกพร่อง (VPD), 
+		\hyperpage{6}, \hyperpage{18}
+  \item ความเที่ยง (Precision), \hyperpage{7}
+  \item ความแม่น (Accuracy), \hyperpage{7}
+  \item ชัยพฤกษ์โมเดล (Chaiyapruek Model), 
+		\hyperpage{18}
+  \item นาฬิกาเวลาจริง (RTC), \hyperpage{2}, 
+		\hyperpage{18}
+  \item วาล์วไฟฟ้า (BV2012-32), \hyperpage{2}
+  \item สมการเทเตนส์ (Tetens Equation), 
+		\hyperpage{6}
+  \item สมาร์ทฟาร์ม (Smart Farm), \hyperpage{1}
+  \item อุปกรณ์ทำงาน (Actuators), \hyperpage{2}, 
+		\hyperpage{18}
+  \item ฮิสเทอรีซิส (Hysteresis Control), 
+		\hyperpage{9}, \hyperpage{18}
+  \item เซนเซอร์ตรวจวัด (Sensors), 
+		\hyperpage{1}, \hyperpage{18}
+  \item แมกเนติกคอนแทคเตอร์ (Contactor), 
+		\hyperpage{2}, \hyperpage{18}
+  \item โครงการ GLOBE, \hyperpage{5}
+  \item ไมโครคอนโทรลเลอร์ (ESP32), 
+		\hyperpage{2}
+
+\end{theindex}

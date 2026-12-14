@@ -1,0 +1,105 @@
+\chapter{การควบคุมสภาพแวดล้อมและระบบน้ำอัตโนมัติในโรงเรือน}
+
+\noindent\chaiyapruekbadge{KDA Model}{Know--Drills--Action} \hfill \textbf{วิทยากรประจำฐาน} ผศ.อรรถกร คำฉัตร และ ผศ.ดร.ณมนรัก คำฉัตร
+
+\vspace{0.3cm}
+\begin{keyconcept}[วัตถุประสงค์เชิงพฤติกรรมประจำฐานที่ 3 (CLOs)]
+เมื่อสิ้นสุดการเรียนรู้ในฐานปฏิบัติการที่ 3 นักเรียนสามารถ
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+    \item เปรียบเทียบข้อดีและข้อจำกัดของการควบคุมระบบน้ำ 3 รูปแบบ ได้แก่ โหมดสั่งงานด้วยตนเอง (Manual) โหมดตั้งเวลา (Timer) และโหมดอัตโนมัติตามค่าเซนเซอร์ (Auto Sensor) ได้
+    \item ออกแบบเงื่อนไขการควบคุมแบบมีช่วงเผื่อ (Hysteresis Control) เพื่อป้องกันอาการปั๊มน้ำเปิด-ปิดถี่เกินไป (Chattering) อันเป็นสาเหตุให้คอนแทคเตอร์และมอเตอร์เสียหายได้
+    \item ทดสอบการตั้งค่าเกณฑ์ควบคุมผ่านหน้าจำลองตรรกะและชุดวาล์วไฟฟ้า Motorized Ball Valve BV2012-32 ได้อย่างถูกต้อง
+\end{enumerate}
+\end{keyconcept}
+
+\section{ตรรกะการควบคุมแบบมีช่วงเผื่อ (Hysteresis Control)}
+
+ความผิดพลาดที่พบบ่อยที่สุดในการเขียนโปรแกรมควบคุมโรงเรือนอัตโนมัติคือการใช้เกณฑ์จุดเดียว (Single-Point Threshold) เช่น สั่งเปิดปั๊มเมื่อความชื้นดินต่ำกว่า $40\%$ และสั่งปิดทันทีเมื่อสูงกว่าหรือเท่ากับ $40\%$ เนื่องจากสัญญาณเซนเซอร์ในธรรมชาติมีสัญญาณรบกวน (Noise) แกว่งขึ้นลงรอบ $40\%$ อยู่ตลอดเวลา เช่น $39.8\% \rightarrow 40.1\% \rightarrow 39.9\%$ ส่งผลให้ปั๊มน้ำและคอนแทคเตอร์ถูกสั่งเปิด-ปิดซ้ำหลายสิบครั้งภายในไม่กี่นาทีจนขดลวดร้อนและเสียหาย
+
+วิธีแก้ปัญหาตามหลักวิศวกรรมระบบควบคุมคือการใช้ \textbf{การควบคุมแบบฮิสเทอรีซิส (Hysteresis Control)}\index{ฮิสเทอรีซิส (Hysteresis Control)} โดยกำหนดเกณฑ์ล่าง ($S_{\min}$) สำหรับสั่งเปิด และเกณฑ์บน ($S_{\max}$) สำหรับสั่งปิด ซึ่งมีความกว้างของแถบตายตัว (Deadband) เท่ากับ $\Delta S = S_{\max} - S_{\min}$ ดังสมการตรรกะที่ \eqref{eq:hysteresis}
+
+\begin{equation}
+    u(t) =
+    \begin{cases}
+        1\ \text{(เปิดปั๊ม/วาล์ว)} & \text{เมื่อ } S(t) < S_{\min} \\
+        0\ \text{(ปิดปั๊ม/วาล์ว)} & \text{เมื่อ } S(t) > S_{\max} \\
+        u(t-1)\ \text{(คงสถานะเดิม)} & \text{เมื่อ } S_{\min} \le S(t) \le S_{\max}
+    \end{cases}
+    \label{eq:hysteresis}
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+    % Axes
+    \draw[-{Stealth[length=2.2mm]}, thick, sfNavy] (0,0) -- (9.5,0) node[right, font=\footnotesize\bfseries]{ความชื้นดิน $S$ (\%)};
+    \draw[-{Stealth[length=2.2mm]}, thick, sfNavy] (0,0) -- (0,3.6) node[above, font=\footnotesize\bfseries]{สถานะปั๊ม $u(t)$};
+
+    % Deadband highlight
+    \fill[cpCream] (3.0, 0.05) rectangle (6.2, 3.1);
+    \draw[dashed, sfAmber, thick] (3.0,0) -- (3.0,3.2);
+    \draw[dashed, sfAmber, thick] (6.2,0) -- (6.2,3.2);
+
+    \node[below, font=\footnotesize\bfseries, color=agriRed] at (3.0,0) {$S_{\min} = 40\%$};
+    \node[below, font=\footnotesize\bfseries, color=agriGreen] at (6.2,0) {$S_{\max} = 70\%$};
+    \node[left, font=\footnotesize] at (0,0.4) {OFF (0)};
+    \node[left, font=\footnotesize\bfseries, color=agriGreen] at (0,2.6) {ON (1)};
+
+    % Hysteresis loop paths
+    \draw[very thick, agriGreen, -{Stealth[length=2.4mm]}] (0.4, 2.6) -- (4.8, 2.6);
+    \draw[very thick, agriGreen] (4.8, 2.6) -- (6.2, 2.6);
+    \draw[very thick, agriGreen, -{Stealth[length=2.4mm]}] (6.2, 2.6) -- (6.2, 1.4);
+    \draw[very thick, agriGreen] (6.2, 1.4) -- (6.2, 0.4) -- (8.8, 0.4);
+
+    \draw[very thick, agriRed, -{Stealth[length=2.4mm]}] (8.8, 0.4) -- (4.4, 0.4);
+    \draw[very thick, agriRed] (4.4, 0.4) -- (3.0, 0.4);
+    \draw[very thick, agriRed, -{Stealth[length=2.4mm]}] (3.0, 0.4) -- (3.0, 1.7);
+    \draw[very thick, agriRed] (3.0, 1.7) -- (3.0, 2.6);
+
+    \node[align=center, font=\scriptsize\bfseries, color=agriBrown] at (4.6, 1.55) {แถบช่วงเผื่อ\\Deadband ($\Delta S = 30\%$)\\คงสถานะเดิม};
+\end{tikzpicture}
+\caption{กราฟลักษณะเฉพาะของการควบคุมแบบฮิสเทอรีซิส (Hysteresis Loop) สำหรับระบบรดน้ำอัตโนมัติในโรงเรือน}
+\label{fig:hysteresis_loop}
+\end{figure}
+
+\section{การประสานงานระหว่างปั๊มน้ำหลักและวาล์วไฟฟ้า BV2012-32}
+
+ในระบบโรงเรือนโรงเรียนอมก๋อยวิทยาคมมีการแบ่งโซนให้น้ำผ่านวาล์วไฟฟ้าชนิดบอลวาล์วมอเตอร์รุ่น \textbf{BV2012-32} ซึ่งต้องใช้เวลาประมาณ $5\text{--}8$ วินาทีในการหมุนลูกบอลเปิดสุดหรือปิดสนิท ดังนั้นในเชิงวิศวกรรมระบบท่อน้ำ ต้องกำหนดลำดับการสั่งงานที่ปลอดภัย (Valve-Before-Pump Interlock) ได้แก่
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+    \item \textbf{ขณะเริ่มรดน้ำ} สั่งเปิดวาล์วไฟฟ้าโซนที่ต้องการก่อนอย่างน้อย $8\text{ วินาที}$ เพื่อให้ท่อเปิดโล่ง จากนั้นจึงสั่งเปิดปั๊มน้ำหลัก ป้องกันแรงดันน้ำตีกลับ (Water Hammer)
+    \item \textbf{ขณะหยุดรดน้ำ} สั่งปิดปั๊มน้ำหลักก่อน แล้วจึงรอ $3\text{--}5\text{ วินาที}$ ค่อยสั่งปิดวาล์วไฟฟ้า เพื่อระบายแรงดันค้างในเส้นท่อ
+\end{enumerate}
+
+\begin{worked}[ตัวอย่างที่ 3.1 การคำนวณปริมาณน้ำและเวลาทำงานของระบบน้ำหยด]
+\textbf{โจทย์} แปลงผักสลัดในโรงเรือนโซนที่ 1 มีจำนวน $80$ ต้น ติดตั้งหัวน้ำหยดอัตราการไหล $2.0\text{ ลิตรต่อชั่วโมง}$ ต่อต้น หากต้องการให้น้ำปริมาณ $200\text{ มิลลิลิตร}$ ต่อต้นในแต่ละรอบรดน้ำ จงคำนวณเวลาเปิดวาล์วไฟฟ้าและปริมาณน้ำรวมที่ใช้ต่อรอบ
+
+\textbf{วิธีทำ}
+ขั้นที่ 1 แปลงอัตราการไหลของหัวน้ำหยดเป็นมิลลิลิตรต่อนาที จะได้
+\[
+    Q_{\text{emitter}} = \frac{2,000\text{ mL}}{60\text{ min}} \approx 33.33\text{ mL/min}
+\]
+ขั้นที่ 2 คำนวณเวลาเปิดระบบต่อรอบ นั่นคือ
+\[
+    t = \frac{200\text{ mL}}{33.33\text{ mL/min}} = 6.0\text{ นาที}
+\]
+ขั้นที่ 3 คำนวณปริมาณน้ำรวมสำหรับพืชทั้งหมด $80$ ต้น
+\[
+    V_{\text{total}} = 80 \times 0.20\text{ L} = 16.0\text{ ลิตรต่อรอบ}
+\]
+\textbf{สรุปผล} ควรตั้งเวลาทำงานในโหมด Timer หรือตั้งค่า Max Runtime Safety ไว้ไม่เกิน $6\text{--}8\text{ นาทีต่อรอบ}$ เพื่อประหยัดน้ำบนพื้นที่สูงและป้องกันดินแฉะจนรากเน่า \qedexam
+\end{worked}
+
+\begin{kdabox}[ปฏิบัติการฐานที่ 3 ตามรูปแบบ KDA Model (Know--Drills--Action)]
+\begin{itemize}[leftmargin=1.4em, itemsep=3pt]
+    \item \textbf{K (Know)} ทำความเข้าใจสมการฮิสเทอรีซิสที่ \eqref{eq:hysteresis} และลำดับการเปิดวาล์วก่อนปั๊ม
+    \item \textbf{D (Drills)} ฝึกปรับค่าความชื้นดินและอุณหภูมิบนหน้าจำลองตรรกะ \texttt{pages/coding.php} เพื่อสังเกตการเปลี่ยนสถานะ ON/OFF ในช่วง Deadband
+    \item \textbf{A (Action)} ทดลองตั้งกฎ Auto และ Timer บนศูนย์ควบคุมฟาร์มจริง \texttt{smartfarm/index.php} ภายใต้การกำกับดูแลของวิทยากร พร้อมตรวจสอบบันทึกการทำงานใน Control Logs
+\end{itemize}
+\end{kdabox}
+
+\section{คำถามท้ายบทที่ 3 (3 ระดับตาม Bloom's Taxonomy)}
+\begin{enumerate}[leftmargin=1.6em, itemsep=3pt]
+    \item \textbf{ระดับความเข้าใจ} จงอธิบายข้อดีของการรดน้ำอัตโนมัติตามค่าเซนเซอร์เมื่อเทียบกับการรดน้ำตามเวลาตายตัวในวันที่ฝนตก
+    \item \textbf{ระดับการวิเคราะห์และคำนวณ} หากตั้งค่า $S_{\min} = 40\%$ และ $S_{\max} = 70\%$ โดยขณะนี้ปั๊มน้ำกำลังปิดอยู่และเซนเซอร์อ่านค่าความชื้นดินได้ $52\%$ ระบบควรสั่งเปิดหรือปิดปั๊มน้ำ เพราะเหตุใด
+    \item \textbf{ระดับการประยุกต์ใช้} จงออกแบบกฎควบคุมพัดลมระบายอากาศและพ่นหมอกในโรงเรือนอมก๋อยโดยระบุค่าเกณฑ์เปิด-ปิดแบบ Hysteresis และมาตรการป้องกันปั๊มทำงานเกินเวลา
+\end{enumerate}

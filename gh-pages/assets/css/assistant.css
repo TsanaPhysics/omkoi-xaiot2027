@@ -1,0 +1,26 @@
+.assistant-page { min-height:75vh; padding:150px 20px 90px; background:linear-gradient(180deg,#f8f6ef,#f5f3eb 420px); }
+.assistant-intro { max-width:760px; margin:0 auto 30px; text-align:center; }
+.assistant-intro h1 { margin:12px 0; font-size:clamp(40px,6vw,64px); letter-spacing:-3px; }
+.assistant-intro p { line-height:1.8; opacity:.7; }
+.assistant-transparency { max-width:700px; margin:20px auto 0; padding:12px 16px; border:1px solid rgba(29,107,79,.14); border-radius:12px; background:#edf2e4; color:#365c43; font-size:12px; line-height:1.7; }
+.assistant-panel { max-width:780px; margin:0 auto; padding:22px; border:1px solid var(--line); border-radius:22px; background:var(--paper); box-shadow:0 24px 60px rgba(22,53,43,.08); }
+.assistant-messages { min-height:250px; max-height:430px; overflow:auto; display:flex; flex-direction:column; gap:12px; padding:4px 2px 18px; }
+.assistant-message { max-width:86%; padding:14px 16px; border-radius:16px; line-height:1.75; }
+.assistant-message strong { font-size:11px; color:var(--green); }
+.assistant-message p { margin:4px 0 0; font-size:14px; white-space:pre-line; }
+.assistant-answer { align-self:flex-start; background:#eef2e7; }
+.assistant-question { align-self:flex-end; background:#e5eee7; }
+.assistant-link { display:inline-block; margin-top:8px; font-size:12px; font-weight:700; color:var(--green); }
+.quick-questions { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 16px; }
+.quick-questions button { padding:8px 12px; border:1px solid var(--line); border-radius:999px; background:white; color:var(--ink); font-size:12px; cursor:pointer; }
+.quick-questions button:hover { border-color:var(--green); }
+.assistant-form { display:flex; gap:10px; padding-top:15px; border-top:1px solid var(--line); }
+.assistant-form input { flex:1; min-width:0; border:1px solid var(--line); border-radius:999px; padding:12px 16px; font:inherit; }
+.assistant-form input:focus { outline:2px solid var(--green); outline-offset:2px; }
+.assistant-form button { padding:0 18px; border:0; border-radius:999px; background:var(--ink); color:white; font-weight:700; cursor:pointer; }
+@media (max-width:600px) {
+  .assistant-page { padding:120px 14px 65px; }
+  .assistant-panel { padding:14px; }
+  .assistant-form button { padding:0 12px; }
+  .assistant-message { max-width:96%; }
+}

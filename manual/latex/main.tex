@@ -1,0 +1,549 @@
+\documentclass[11pt,twoside,openany]{book}
+\usepackage{omkoi_style}
+
+\begin{document}
+
+% ============================================================================
+% FRONT COVER (ct-cover 3D Pixar-Ghibli Full-Bleed Academic B5 + Dual-Layer Shadow)
+% ============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begingroup
+\XeTeXlinebreakskip = 0pt
+\begin{tikzpicture}[remember picture, overlay]
+  \begin{scope}
+    \clip (current page.south west) rectangle (current page.north east);
+    \node[anchor=center, inner sep=0pt] at (current page.center) {%
+      \includegraphics[width=\paperwidth, height=\paperheight]{cover_art.jpg}%
+    };
+  \end{scope}
+
+  % Transparent dark atmospheric scrims
+  \fill[sfNavy!95!black, opacity=0.78, path fading=south]
+    (current page.north west) rectangle ([yshift=-8.4cm]current page.north east);
+  \fill[sfNavy!95!black, opacity=0.86, path fading=north]
+    (current page.south west) rectangle ([yshift=5.2cm]current page.south east);
+
+  % Top Series Pill
+  \node[anchor=north, yshift=-1.05cm, fill=sfTeal!95!black, draw=sfAmber!90, line width=1pt,
+        rounded corners=10pt, inner xsep=12pt, inner ysep=5pt,
+        text=white, font=\displayfont\bfseries\fontsize{8.5}{10.5}\selectfont]
+    at (current page.north)
+    {โครงการอัจฉริยะเกษตรประณีตในโรงเรียน $\bullet$ OMKOI STI WORKSHOP MANUAL};
+
+  % Prominent English Title (Dual-Layer Drop Shadow)
+  \node[anchor=north, yshift=-2.18cm, xshift=1.8pt, align=center,
+        text=black!90, font=\displayfont\bfseries\fontsize{24}{28}\selectfont]
+    at (current page.north) {OMKOI STI SMART FARM\\GLOBE-LEQs xAIoT};
+  \node[anchor=north, yshift=-2.12cm, align=center,
+        text=white, font=\displayfont\bfseries\fontsize{24}{28}\selectfont]
+    at (current page.north) {OMKOI STI SMART FARM\\GLOBE-LEQs xAIoT};
+
+  % Gold divider line
+  \draw[sfAmber!95!yellow, line width=2.2pt]
+    ([xshift=-5.2cm, yshift=-4.72cm]current page.north) --
+    ([xshift=5.2cm, yshift=-4.72cm]current page.north);
+
+  % Thai Title (Dual-Layer Drop Shadow)
+  \node[anchor=north, yshift=-5.06cm, xshift=1.2pt, align=center,
+        text=black!90, font=\displayfont\bfseries\fontsize{15.5}{21}\selectfont]
+    at (current page.north) {คู่มือประกอบการจัดกิจกรรมสมาร์ทฟาร์มอัจฉริยะ};
+  \node[anchor=north, yshift=-5.01cm, align=center,
+        text=white, font=\displayfont\bfseries\fontsize{15.5}{21}\selectfont]
+    at (current page.north) {คู่มือประกอบการจัดกิจกรรมสมาร์ทฟาร์มอัจฉริยะ};
+
+  % Bottom Metadata (Dual-Layer Drop Shadow)
+  \node[anchor=south, yshift=2.95cm, align=center,
+        text=sfAmber!35!yellow!45!white, font=\displayfont\bfseries\fontsize{10}{13.5}\selectfont]
+    at (current page.south) {โรงเรียนอมก๋อยวิทยาคม จังหวัดเชียงใหม่ $\bullet$ 31 มกราคม พ.ศ. 2570};
+  \node[anchor=south, yshift=1.82cm, xshift=1pt, align=center,
+        text=black!90, font=\displayfont\bfseries\fontsize{13}{17}\selectfont]
+    at (current page.south) {หน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQs)};
+  \node[anchor=south, yshift=1.86cm, align=center,
+        text=white, font=\displayfont\bfseries\fontsize{13}{17}\selectfont]
+    at (current page.south) {หน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQs)};
+  \node[anchor=south, yshift=0.72cm, align=center,
+        text=white!95, font=\displayfont\fontsize{9.8}{13.5}\selectfont]
+    at (current page.south)
+    {คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี $\bullet$ พ.ศ. ๒๕๗๐};
+\end{tikzpicture}
+\endgroup
+\null
+\end{titlepage}
+
+% ============================================================================
+% COPYRIGHT & CIP PAGE
+% ============================================================================
+\frontmatter
+\newpage
+\thispagestyle{empty}
+\vspace*{\fill}
+
+\begin{center}
+\textbf{\large ข้อมูลทางบรรณานุกรมของสำนักหอสมุดแห่งชาติ}\\
+\textbf{National Library of Thailand Cataloging in Publication Data}
+\end{center}
+
+\vspace{0.2cm}
+\begin{tcolorbox}[colback=white, colframe=primaryColor, boxrule=0.8pt, arc=0pt, left=10pt, right=10pt, top=8pt, bottom=8pt]
+\small
+อรรถกร คำฉัตร และคณะ.\\
+\hspace*{1.5em}\textbf{คู่มือประกอบการจัดกิจกรรม Omkoi STI Smart Farm xAIoT by LEQs SciRBRU} / อรรถกร คำฉัตร, ชีวะ ทัศนา, ณมนรัก คำฉัตร, จิรภัทร จันทมาลี, นิภัทร เปี่ยมอรุณ และ นันทพร มูลรังษี. -- พิมพ์ครั้งที่ 1. -- จันทบุรี, คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี, 2570.\\
+\hspace*{1.5em}ภาพประกอบสี, แผนภูมิ, ตาราง ; 25 ซม. (มาตรฐาน Academic B5)
+
+\vspace{0.25cm}
+\hspace*{1.5em}1. เกษตรอัจฉริยะ. 2. อินเทอร์เน็ตของสรรพสิ่ง. 3. การตรวจวัดสิ่งแวดล้อม. I. ชีวะ ทัศนา, ผู้แต่งร่วม. II. ณมนรัก คำฉัตร, ผู้แต่งร่วม. III. จิรภัทร จันทมาลี, ผู้แต่งร่วม. IV. ชื่อเรื่อง.
+
+\vspace{0.25cm}
+\noindent\textbf{S494.5.D3} \hfill \textbf{630.285}\\
+\textbf{เอกสารวิชาการบริการสังคม หน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS)}
+\end{tcolorbox}
+
+\vspace{0.4cm}
+\noindent{\footnotesize\color{primaryColor!80}
+จัดพิมพ์และเผยแพร่เพื่อการศึกษาและบริการวิชาการโดยหน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS) คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี ร่วมกับโรงเรียนอมก๋อยวิทยาคม อำเภออมก๋อย จังหวัดเชียงใหม่}
+
+% ============================================================================
+% PREFACE
+% ============================================================================
+\chapter*{คำนำ}
+\addcontentsline{toc}{chapter}{คำนำ}
+
+คู่มือประกอบการจัดกิจกรรม \textbf{Omkoi STI Smart Farm xAIoT by LEQs SciRBRU} เล่มนี้จัดทำขึ้นเพื่อสนับสนุนการอบรมเชิงปฏิบัติการภายใต้โครงการอัจฉริยะเกษตรประณีตในโรงเรียน (Science Technology Innovation) ณ ห้องศูนย์นวัตกรรมและเทคโนโลยีเพื่อการศึกษา โรงเรียนอมก๋อยวิทยาคม อำเภออมก๋อย จังหวัดเชียงใหม่ ในวันอาทิตย์ที่ 31 มกราคม พ.ศ. 2570 โดยมีเป้าหมายเพื่อบูรณาการองค์ความรู้ด้านฟิสิกส์เกษตรดิจิทัล การตรวจวัดสิ่งแวดล้อมตามแนวทาง GLOBE ระบบสมองกลฝังตัวและการควบคุมอัตโนมัติ (AIoT) และปัญญาประดิษฐ์ระดับขอบเครือข่าย (Edge AI) ให้สอดคล้องกับบริบทพื้นที่สูงของอำเภออมก๋อย ทั้งในโรงเรือนเกษตรประณีตและแปลงกาแฟอะราบิกาวนเกษตร
+
+คณะผู้จัดทำจากหน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS) คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี ได้ออกแบบโครงสร้างคู่มือตามมาตรฐานตำราวิชาการขนาด B5 ประกอบด้วยวัตถุประสงค์เชิงพฤติกรรม (CLOs) เนื้อหาภาคทฤษฎีและปฏิบัติครบทั้ง 4 ฐาน แผนผังสถาปัตยกรรมเวกเตอร์ ภาพถ่ายอุปกรณ์จริงจากหน้างาน ตัวอย่างการคำนวณอย่างละเอียด กล่องความปลอดภัยทางไฟฟ้า อภิธานศัพท์ และดัชนีคำค้นสองภาษา หวังเป็นอย่างยิ่งว่าคู่มือเล่มนี้จะเป็นประโยชน์แก่นักเรียน ครูผู้สอน และผู้สนใจในการต่อยอดนวัตกรรมเกษตรประณีตอย่างยั่งยืน
+
+\vspace{0.6cm}
+\begin{flushright}
+\textbf{คณะวิทยากรและทีมงานวิชาการหน่วย LEQS}\\
+คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี\\
+มกราคม 2570
+\end{flushright}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ============================================================================
+% DEDICATED 6-MEMBER LEQS SCIRBRU TEAM VISUAL PAGE
+% ============================================================================
+\chapter*{คณะวิทยากรและทีมงานวิชาการหน่วย LEQS SciRBRU}
+\addcontentsline{toc}{chapter}{คณะวิทยากรและทีมงานวิชาการหน่วย LEQS SciRBRU}
+
+หน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (Local Environmental Quality Service, LEQS)\index{LEQS} คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี ประกอบด้วยคณาจารย์ผู้เชี่ยวชาญสหสาขาวิชาด้านฟิสิกส์เกษตรดิจิทัล จุลชีววิทยา สิ่งแวดล้อม และเคมีวิเคราะห์ รวม 6 ท่าน ดังแสดงในภาพที่ \ref{fig:leqs_team}
+
+\begin{figure}[H]
+\centering
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+  \begin{tcolorbox}[colback=agriGrayBox, colframe=agriGreen!65, boxrule=0.6pt, arc=4pt, left=5pt, right=5pt, top=5pt, bottom=5pt]
+    \centering
+    \includegraphics[width=27mm,height=27mm,keepaspectratio]{../../assets/images/speakers/ghibli_pixar_attakorn.jpg}\\[3pt]
+    {\bfseries\small ผศ.อรรถกร คำฉัตร}\\
+    {\scriptsize\color{agriGreen}วิทยากรประจำฐานที่ 1 และฐานที่ 3}\\
+    {\scriptsize ระบบสมาร์ทฟาร์มและการควบคุมน้ำในโรงเรือน}
+  \end{tcolorbox}
+  &
+  \begin{tcolorbox}[colback=agriGrayBox, colframe=agriGreen!65, boxrule=0.6pt, arc=4pt, left=5pt, right=5pt, top=5pt, bottom=5pt]
+    \centering
+    \includegraphics[width=27mm,height=27mm,keepaspectratio]{../../assets/images/speakers/ghibli_pixar_chewa.jpg}\\[3pt]
+    {\bfseries\small ผศ.ดร.ชีวะ ทัศนา}\\
+    {\scriptsize\color{agriGreen}วิทยากรประจำฐานที่ 1 และฐานที่ 4}\\
+    {\scriptsize ฟิสิกส์เกษตรดิจิทัล นาโนเทคโนโลยี และ Edge AIoT}
+  \end{tcolorbox}
+  \\[4pt]
+  \begin{tcolorbox}[colback=agriGrayBox, colframe=agriGreen!65, boxrule=0.6pt, arc=4pt, left=5pt, right=5pt, top=5pt, bottom=5pt]
+    \centering
+    \includegraphics[width=27mm,height=27mm,keepaspectratio]{../../assets/images/speakers/ghibli_pixar_namonrak.jpg}\\[3pt]
+    {\bfseries\small ผศ.ดร.ณมนรัก คำฉัตร}\\
+    {\scriptsize\color{agriGreen}วิทยากรประจำฐานที่ 2 และฐานที่ 3}\\
+    {\scriptsize การตรวจวัดสิ่งแวดล้อม GLOBE และระบบโรงเรือน}
+  \end{tcolorbox}
+  &
+  \begin{tcolorbox}[colback=agriGrayBox, colframe=agriGreen!65, boxrule=0.6pt, arc=4pt, left=5pt, right=5pt, top=5pt, bottom=5pt]
+    \centering
+    \includegraphics[width=27mm,height=27mm,keepaspectratio]{../../assets/images/speakers/ghibli_pixar_jirapat.jpg}\\[3pt]
+    {\bfseries\small ผศ.ดร.จิรภัทร จันทมาลี}\\
+    {\scriptsize\color{agriGreen}วิทยากรประจำฐานที่ 2 และฐานที่ 4}\\
+    {\scriptsize จุลชีววิทยาสิ่งแวดล้อม GLOBE และข้อมูล xAIoT}
+  \end{tcolorbox}
+  \\[4pt]
+  \begin{tcolorbox}[colback=agriGrayBox, colframe=mbCyan!70, boxrule=0.6pt, arc=4pt, left=5pt, right=5pt, top=5pt, bottom=5pt]
+    \centering
+    \includegraphics[width=27mm,height=27mm,keepaspectratio]{../../assets/images/speakers/ghibli_pixar_nipat.jpg}\\[3pt]
+    {\bfseries\small รศ.ดร.นิภัทร เปี่ยมอรุณ}\\
+    {\scriptsize\color{mbCyan}ทีมงานวิชาการหน่วย LEQS}\\
+    {\scriptsize สาขาวิชาเคมีวิเคราะห์ มาตรฐานห้องปฏิบัติการ}
+  \end{tcolorbox}
+  &
+  \begin{tcolorbox}[colback=agriGrayBox, colframe=mbCyan!70, boxrule=0.6pt, arc=4pt, left=5pt, right=5pt, top=5pt, bottom=5pt]
+    \centering
+    \includegraphics[width=27mm,height=27mm,keepaspectratio]{../../assets/images/speakers/ghibli_pixar_nantaporn.jpg}\\[3pt]
+    {\bfseries\small รศ.ดร.นันทพร มูลรังษี}\\
+    {\scriptsize\color{mbCyan}ทีมงานวิชาการหน่วย LEQS}\\
+    {\scriptsize สาขาวิชาเคมีวิเคราะห์ คุณภาพดิน น้ำ และสิ่งแวดล้อม}
+  \end{tcolorbox}
+\end{tabularx}
+\caption{คณะวิทยากรและทีมงานวิชาการหน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS) คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี}
+\label{fig:leqs_team}
+\end{figure}
+
+% ============================================================================
+% MAIN MATTER — 4 COMPREHENSIVE WORKSHOP CHAPTERS
+% ============================================================================
+\mainmatter
+
+% ----------------------------------------------------------------------------
+% CHAPTER 1
+% ----------------------------------------------------------------------------
+\chapter{ภาพรวมโครงการและระบบสมาร์ทฟาร์มในโรงเรือน}
+
+\begin{keyconcept}[ผลลัพธ์การเรียนรู้ประจำบท]
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item อธิบายเป้าหมาย กำหนดการ และโครงสร้างฐานปฏิบัติการทั้ง 4 ฐานของโครงการ GLOBE xAIoT ณ โรงเรียนอมก๋อยวิทยาคมได้
+  \item จำแนกส่วนประกอบหลักของระบบสมาร์ทฟาร์ม\index{สมาร์ทฟาร์ม}ในโรงเรือน ทั้งภาคตรวจวัด ภาคประมวลผล และภาคสั่งงานได้อย่างถูกต้อง
+  \item ปฏิบัติตามข้อกำหนดความปลอดภัยทางไฟฟ้ากระแสสลับ $220\,\text{V}$ เมื่อตรวจสอบตู้ควบคุมปั๊มน้ำและวาล์วไฟฟ้าภาคสนามได้
+\end{enumerate}
+\end{keyconcept}
+
+\section{บริบทโครงการและกำหนดการอบรมเชิงปฏิบัติการ}
+
+โรงเรียนอมก๋อยวิทยาคม อำเภออมก๋อย จังหวัดเชียงใหม่ (ผู้อำนวยการ นายทัณฑธร อินทะวงศ์ และผู้ประสานงาน ว่าที่ร้อยตรีหญิง กันตนา ธรรมวรรณ์) ร่วมกับหน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS) คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี จัดการอบรมเชิงปฏิบัติการเรื่องการประยุกต์ใช้อินเทอร์เน็ตของสรรพสิ่งและปัญญาประดิษฐ์ (AIoT)\index{AIoT} ในสมาร์ทฟาร์ม เชื่อมโยงการตรวจวัดสิ่งแวดล้อมภายใต้การเปลี่ยนแปลงสภาพภูมิอากาศ (GLOBE xAIoT)\index{GLOBE xAIoT} ในวันอาทิตย์ที่ 31 มกราคม พ.ศ. 2570 ณ ห้องศูนย์นวัตกรรมและเทคโนโลยีเพื่อการศึกษา สำหรับนักเรียนจำนวน 40 คน โดยแบ่งเป็น 2 กลุ่ม กลุ่มละ 20 คน เพื่อหมุนเวียนฝึกปฏิบัติครบทั้ง 4 ฐาน ดังตารางที่ \ref{tab:schedule}
+
+\begin{table}[H]
+\centering
+\small
+\caption{กำหนดการอบรมเชิงปฏิบัติการวันอาทิตย์ที่ 31 มกราคม พ.ศ. 2570 โรงเรียนอมก๋อยวิทยาคม}
+\label{tab:schedule}
+\begin{tabularx}{\textwidth}{p{24mm} X}
+\toprule
+\textbf{เวลา} & \textbf{กิจกรรมและคณะวิทยากรประจำฐาน} \\
+\midrule
+$08.00\text{--}08.30$ & ลงทะเบียนและรับเอกสารประกอบการอบรม \\
+$08.30\text{--}08.50$ & พิธีเปิดโครงการอัจฉริยะเกษตรประณีตในโรงเรียน (STI) \\
+$08.50\text{--}09.00$ & จัดกลุ่มผู้เข้าอบรม 2 กลุ่ม กลุ่มละ 20 คน (รวม 40 คน) \\
+$09.00\text{--}10.30$ & กลุ่ม 1 ฐานที่ 1 (ผศ.อรรถกร คำฉัตร, ผศ.ดร.ชีวะ ทัศนา) และกลุ่ม 2 ฐานที่ 2 (ผศ.ดร.ณมนรัก คำฉัตร, ผศ.ดร.จิรภัทร จันทมาลี) \\
+$10.30\text{--}12.00$ & สลับฐานรอบเช้า กลุ่ม 1 ฐานที่ 2 และกลุ่ม 2 ฐานที่ 1 \\
+$12.00\text{--}13.00$ & พักรับประทานอาหารกลางวัน \\
+$13.00\text{--}14.30$ & กลุ่ม 1 ฐานที่ 3 การควบคุมสภาพแวดล้อมและระบบน้ำในโรงเรือน (ผศ.อรรถกร คำฉัตร, ผศ.ดร.ณมนรัก คำฉัตร) และกลุ่ม 2 ฐานที่ 4 GLOBE xAIoT จากข้อมูลเซนเซอร์สู่แดชบอร์ดและปัญญาประดิษฐ์ (ผศ.ดร.ชีวะ ทัศนา, ผศ.ดร.จิรภัทร จันทมาลี) \\
+$14.30\text{--}16.00$ & สลับฐานรอบบ่าย กลุ่ม 1 ฐานที่ 4 และกลุ่ม 2 ฐานที่ 3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{สถาปัตยกรรมระบบสมาร์ทฟาร์มในโรงเรือนฐานที่ 1}
+
+ระบบสมาร์ทฟาร์มในโรงเรือนประกอบด้วย 3 ชั้นการทำงานหลัก ได้แก่ ชั้นตรวจวัด (Sensing Layer) ชั้นประมวลผลและสื่อสาร (Edge Processing and Communication Layer) และชั้นสั่งงานกับแสดงผล (Actuation and Dashboard Layer) ดังแผนผังเวกเตอร์ในภาพที่ \ref{fig:aiot_arch}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=7mm and 8mm,
+  box/.style={rectangle, rounded corners=4pt, draw=agriGreen, fill=agriGrayBox, text width=34mm, minimum height=14mm, align=center, font=\footnotesize},
+  core/.style={rectangle, rounded corners=4pt, draw=primaryColor, fill=primaryColor, text=white, text width=36mm, minimum height=16mm, align=center, font=\footnotesize\bfseries},
+  act/.style={rectangle, rounded corners=4pt, draw=mbCyan, fill=mbCyan!8, text width=34mm, minimum height=14mm, align=center, font=\footnotesize},
+  arr/.style={-{Stealth[length=2.4mm]}, thick, color=primaryColor}
+]
+  \node[box] (sens) {\textbf{ชั้นตรวจวัด}\\SHT45 / DHT22\\Soil Moisture / pH\\BH1750 / Leaf Wetness};
+  \node[core, right=of sens] (edge) {ESP32 / HandySense\\ประมวลผล Edge AI\\Interlock 25 วินาที\\Wi-Fi / LoRaWAN};
+  \node[act, right=of edge] (ctrl) {\textbf{ชั้นสั่งงานและเว็บ}\\Contactor ปั๊มน้ำ\\วาล์ว BV2012-32\\แดชบอร์ด Smart Farm};
+  \draw[arr] (sens) -- (edge);
+  \draw[arr] (edge) -- (ctrl);
+  \draw[arr, dashed] (ctrl.south) -- ++(0,-6mm) -| node[pos=0.25, below, font=\scriptsize\color{agriGreen}]{ข้อมูลย้อนกลับและบันทึกผลในฐานข้อมูล MySQL} (edge.south);
+\end{tikzpicture}
+\caption{สถาปัตยกรรมระบบสมาร์ทฟาร์ม AIoT แบบสามชั้นสำหรับโรงเรือนโรงเรียนอมก๋อยวิทยาคม}
+\label{fig:aiot_arch}
+\end{figure}
+
+\section{การสำรวจอุปกรณ์ภาคสนามเดิมของโรงเรียนอมก๋อยวิทยาคม}
+
+ในการฝึกปฏิบัติฐานที่ 1 ผู้เรียนจะได้ศึกษาส่วนประกอบจริงของตู้ควบคุมปั๊มน้ำหลัก (RMMADE DZ47-63 C32, Mitsubishi S-T12 Contactor และ Thermal Overload Relay)\index{Mitsubishi S-T12 Contactor} บอร์ดควบคุม HandySense ESP32 (ElecSensor.com พร้อมแหล่งจ่ายไฟ HIECUBE HE05P15LR $5\,\text{V}$ และถ่านนาฬิกา Panasonic CR1220 $3\,\text{V}$)\index{HandySense}\index{ESP32} และวาล์วบอลไฟฟ้า Motorized Ball Valve BV2012-32\index{BV2012-32} ดังแสดงในภาพที่ \ref{fig:field_hardware}
+
+\begin{figure}[H]
+\centering
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+  \includegraphics[width=0.45\textwidth,height=34mm,keepaspectratio]{../../assets/images/field/system-overview.jpg} &
+  \includegraphics[width=0.45\textwidth,height=34mm,keepaspectratio]{../../assets/images/field/pump-control-cabinet.jpg} \\
+  {\scriptsize (ก) ภาพรวมจุดติดตั้งระบบควบคุมเดิม} & {\scriptsize (ข) ตู้ควบคุมปั๊มน้ำหลักและคอนแทกเตอร์} \\[4pt]
+  \includegraphics[width=0.45\textwidth,height=34mm,keepaspectratio]{../../assets/images/field/esp32-handysense-board.jpg} &
+  \includegraphics[width=0.45\textwidth,height=34mm,keepaspectratio]{../../assets/images/field/valve-enclosure.jpg} \\
+  {\scriptsize (ค) บอร์ด ESP32 HandySense และรีเลย์ 5V} & {\scriptsize (ง) กล่องวาล์วบอลไฟฟ้า BV2012-32}
+\end{tabularx}
+\caption{ภาพถ่ายอุปกรณ์ภาคสนามระบบสมาร์ทฟาร์มเดิมของโรงเรียนอมก๋อยวิทยาคม}
+\label{fig:field_hardware}
+\end{figure}
+
+\begin{pathogen}[ข้อกำหนดความปลอดภัยไฟฟ้ากระแสสลับ 220 โวลต์]
+ตู้ควบคุมปั๊มน้ำหลักและวาล์วบอลไฟฟ้า BV2012-32 ทำงานด้วยไฟฟ้ากระแสสลับแรงดัน $220\,\text{V}$ ห้ามนักเรียนเปิดฝาตู้ สัมผัสขั้วต่อสายไฟ หรือใช้เครื่องมือวัดขณะจ่ายไฟโดยเด็ดขาด การตัดไฟและซ่อมบำรุงต้องดำเนินการโดยช่างไฟฟ้าหรือวิทยากรผู้รับผิดชอบเท่านั้น
+\end{pathogen}
+
+\section{คำถามทบทวนท้ายบทที่ 1}
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{ระดับความรู้ความเข้าใจ} ระบุหน้าที่ของอุปกรณ์หลัก 3 ชิ้นในตู้ควบคุมสมาร์ทฟาร์มของโรงเรียนอมก๋อยวิทยาคม
+  \item \textbf{ระดับการวิเคราะห์} หากถ่านนาฬิกา Panasonic CR1220 บนบอร์ด HandySense หมดประจุ จะส่งผลต่อการสั่งงานโหมดตั้งเวลาอย่างไร
+  \item \textbf{ระดับการประยุกต์ใช้} ออกแบบขั้นตอนตรวจสอบความปลอดภัย 3 ขั้นตอนก่อนเปิดใช้งานระบบรดน้ำในโรงเรือน
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+% CHAPTER 2
+% ----------------------------------------------------------------------------
+\chapter{การตรวจวัดสิ่งแวดล้อมตามแนวทาง GLOBE และฟิสิกส์เกษตร}
+
+\begin{keyconcept}[ผลลัพธ์การเรียนรู้ประจำบท]
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item คำนวณค่าความดันไอน้ำอิ่มตัวและค่าความพร่องความดันไอน้ำ (VPD) จากอุณหภูมิและความชื้นสัมพัทธ์ได้
+  \item อธิบายหลักการตรวจวัดค่าความเป็นกรด-ด่างของดินตามสมการเนิร์นสต์และเกณฑ์มาตรฐาน GLOBE ได้
+  \item วิเคราะห์ความเสี่ยงโรคราสนิมกาแฟจากข้อมูลความเปียกใบและอุณหภูมิในแปลงกาแฟอะราบิกาวนเกษตรได้
+\end{enumerate}
+\end{keyconcept}
+
+\section{สมการความพร่องความดันไอน้ำและฟิสิกส์จุลภูมิอากาศ}
+
+ในการตรวจวัดสิ่งแวดล้อมตามแนวทาง GLOBE\index{GLOBE Protocol} ตัวแปรสำคัญที่ควบคุมอัตราการคายน้ำของพืชและการเกิดโรคเชื้อราในโรงเรือนคือ \textbf{ค่าความพร่องความดันไอน้ำ (Vapor Pressure Deficit, VPD)}\index{VPD} ซึ่งคำนวณจากสมการเทเทนส์ (Tetens Equation)\index{สมการเทเทนส์} ดังสมการที่ \eqref{eq:svp} และ \eqref{eq:vpd}
+\begin{equation}
+  e_s(T) = 0.61078 \exp\!\left(\frac{17.27\,T}{T + 237.3}\right)
+  \label{eq:svp}
+\end{equation}
+\begin{equation}
+  \text{VPD} = e_s(T)\left(1 - \frac{\text{RH}}{100}\right)
+  \label{eq:vpd}
+\end{equation}
+โดยที่ $e_s(T)$ คือความดันไอน้ำอิ่มตัว ($\text{kPa}$), $T$ คืออุณหภูมิอากาศ ($^\circ\text{C}$), และ $\text{RH}$ คือความชื้นสัมพัทธ์ ($\%$) เกณฑ์การแปลผล VPD 4 ระดับสำหรับโรงเรือนเกษตรประณีตแสดงในตารางที่ \ref{tab:vpd_levels}
+
+\begin{table}[H]
+\centering
+\small
+\caption{เกณฑ์การแปลผลค่าความพร่องความดันไอน้ำ (VPD) สำหรับการจัดการจุลภูมิอากาศ}
+\label{tab:vpd_levels}
+\begin{tabularx}{\textwidth}{p{26mm} p{36mm} X}
+\toprule
+\textbf{ช่วงค่า VPD ($\text{kPa}$)} & \textbf{ระดับจุลภูมิอากาศ} & \textbf{ผลกระทบต่อพืชและแนวทางจัดการ} \\
+\midrule
+$\text{VPD} < 0.4$ & ชื้นจัด เสี่ยงเชื้อรา & ปากใบคายน้ำต่ำ เสี่ยงโรคเชื้อรา ควรหยุดพ่นหมอกและเปิดพัดลมระบายอากาศ \\
+$0.4 \le \text{VPD} \le 1.2$ & เหมาะสม เจริญเติบโตดี & สมดุลการคายน้ำและดูดซึมธาตุอาหาร เหมาะกับผักใบและระยะเจริญทางลำต้น \\
+$1.2 < \text{VPD} \le 1.6$ & เหมาะช่วงติดผล & ส่งเสริมการผสมเกสรและสะสมน้ำตาลในมะเขือเทศและเมลอน \\
+$\text{VPD} > 1.6$ & วิกฤต อากาศแห้งจัด & พืชคายน้ำสูงและปิดปากใบ ควรแจ้งเตือนและเพิ่มความชื้นอย่างเหมาะสม \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{worked}[ตัวอย่างการคำนวณค่า VPD ในโรงเรือนโรงเรียนอมก๋อยวิทยาคม]
+\textbf{โจทย์} เซนเซอร์ SHT45 ในโรงเรือน OMKOI-GH01 ตรวจวัดอุณหภูมิอากาศ $T = 26.2\,^\circ\text{C}$ และความชื้นสัมพัทธ์ $\text{RH} = 66.8\%$ จงคำนวณค่า $\text{VPD}$ และแปลผลระดับจุลภูมิอากาศ\\
+\textbf{วิธีทำ} แทนค่า $T = 26.2\,^\circ\text{C}$ ในสมการที่ \eqref{eq:svp}
+\[
+  e_s(26.2) = 0.61078 \exp\!\left(\frac{17.27 \times 26.2}{26.2 + 237.3}\right)
+  = 0.61078 \exp(1.7171) \approx 3.40\,\text{kPa}
+\]
+แทนค่าในสมการที่ \eqref{eq:vpd}
+\[
+  \text{VPD} = 3.40 \times \left(1 - \frac{66.8}{100}\right) = 3.40 \times 0.332 \approx 1.13\,\text{kPa}
+\]
+\textbf{สรุปผล} ค่า $\text{VPD} = 1.13\,\text{kPa}$ อยู่ในช่วง $0.4 \le \text{VPD} \le 1.2\,\text{kPa}$ ซึ่งเหมาะสมต่อการเจริญเติบโตของพืช
+\end{worked}
+
+\section{สมการเนิร์นสต์สำหรับการวัดกรด-ด่างดินและการบูรณาการงานวิจัย}
+
+การวัดค่าความเป็นกรด-ด่างของดิน ($\text{pH}$) ด้วยหัววัดอิเล็กโทรดอาศัยความสัมพันธ์เชิงไฟฟ้าเคมีตามสมการเนิร์นสต์ (Nernst Equation)\index{สมการเนิร์นสต์} ดังสมการที่ \eqref{eq:nernst}
+\begin{equation}
+  E = E^0 - \frac{2.303\,R\,T_K}{nF}\,\text{pH}
+  \label{eq:nernst}
+\end{equation}
+โดยที่ $R = 8.314\,\text{J}\cdot\text{mol}^{-1}\cdot\text{K}^{-1}$, $F = 96{,}485\,\text{C}\cdot\text{mol}^{-1}$, และ $T_K$ คืออุณหภูมิสัมบูรณ์ ($\text{K}$) ที่อุณหภูมิ $25\,^\circ\text{C}$ ความชันเนิร์นสเตียนมีค่า $-59.16\,\text{mV}/\text{pH}$ การเปลี่ยนแปลงอุณหภูมิดินจึงต้องได้รับการชดเชยอย่างแม่นยำ
+
+\begin{application}[การบูรณาการงานวิจัยฟิสิกส์เกษตรและนาโนเทคโนโลยี]
+การควบคุมปัจจัยกายภาพในดินและธาตุอาหารอย่างแม่นยำสอดคล้องกับงานวิจัยของ Thassana et al. (2018)\index{ZnO NPs} ซึ่งศึกษาผลของอนุภาคนาโนซิงก์ออกไซด์ ($\text{ZnO NPs}$) ต่อการเจริญเติบโตของพริกหวาน พบว่าปริมาณเหมาะสม $20\,\text{mg}$ ช่วยเพิ่มความยาวลำต้นเป็น $22.36 \pm 0.70\,\text{cm}$ ($+12.93\%$) และลดค่าสัมประสิทธิ์ความแปรปรวน ($\%\text{CV}$) จาก $13.23\%$ เหลือเพียง $3.13\%$ แสดงให้เห็นว่าการจัดการสภาพแวดล้อมและธาตุอาหารเชิงแม่นยำช่วยเพิ่มความสม่ำเสมอของผลผลิตได้อย่างมีนัยสำคัญ
+\end{application}
+
+\section{แปลงกาแฟอะราบิกาวนเกษตรบนพื้นที่สูงและระบบเตือนราสนิม}
+
+นอกจากโรงเรือน OMKOI-GH01 แล้ว ระบบยังรองรับโหนดพลังงานแสงอาทิตย์ \textbf{OMKOI-CF01}\index{OMKOI-CF01} สำหรับแปลงกาแฟอะราบิกาวนเกษตร (\textit{Coffea arabica} L.)\index{\textit{Coffea arabica}} ใต้ร่มเงาไม้ $35\text{--}65\%$ โดยสื่อสารผ่านเครือข่าย \textbf{LoRaWAN}\index{LoRaWAN} (DevEUI \texttt{70B3D57ED006CF01}) พร้อมตรวจวัดความชื้นดิน 2 ระดับ ($15\,\text{cm}$ และ $35\,\text{cm}$) และความเปียกใบ (Leaf Wetness)\index{Leaf Wetness} เพื่อประเมินความเสี่ยงโรคราสนิมกาแฟ (\textit{Hemileia vastatrix})\index{\textit{Hemileia vastatrix}} ตามเกณฑ์ความเสี่ยงสูงเมื่อความเปียกใบ $\ge 70\%$ ร่วมกับอุณหภูมิ $18\text{--}26\,^\circ\text{C}$
+
+\section{คำถามทบทวนท้ายบทที่ 2}
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{ระดับความรู้ความเข้าใจ} อธิบายความหมายของค่า VPD และเหตุใดความชื้นสัมพัทธ์เพียงอย่างเดียวจึงไม่เพียงพอต่อการประเมินการคายน้ำ
+  \item \textbf{ระดับการวิเคราะห์และคำนวณ} หากวัดอุณหภูมิ $22.0\,^\circ\text{C}$ ($e_s = 2.64\,\text{kPa}$) และความชื้นสัมพัทธ์ $88\%$ จงคำนวณค่า VPD และระบุความเสี่ยง
+  \item \textbf{ระดับการประยุกต์ใช้} เสนอแนวทางป้องกันโรคราสนิมกาแฟเมื่อโหนด OMKOI-CF01 แจ้งเตือนความเปียกใบ $78\%$ ที่อุณหภูมิ $21\,^\circ\text{C}$
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+% CHAPTER 3
+% ----------------------------------------------------------------------------
+\chapter{การควบคุมสภาพแวดล้อมและระบบน้ำอัตโนมัติ}
+
+\begin{keyconcept}[ผลลัพธ์การเรียนรู้ประจำบท]
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item เปรียบเทียบโหมดการควบคุมแบบสั่งงานด้วยตนเอง แบบอัตโนมัติตามค่าเซนเซอร์ และแบบตั้งเวลาได้
+  \item อธิบายกลไกความปลอดภัย Pump--Valve Interlock 25 วินาที และ Max Run-Time Fail-Safe ได้
+  \item ตั้งค่าการแจ้งเตือนผ่าน Telegram Bot, LINE Messaging API และ Webhook บนระบบหลังบ้านได้
+\end{enumerate}
+\end{keyconcept}
+
+\section{ระบบควบคุม HandySense และเว็บแอปพลิเคชัน Smart Farm ของโรงเรียน}
+
+ในฐานที่ 3 ผู้เรียนจะได้ฝึกควบคุมระบบน้ำทั้งผ่านแพลตฟอร์ม \textbf{HandySense} (NECTEC) และระบบ \textbf{Smart Farm Display and Control} ที่พัฒนาขึ้นเฉพาะสำหรับโรงเรียนอมก๋อยวิทยาคม (\texttt{smartfarm/index.php} และ \texttt{smartfarm/admin.php}) โดยระบบรองรับการควบคุม 3 โหมด ได้แก่
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{โหมดสั่งงานด้วยตนเอง (Manual)} ควบคุมเปิด-ปิดรีเลย์แต่ละช่องโดยตรงผ่านหน้าเว็บเมื่อยืนยันตัวตนผู้ดูแล
+  \item \textbf{โหมดอัตโนมัติพร้อมฮิสเทอรีซิส (Auto Hysteresis)}\index{Hysteresis} เปิดปั๊มหรือวาล์วเมื่อความชื้นดินต่ำกว่าเกณฑ์ต่ำสุด ($\text{Min}$) และหยุดเมื่อถึงเกณฑ์สูงสุด ($\text{Max}$) เพื่อป้องกันการตัดต่อถี่เกินไป
+  \item \textbf{โหมดตั้งเวลา (Timer)} กำหนดช่วงเวลาเปิด-ปิดประจำวันตามเขตเวลาประเทศไทย (Asia/Bangkok)
+\end{itemize}
+
+\section{กลไกความปลอดภัยหลายมิติและผังงาน Fail-Safe}
+
+เนื่องจากวาล์วบอลไฟฟ้า BV2012-32 ใช้เวลาในการหมุนเปิดจนสุดประมาณ $15\text{--}25$ วินาที หากสั่งเปิดปั๊มน้ำก่อนที่วาล์วจะเปิดสุดจะเกิดแรงดันอั้นทำลายท่อและปั๊ม ระบบจึงบังคับใช้กลไกความปลอดภัยหลายมิติ ดังแสดงในภาพที่ \ref{fig:failsafe_flow}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=6mm and 8mm,
+  start/.style={rectangle, rounded corners=8pt, draw=primaryColor, fill=primaryColor, text=white, text width=58mm, minimum height=9mm, align=center, font=\footnotesize\bfseries},
+  dec/.style={diamond, aspect=2.6, draw=agriBrown, fill=agriBrown!8, text width=34mm, align=center, font=\scriptsize\bfseries, inner sep=1pt},
+  proc/.style={rectangle, rounded corners=3pt, draw=agriGreen, fill=agriGrayBox, text width=58mm, minimum height=9mm, align=center, font=\footnotesize},
+  alert/.style={rectangle, rounded corners=3pt, draw=agriRed, fill=agriRed!8, text width=44mm, minimum height=9mm, align=center, font=\scriptsize},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=primaryColor}
+]
+  \node[start] (in) {รับค่าเซนเซอร์จาก ESP32 หรือ LoRaWAN};
+  \node[dec, below=of in] (fault) {ค่านอกช่วงกายภาพ?};
+  \node[alert, right=10mm of fault] (halt) {ตั้งสถานะ SENSOR FAULT\\ระงับ Auto และส่งแจ้งเตือน};
+  \node[dec, below=of fault] (vpd) {$\text{VPD} < 0.4\,\text{kPa}$?};
+  \node[alert, right=10mm of vpd] (vpdact) {VPD Guard ปิดพ่นหมอก\\เปิดพัดลมระบายความชื้น};
+  \node[proc, below=of vpd] (interlock) {\textbf{Pump--Valve Interlock}\\เปิดวาล์ว BV2012-32 หน่วง 25 วินาที $\rightarrow$ เปิดปั๊ม};
+  \node[proc, below=of interlock] (runtime) {\textbf{Max Run-Time \& Watchdog}\\ตัดปั๊มหากเกิน 15 นาที และเตือนเมื่อออฟไลน์เกินกำหนด};
+
+  \draw[arr] (in) -- (fault);
+  \draw[arr] (fault) -- node[above, font=\scriptsize]{ใช่} (halt);
+  \draw[arr] (fault) -- node[left, font=\scriptsize]{ปกติ} (vpd);
+  \draw[arr] (vpd) -- node[above, font=\scriptsize]{ใช่} (vpdact);
+  \draw[arr] (vpd) -- node[left, font=\scriptsize]{ปกติ} (interlock);
+  \draw[arr] (interlock) -- (runtime);
+\end{tikzpicture}
+\caption{ผังงานกลไกความปลอดภัย Fail-Safe ระบบควบคุมสมาร์ทฟาร์มโรงเรียนอมก๋อยวิทยาคม}
+\label{fig:failsafe_flow}
+\end{figure}
+
+\section{ระบบแจ้งเตือนหลายช่องทางและโปรไฟล์พืชพื้นที่สูง}
+
+ระบบหลังบ้านมีกลไก \textbf{Offline Watchdog}\index{Offline Watchdog} ตรวจสอบเวลาสื่อสารล่าสุดของอุปกรณ์ หากขาดการติดต่อเกินกำหนด ($5$ นาทีสำหรับ Wi-Fi หรือ $15$ นาทีสำหรับ LoRaWAN) ระบบจะส่งข้อความแจ้งเตือนทันทีผ่าน \textbf{Telegram Bot}\index{Telegram Bot}, \textbf{LINE Messaging API}\index{LINE Messaging API} หรือ \textbf{Webhook} พร้อมระบบหน่วงเวลาป้องกันการส่งซ้ำ (Cooldown) และรองรับโปรไฟล์พืชพื้นที่สูง 5 ชนิด ได้แก่ ผักสลัดบนพื้นที่สูง สตรอว์เบอร์รีอมก๋อย มะเขือเทศโรงเรือน เมลอนเกษตรประณีต และกาแฟอะราบิกาวนเกษตร
+
+\section{คำถามทบทวนท้ายบทที่ 3}
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{ระดับความรู้ความเข้าใจ} เหตุใดระบบจึงต้องหน่วงเวลา 25 วินาทีระหว่างการเปิดวาล์ว BV2012-32 กับการเริ่มเดินปั๊มน้ำ
+  \item \textbf{ระดับการวิเคราะห์} หากเซนเซอร์ความชื้นดินสายขาดจนอ่านค่า $0\%$ หรือ $120\%$ กลไก Sensor Fault Guard จะตอบสนองอย่างไร
+  \item \textbf{ระดับการประยุกต์ใช้} กำหนดค่า $\text{Min}$ และ $\text{Max}$ สำหรับการรดน้ำแปลงสตรอว์เบอร์รีอมก๋อยพร้อมอธิบายเหตุผล
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+% CHAPTER 4
+% ----------------------------------------------------------------------------
+\chapter{แดชบอร์ดปัญญาประดิษฐ์และใบงานปฏิบัติการ}
+
+\begin{keyconcept}[ผลลัพธ์การเรียนรู้ประจำบท]
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item อธิบายกระบวนการส่งข้อมูล JSON จากบอร์ด ESP32 สู่แดชบอร์ดและการตัดสินใจด้วย Edge AI ได้
+  \item คำนวณค่าเซนเซอร์หลังการสอบเทียบเชิงเส้นด้วยค่า Gain และ Offset ได้อย่างถูกต้อง
+  \item บันทึกผลการทดลอง วิเคราะห์แนวโน้ม และออกแบบโครงงานสมาร์ทฟาร์มสำหรับพื้นที่อมก๋อยได้
+\end{enumerate}
+\end{keyconcept}
+
+\section{การประมวลผลระดับขอบเครือข่ายและโค้ดควบคุม}
+
+ในฐานที่ 4 ผู้เรียนจะได้เรียนรู้การแปลงข้อมูลดิบจากเซนเซอร์ผ่านตัวกรองค่ามัธยฐาน 5 ตัวอย่าง (5-Sample Median Filter)\index{Median Filter} บนบอร์ด ESP32 เพื่อลดสัญญาณรบกวน จากนั้นส่งข้อมูลในรูปแบบ JSON ไปยัง API และรับสถานะรีเลย์กลับมาสั่งงานแบบเรียลไทม์
+
+\begin{deeplearningbox}[หลักการตัดสินใจด้วย Edge AI และ TinyML]
+การประมวลผลแบบ \textbf{Edge AI}\index{Edge AI} ช่วยให้อุปกรณ์หน้างานสามารถตัดสินใจควบคุมสภาพแวดล้อมและตัดการทำงานฉุกเฉินได้ทันทีแม้สัญญาณอินเทอร์เน็ตบนพื้นที่สูงขัดข้อง โดยในงานวิจัยต่อยอดสามารถประยุกต์โครงข่ายประสาทเทียมขนาดจิ๋ว (\textbf{TinyML}\index{TinyML} โครงสร้าง MLP $3\text{--}16\text{--}8\text{--}1$) เพื่อชดเชยความคลาดเคลื่อนเชิงไม่เป็นเชิงเส้นของหัววัดดินและพยากรณ์ความเสี่ยงโรคพืชได้โดยตรงบนไมโครคอนโทรลเลอร์
+\end{deeplearningbox}
+
+\begin{lstlisting}[language=Python, caption={ตรรกะจำลองการตัดสินใจควบคุมน้ำและเฝ้าระวัง VPD ระดับ Edge AI}]
+def decide_smartfarm(soil_pct, temp_c, vpd_kpa, soil_min=45, soil_max=70):
+    pump_on = False
+    fan_on = False
+    if soil_pct < soil_min:
+        pump_on = True
+    elif soil_pct >= soil_max:
+        pump_on = False
+    if vpd_kpa < 0.4 or temp_c > 30.0:
+        fan_on = True
+    return {"valve_first": pump_on, "pump_after_25s": pump_on, "fan": fan_on}
+\end{lstlisting}
+
+\section{การสอบเทียบเซนเซอร์เชิงเส้นและการบันทึกประวัติ}
+
+ระบบหลังบ้านของโรงเรียนรองรับการสอบเทียบเซนเซอร์ทุกตัวด้วยสมการเชิงเส้น\index{การสอบเทียบเซนเซอร์}
+\begin{equation}
+  y_{\text{cal}} = g \cdot x_{\text{raw}} + b
+  \label{eq:cal}
+\end{equation}
+โดยที่ $g$ คือค่าความชัน (\texttt{cal\_gain}) และ $b$ คือค่าชดเชย (\texttt{cal\_offset}) ทุกครั้งที่มีการปรับค่า ระบบจะบันทึกประวัติลงตาราง \texttt{sf\_calibration\_logs} เพื่อการตรวจสอบย้อนกลับตามหลักมาตรวิทยา
+
+\begin{worked}[ตัวอย่างการสอบเทียบเซนเซอร์ความชื้นดิน]
+\textbf{โจทย์} เซนเซอร์ความชื้นดินอ่านค่าดิบ $x_{\text{raw}} = 52.0\%$ โดยผู้ดูแลกำหนดค่าสอบเทียบ $g = 1.04$ และ $b = -1.80$ จงคำนวณค่าหลังสอบเทียบ $y_{\text{cal}}$\\
+\textbf{วิธีทำ} แทนค่าในสมการที่ \eqref{eq:cal}
+\[
+  y_{\text{cal}} = (1.04 \times 52.0) + (-1.80) = 54.08 - 1.80 = 52.28\%
+\]
+\textbf{สรุปผล} ค่าความชื้นดินหลังสอบเทียบเท่ากับ $52.28\%$ ซึ่งระบบจะนำไปแสดงผลและประเมินเงื่อนไขอัตโนมัติต่อไป
+\end{worked}
+
+\section{ใบงานปฏิบัติการและตารางบันทึกผลการทดลอง}
+
+ให้นักเรียนแต่ละกลุ่มทดลองปรับค่าตัวแปรในหน้าจำลองโค้ด (\texttt{pages/coding.php}) และระบบควบคุมฟาร์ม (\texttt{smartfarm/index.php}) แล้วบันทึกผลลงในตารางที่ \ref{tab:lab_sheet}
+
+\begin{table}[H]
+\centering
+\small
+\caption{ตารางบันทึกผลการทดลองจำลองสถานการณ์สภาพอากาศอำเภออมก๋อย}
+\label{tab:lab_sheet}
+\begin{tabularx}{\textwidth}{p{30mm} c c c c X}
+\toprule
+\textbf{สถานการณ์ทดลอง} & \textbf{$T$ ($^\circ\text{C}$)} & \textbf{$\text{RH}$ ($\%$)} & \textbf{ดิน ($\%$)} & \textbf{VPD} & \textbf{สถานะปั๊ม วาล์ว และพัดลม} \\
+\midrule
+เช้าอากาศเย็นอมก๋อย & & & & & \\
+แดดจัดเที่ยงวันดินแห้ง & & & & & \\
+ฝนตกความชื้นสูง & & & & & \\
+ทดสอบสายเซนเซอร์หลุด & & & & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{คำถามทบทวนท้ายบทที่ 4}
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+  \item \textbf{ระดับความรู้ความเข้าใจ} ตัวกรองค่ามัธยฐาน 5 ตัวอย่างช่วยปรับปรุงคุณภาพข้อมูลเซนเซอร์อย่างไร
+  \item \textbf{ระดับการวิเคราะห์และคำนวณ} หากเซนเซอร์อุณหภูมิอ่านค่าดิบ $25.0\,^\circ\text{C}$ โดยมี $g = 0.98$ และ $b = +0.60$ ค่าหลังสอบเทียบคือเท่าใด
+  \item \textbf{ระดับการประยุกต์ใช้} เสนอแนวคิดโครงงานสมาร์ทฟาร์ม 1 เรื่องที่ตอบโจทย์พืชเศรษฐกิจในอำเภออมก๋อยพร้อมระบุเซนเซอร์และอุปกรณ์สั่งงาน
+\end{enumerate}
+
+% ============================================================================
+% BACK MATTER — GLOSSARY, REFERENCES, AND SUBJECT INDEX
+% ============================================================================
+\backmatter
+
+\chapter*{อภิธานศัพท์}
+\addcontentsline{toc}{chapter}{อภิธานศัพท์}
+
+\begin{description}[leftmargin=1.5em, style=nextline, itemsep=4pt]
+  \item[\textbf{AIoT (Artificial Intelligence of Things)}\index{AIoT}] การผสานเทคโนโลยีอินเทอร์เน็ตของสรรพสิ่งเข้ากับปัญญาประดิษฐ์เพื่อให้ระบบสามารถตรวจวัด วิเคราะห์ และตัดสินใจสั่งงานได้อัตโนมัติ
+  \item[\textbf{Edge AI}\index{Edge AI}] การประมวลผลแบบจำลองปัญญาประดิษฐ์ ณ อุปกรณ์ปลายทางใกล้แหล่งข้อมูล ช่วยลดความหน่วงและทำงานได้แม้ขาดการเชื่อมต่ออินเทอร์เน็ต
+  \item[\textbf{GLOBE Protocol}\index{GLOBE Protocol}] มาตรฐานสากลด้านการตรวจวัดและบันทึกข้อมูลสิ่งแวดล้อมด้านบรรยากาศ ดิน น้ำ และสิ่งปกคลุมดินเพื่อการศึกษาวิจัย
+  \item[\textbf{Hysteresis (ฮิสเทอรีซิส)}\index{Hysteresis}] การกำหนดช่วงห่างระหว่างเกณฑ์สั่งเปิด ($\text{Min}$) และเกณฑ์สั่งปิด ($\text{Max}$) เพื่อป้องกันไม่ให้ปั๊มหรือรีเลย์ตัดต่อถี่เกินไป
+  \item[\textbf{LoRaWAN}\index{LoRaWAN}] โปรโตคอลสื่อสารไร้สายระยะไกลที่ใช้พลังงานต่ำ เหมาะสำหรับแปลงเกษตรบนพื้นที่สูงหรือสวนกาแฟวนเกษตรที่ไม่มีสัญญาณ Wi-Fi
+  \item[\textbf{Pump--Valve Interlock}\index{Pump--Valve Interlock}] กลไกความปลอดภัยที่บังคับให้วาล์วไฟฟ้าเปิดก่อนเริ่มเดินปั๊มน้ำตามเวลาหน่วงที่กำหนด และหยุดปั๊มก่อนปิดวาล์วตัวสุดท้าย
+  \item[\textbf{Vapor Pressure Deficit (VPD)}\index{VPD}] ค่าความพร่องความดันไอน้ำระหว่างความดันไอน้ำอิ่มตัวกับความดันไอน้ำจริงในอากาศ เป็นดัชนีหลักในการควบคุมการคายน้ำของพืช
+\end{description}
+
+\chapter*{เอกสารอ้างอิงและบรรณานุกรม}
+\addcontentsline{toc}{chapter}{เอกสารอ้างอิงและบรรณานุกรม}
+
+\begin{list}{}{\setlength{\leftmargin}{1.8em}\setlength{\itemindent}{-1.8em}\setlength{\itemsep}{4pt}}
+  \item DaMatta, F. M., \& Ramalho, J. D. C. (2006). Impacts of drought and temperature stress on coffee physiology and production: A review. \textit{Brazilian Journal of Plant Physiology}, 18(1), 55--81.
+  \item Hemming, S., de Zwart, F., Elings, A., Petropoulou, A., \& Righini, I. (2020). Cherry tomato production in intelligent greenhouses: Sensors and AI for control of climate, irrigation, crop yield, and quality. \textit{Sensors}, 20(22), 6430.
+  \item Lin, B. B. (2007). Agroforestry management as an adaptive strategy against potential microclimate extremes in coffee agriculture. \textit{Agricultural and Forest Meteorology}, 144(1--2), 85--94.
+  \item Merle, I., Villarreyna-Acu\~{n}a, R., Ribeyre, F., Roupsard, O., Cilas, C., \& Avelino, J. (2022). Microclimate estimation under different coffee-based agroforestry systems using full-sun weather data and shade tree characteristics. \textit{European Journal of Agronomy}, 132, 126396.
+  \item Morcego, B., Yin, W., Boersma, S., van Henten, E., Puig, V., \& Sun, C. (2023). Reinforcement learning versus model predictive control on greenhouse climate control. \textit{Computers and Electronics in Agriculture}, 215, 108372.
+  \item Mulyono, S., et al. (2022). IoT-based microclimate and leaf wetness monitoring for coffee leaf rust (\textit{Hemileia vastatrix}) early warning in highland agroforestry. \textit{Smart Agricultural Technology}, 2, 100058.
+  \item Thassana, C., Phuengkum, N., Srikongrug, S., Petpaiboon, J., \& Noenrimnong, W. (2018). The effect of zinc oxide nanoparticles on growth of sweet chilli. \textit{ASEAN Journal of Scientific and Technological Reports}, 21(3), 51--57.
+  \item van Straten, G., van Willigenburg, G., van Henten, E., \& van Ooteghem, R. (2011). \textit{Optimal Control of Greenhouse Cultivation}. CRC Press.
+\end{list}
+
+\printindex
+
+\end{document}

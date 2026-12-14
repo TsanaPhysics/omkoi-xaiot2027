@@ -1,0 +1,95 @@
+\chapter{GLOBE xAIoT จากข้อมูลเซนเซอร์สู่แดชบอร์ดและปัญญาประดิษฐ์}
+
+\noindent\chaiyapruekbadge{PC 5P 1C + 5B Model}{โครงงานนวัตกรรม AIoT} \hfill \textbf{วิทยากรประจำฐาน} ผศ.ดร.ชีวะ ทัศนา และ ผศ.ดร.จิรภัทร จันทมาลี
+
+\vspace{0.3cm}
+\begin{keyconcept}[วัตถุประสงค์เชิงพฤติกรรมประจำฐานที่ 4 (CLOs)]
+เมื่อสิ้นสุดการเรียนรู้ในฐานปฏิบัติการที่ 4 นักเรียนสามารถ
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+    \item อธิบายเส้นทางข้อมูล (Data Pipeline) ของระบบ GLOBE xAIoT ตั้งแต่เซนเซอร์ ไมโครคอนโทรลเลอร์ API ฐานข้อมูล แดชบอร์ด จนถึงการวิเคราะห์ด้วยปัญญาประดิษฐ์ได้
+    \item วิเคราะห์หลักการมนุษย์ร่วมกำกับดูแล (Human-in-the-Loop) และตระหนักถึงข้อจำกัดเรื่องคุณภาพข้อมูล (Garbage In, Garbage Out) ก่อนนำคำแนะนำจาก AI ไปสั่งงานอุปกรณ์จริง
+    \item ออกแบบโครงงานเกษตรประณีตอัจฉริยะของกลุ่มตามกรอบ 5P 1C และ 5B Model เพื่อแก้ปัญหาจริงของโรงเรียนอมก๋อยวิทยาคมได้
+\end{enumerate}
+\end{keyconcept}
+
+\section{สถาปัตยกรรมเส้นทางข้อมูล (GLOBE xAIoT Data Pipeline)}
+
+การเปลี่ยนตัวเลขดิบจากเซนเซอร์ให้กลายเป็นองค์ความรู้และคำแนะนำที่แม่นยำต้องอาศัยสถาปัตยกรรมเส้นทางข้อมูลที่ต่อเนื่อง 5 ขั้นตอน ดังแสดงในภาพที่ \ref{fig:aiot_pipeline} ได้แก่ การเก็บข้อมูลจากเซนเซอร์ การส่งผ่านโพรโทคอล HTTP/JSON ด้วยบอร์ด ESP32 พร้อมรหัสยืนยันตัวตน (API Key) การจัดเก็บลงฐานข้อมูลเชิงสัมพันธ์ MySQL การแสดงผลแบบเรียลไทม์บนแดชบอร์ด (\texttt{smartfarm/index.php}) และการประมวลผลด้วยแบบจำลองปัญญาประดิษฐ์เพื่อสร้างคำแนะนำและแจ้งเตือน
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.55cm,
+    stage/.style={rectangle, rounded corners=5pt, draw=sfNavy, thick, fill=agriGrayBox,
+                  text width=2.25cm, minimum height=1.35cm, align=center, font=\scriptsize\bfseries, inner sep=4pt},
+    arr/.style={-{Stealth[length=2.1mm]}, thick, color=agriGreen}
+]
+    \node[stage, fill=agriMint] (s1) {1. เซนเซอร์\\Temp · RH\\Soil · Light};
+    \node[stage, right=of s1] (s2) {2. บอร์ด ESP32\\Wi-Fi + JSON\\API Key};
+    \node[stage, right=of s2] (s3) {3. API \& MySQL\\smartfarm/\\api/public.php};
+    \node[stage, right=of s3, fill=mbCyan!12, draw=mbCyan!80!black] (s4) {4. แดชบอร์ด\\KPI + VPD\\กราฟแนวโน้ม};
+    \node[stage, right=of s4, fill=cpCream, draw=cpGold] (s5) {5. AI วิเคราะห์\\แจ้งเตือน \&\\มนุษย์ตัดสินใจ};
+
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (s3);
+    \draw[arr] (s3) -- (s4);
+    \draw[arr] (s4) -- (s5);
+\end{tikzpicture}
+\caption{สถาปัตยกรรมเส้นทางข้อมูล (Data Pipeline) ของระบบ GLOBE xAIoT โรงเรียนอมก๋อยวิทยาคม}
+\label{fig:aiot_pipeline}
+\end{figure}
+
+\section{เหตุใด AI จึงไม่ควรเปิดปั๊มรดน้ำกำลังสูงเองโดยลำพัง}
+
+\begin{deeplearningbox}[หลักการ Human-in-the-Loop และข้อจำกัดของปัญญาประดิษฐ์]
+แม้แบบจำลองปัญญาประดิษฐ์ (เช่น โครงข่ายประสาทเทียม Edge TinyML หรือโมเดลภาษาขนาดใหญ่) จะสามารถวิเคราะห์แนวโน้มความชื้นและพยากรณ์ความเสี่ยงโรคพืชได้แม่นยำ แต่ในงานวิศวกรรมเกษตรปลอดภัย (Safety-Critical Agriphysics) เรายึดหลัก \textbf{Human-in-the-Loop}\index{Human-in-the-Loop} ด้วยเหตุผล 3 ประการ ได้แก่
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+    \item \textbf{ปัญหาคุณภาพข้อมูลต้นทาง (Garbage In, Garbage Out)} หากสายเซนเซอร์ความชื้นดินหลุดหรือเกิดสนิมจนอ่านค่าเป็น $0\%$ ระบบ AI ที่ไม่มีการตรวจสอบความผิดปกติอาจเข้าใจผิดว่าดินแห้งจัดและสั่งเปิดปั๊มน้ำท่วมโรงเรือน
+    \item \textbf{บริบทหน้างานที่เซนเซอร์มองไม่เห็น} เช่น ท่อน้ำแตก ปั๊มน้ำไม่มีน้ำในถังพัก (Dry Run) หรือมีนักเรียนกำลังปฏิบัติงานใกล้หัวพ่นหมอก
+    \item \textbf{การแยกชั้นความปลอดภัย (Deterministic Safety Guard)} ให้ไมโครคอนโทรลเลอร์บังคับใช้ขอบเขตความปลอดภัยแบบตายตัว (เช่น Max Runtime Limit และสวิตช์หยุดฉุกเฉิน) ควบคู่การยืนยันจากมนุษย์เสมอ
+\end{enumerate}
+\end{deeplearningbox}
+
+\section{ตัวอย่างโครงสร้างข้อมูล JSON สำหรับส่งค่าเซนเซอร์จาก ESP32}
+
+ในการเชื่อมต่อบอร์ด ESP32 เข้ากับระบบ \texttt{smartfarm/api/public.php?action=ingest} บอร์ดจะจัดรูปแบบข้อมูลเป็นข้อความ JSON ดังตัวอย่างต่อไปนี้
+
+\begin{lstlisting}[language=C++, caption={ตัวอย่างแพ็กเกจข้อมูล JSON ที่บอร์ด ESP32 ส่งเข้าสู่ระบบ Smart Farm โรงเรียนอมก๋อยวิทยาคม}]
+{
+  "device_code": "OMKOI-GH01",
+  "api_key": "OMKOI-SF-2027-KEY",
+  "temperature_c": 24.6,
+  "air_humidity_pct": 70.2,
+  "soil_moisture_pct": 58.5,
+  "light_klux": 26.8
+}
+\end{lstlisting}
+
+\section{การประเมินผลสัมฤทธิ์ทางการเรียนรู้ด้วยค่า Normalized Gain}
+
+เพื่อวัดประสิทธิผลของการอบรมเชิงปฏิบัติการทั้ง 4 ฐานอย่างเป็นวิทยาศาสตร์ ระบบรายงานผลอัตโนมัติ (\texttt{sys\_report.php}) คำนวณค่า \textbf{ความก้าวหน้าทางการเรียนรู้แบบปรับมาตรฐาน (Normalized Learning Gain หรือ $\langle g \rangle$)}\index{Normalized Learning Gain} ตามสมการของ Hake (1998) ดังสมการที่ \eqref{eq:norm_gain}
+
+\begin{equation}
+    \langle g \rangle = \frac{\%\text{Post-test} - \%\text{Pre-test}}{100 - \%\text{Pre-test}}
+    \label{eq:norm_gain}
+\end{equation}
+
+โดยเกณฑ์การแปลผล ได้แก่ $\langle g \rangle \ge 0.70$ หมายถึงความก้าวหน้าระดับสูง $0.30 \le \langle g \rangle < 0.70$ หมายถึงความก้าวหน้าระดับปานกลาง และ $\langle g \rangle < 0.30$ หมายถึงความก้าวหน้าระดับต่ำ
+
+\begin{pcprojectbox}[ใบงานออกแบบโครงงานกลุ่มตามรูปแบบ PC 5P 1C และ 5B Model]
+ให้นักเรียนแบ่งกลุ่มย่อย กลุ่มละ 4--5 คน บันทึกแนวคิดลงหน้าใบงาน \texttt{pages/project.php} ตาม 5 ขั้นตอนของ PC Model ผสานการโค้ชต่อเนื่อง (1C) และจิตอาสาพัฒนาท้องถิ่น (5B) ดังนี้
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+    \item \textbf{P1 Prepare} ระบุปัญหาจริงในแปลงเกษตรหรือโรงเรือนของโรงเรียนอมก๋อยวิทยาคม
+    \item \textbf{P2 Propose} เสนอตัวแปรที่ต้องตรวจวัด (เช่น อุณหภูมิ ความชื้นดิน ค่า VPD) และชนิดเซนเซอร์ที่เลือกใช้
+    \item \textbf{P3 Plan} วางผังตรรกะควบคุมแบบ Hysteresis และมาตรการความปลอดภัยไฟฟ้า AC 220V
+    \item \textbf{P4 Practice} ทดสอบเงื่อนไขบนแดชบอร์ดจำลองและวิเคราะห์ข้อมูลด้วย AI
+    \item \textbf{P5 Presentation} นำเสนอโครงงาน 3 นาทีต่อหน้าเพื่อนและวิทยากร พร้อมรับข้อเสนอแนะเพื่อนำไปขยายผลจริงในโรงเรียน (5B Beauty)
+\end{enumerate}
+\end{pcprojectbox}
+
+\section{คำถามท้ายบทที่ 4 (3 ระดับตาม Bloom's Taxonomy)}
+\begin{enumerate}[leftmargin=1.6em, itemsep=3pt]
+    \item \textbf{ระดับความเข้าใจ} จงเรียงลำดับเส้นทางข้อมูล (Data Pipeline) ของระบบ GLOBE xAIoT ตั้งแต่ต้นทางจนถึงการแจ้งเตือน
+    \item \textbf{ระดับการวิเคราะห์และคำนวณ} หากนักเรียนกลุ่มที่ 1 มีคะแนนเฉลี่ย Pre-test ร้อยละ $50$ และคะแนนเฉลี่ย Post-test ร้อยละ $85$ จงคำนวณค่า $\langle g \rangle$ และแปลผลระดับความก้าวหน้า
+    \item \textbf{ระดับการประยุกต์ใช้} จงยกตัวอย่างสถานการณ์จริงในโรงเรือนที่อาจเกิดปัญหา Garbage In, Garbage Out และเสนอวิธีป้องกันด้วยหลัก Human-in-the-Loop
+\end{enumerate}

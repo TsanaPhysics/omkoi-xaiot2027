@@ -1,0 +1,32 @@
+# Omkoi GLOBE xAIoT 2027 — Production & Local XAMPP Apache Configuration
+Options -Indexes
+
+# Block direct HTTP access to dotfiles (.htaccess, .env, .git, etc.) and sensitive source files (.sql, .md)
+<FilesMatch "(^\.|(\.(sql|md|env|ini|log|bak|sh|py)$))">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Standard Security Headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# =============================================================================
+# Production Environment Variables (org02.rbru.ac.th / University Apache Server)
+# Keep commented out on local XAMPP (uses safe localhost fallback automatically).
+# Uncomment and fill in real credentials when deploying to org02.rbru.ac.th:
+# =============================================================================
+# <IfModule mod_env.c>
+#   SetEnv SMARTFARM_DB_DSN "mysql:host=127.0.0.1;dbname=omkoi_xaiot2027;charset=utf8mb4"
+#   SetEnv SMARTFARM_DB_USER "YOUR_DB_USER"
+#   SetEnv SMARTFARM_DB_PASSWORD "YOUR_STRONG_DB_PASSWORD"
+#   SetEnv SMARTFARM_ADMIN_PASS "YOUR_STRONG_ADMIN_PASSWORD"
+# </IfModule>

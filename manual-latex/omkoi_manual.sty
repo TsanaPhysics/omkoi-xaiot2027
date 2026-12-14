@@ -1,0 +1,278 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{omkoi_manual}[2026/12/13 RBRU GLOBE xAIoT Omkoi Workshop Manual Style]
+
+% ---------- 1. Page Geometry (Standard Academic B5: 176 x 250 mm) ----------
+\RequirePackage[
+    paperwidth=176mm,
+    paperheight=250mm,
+    top=24mm,
+    bottom=24mm,
+    inner=25mm,
+    outer=20mm,
+    headsep=8mm,
+    footskip=12mm
+]{geometry}
+\setlength{\headheight}{15pt}
+
+% ---------- 2. Core Math, Tables, Graphics, Colors ----------
+\RequirePackage{amsmath, amssymb}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{longtable}
+\RequirePackage{enumitem}
+\RequirePackage{float}
+\RequirePackage{lastpage}
+\RequirePackage{etoolbox}
+\RequirePackage{listings}
+
+% Color Palette (RBRU Emerald / Smart Farm / Chaiyapruek Gold)
+\definecolor{sfNavy}{HTML}{0F2920}
+\definecolor{sfTeal}{HTML}{1D6B4F}
+\definecolor{agriGreen}{HTML}{1D6B4F}
+\definecolor{agriMint}{HTML}{ECFDF5}
+\definecolor{agriGrayBox}{HTML}{F6FBF8}
+\definecolor{agriGrayLine}{HTML}{CBD5E1}
+\definecolor{sfAmber}{HTML}{D97706}
+\definecolor{agriBrown}{HTML}{92400E}
+\definecolor{agriRed}{HTML}{B91C1C}
+\definecolor{mbCyan}{HTML}{0284C7}
+\definecolor{cpGold}{HTML}{B45309}
+\definecolor{cpCream}{HTML}{FFFBEB}
+\definecolor{codeBg}{HTML}{F8FAFC}
+
+% ---------- 3. Thai Typography (XeLaTeX + Polyglossia + Sarabun) ----------
+\RequirePackage{fontspec}
+\RequirePackage{polyglossia}
+\setdefaultlanguage{thai}
+\setotherlanguage{english}
+
+\setmainfont{Sarabun}[
+    UprightFont = * Regular,
+    BoldFont = * Bold,
+    ItalicFont = * Italic,
+    BoldItalicFont = * Bold Italic,
+    Scale = 1.0
+]
+\newfontfamily\thaifont{Sarabun}[
+    Script = Thai,
+    UprightFont = * Regular,
+    BoldFont = * Bold,
+    ItalicFont = * Italic,
+    BoldItalicFont = * Bold Italic,
+    Scale = 1.0
+]
+\newfontfamily\displayfont{Sarabun}[
+    UprightFont = * Regular,
+    BoldFont = * Bold,
+    Scale = 1.0
+]
+\newfontfamily\thaifonttt{Sarabun}[
+    Script = Thai,
+    Scale = 0.90
+]
+\setmonofont{Menlo}[Scale=0.82]
+
+\gappto\captionsthai{%
+    \renewcommand{\contentsname}{สารบัญ}%
+    \renewcommand{\listfigurename}{สารบัญภาพ}%
+    \renewcommand{\listtablename}{สารบัญตาราง}%
+    \renewcommand{\bibname}{เอกสารอ้างอิงและบรรณานุกรม}%
+    \renewcommand{\indexname}{ดัชนีคำค้นและศัพท์วิชาการ (Subject Index)}%
+    \renewcommand{\figurename}{ภาพที่}%
+    \renewcommand{\tablename}{ตารางที่}%
+    \renewcommand{\chaptername}{บทที่}%
+    \renewcommand{\appendixname}{ภาคผนวก}%
+}
+
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 1pt minus 0.5pt
+\linespread{1.24}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{4pt plus 1.5pt minus 0.5pt}
+\tolerance=2000
+\emergencystretch=3em
+\hbadness=10000
+\clubpenalty=10000
+\widowpenalty=10000
+
+% ---------- 4. Headings, Captions (Zero Colons), Headers & Footers ----------
+\RequirePackage{indentfirst}
+\RequirePackage[indentafter]{titlesec}
+\RequirePackage{caption}
+\captionsetup{labelsep=space, font=small, labelfont={bf, color=sfNavy}}
+\captionsetup[table]{labelsep=space, skip=6pt}
+
+\titleformat{\chapter}[display]
+  {\displayfont\bfseries\color{sfNavy}}
+  {\fontsize{11}{13}\selectfont\color{agriGreen}\chaptername\ \thechapter}
+  {4pt}
+  {\fontsize{16.5}{21}\selectfont}
+  [\vspace{4pt}{\color{sfAmber}\titlerule[1.5pt]}]
+\titlespacing*{\chapter}{0pt}{-12pt}{14pt}
+
+\titleformat{\section}
+  {\displayfont\bfseries\fontsize{13.5}{17}\selectfont\color{sfNavy}}
+  {\thesection}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{5pt}
+
+\titleformat{\subsection}
+  {\displayfont\bfseries\fontsize{11.5}{15}\selectfont\color{agriGreen}}
+  {\thesubsection}
+  {0.5em}
+  {}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{agriGrayLine}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\displayfont\small\color{sfNavy!75}\thepage}
+\fancyhead[LE]{\displayfont\footnotesize\color{sfNavy!65}\leftmark}
+\fancyhead[RO]{\displayfont\footnotesize\color{sfNavy!65}คู่มือปฏิบัติการ GLOBE xAIoT โรงเรียนอมก๋อยวิทยาคม}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter\ #1}{}}
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \fancyfoot[C]{\displayfont\small\color{sfNavy!75}\thepage}
+}
+
+% ---------- 5. TikZ & Tcolorbox Academic + Chaiyapruek Boxes ----------
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc, fadings, shadows, backgrounds}
+\RequirePackage[most]{tcolorbox}
+
+% RBRU Textbook Boxes
+\newtcolorbox{keyconcept}[1][แนวคิดสำคัญ]{
+    enhanced, breakable,
+    colback=agriGrayBox, colframe=agriGreen,
+    boxrule=0.7pt, arc=3pt, left=10pt, right=10pt, top=9pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2mm, xshift=8pt},
+    boxed title style={colback=agriGreen, arc=2pt, boxrule=0pt},
+    title={#1}
+}
+
+\newtcolorbox{application}[1][การประยุกต์ใช้ในพื้นที่สูงอำเภออมก๋อย]{
+    enhanced, breakable,
+    colback=cpCream, colframe=agriBrown,
+    boxrule=0.7pt, arc=3pt, left=10pt, right=10pt, top=9pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2mm, xshift=8pt},
+    boxed title style={colback=agriBrown, arc=2pt, boxrule=0pt},
+    title={#1}
+}
+
+\newtcolorbox{worked}[1][ตัวอย่างการคำนวณ]{
+    enhanced, breakable,
+    colback=white, colframe=agriGreen!65,
+    boxrule=0.8pt, arc=3pt, left=10pt, right=10pt, top=9pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{sfNavy},
+    attach boxed title to top left={yshift=-2mm, xshift=8pt},
+    boxed title style={colback=agriMint, arc=2pt, boxrule=0.5pt, colframe=agriGreen!50},
+    title={#1}
+}
+
+\newtcolorbox{pathogen}[1][ข้อควรระวังด้านความปลอดภัย]{
+    enhanced, breakable,
+    colback=agriRed!5, colframe=agriRed,
+    boxrule=0.8pt, arc=3pt, left=10pt, right=10pt, top=9pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2mm, xshift=8pt},
+    boxed title style={colback=agriRed, arc=2pt, boxrule=0pt},
+    title={#1}
+}
+
+\newtcolorbox{deeplearningbox}[1][สถาปัตยกรรม AIoT และ Edge AI]{
+    enhanced, breakable,
+    colback=mbCyan!6, colframe=mbCyan!85!black,
+    boxrule=0.7pt, arc=3pt, left=10pt, right=10pt, top=9pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2mm, xshift=8pt},
+    boxed title style={colback=mbCyan!85!black, arc=2pt, boxrule=0pt},
+    title={#1}
+}
+
+% Chaiyapruek Model Activity Boxes
+\newtcolorbox{chaiyapruekbox}[1][กิจกรรมเชิงรุกตามกรอบชัยพฤกษ์โมเดล]{
+    enhanced, breakable,
+    colback=cpCream, colframe=cpGold,
+    boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=9pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2mm, xshift=8pt},
+    boxed title style={colback=cpGold, arc=2pt, boxrule=0pt},
+    title={#1}
+}
+
+\newtcolorbox{kdabox}[1][ปฏิบัติการตามรูปแบบ KDA Model]{
+    enhanced, breakable,
+    colback=agriMint!70, colframe=sfTeal,
+    boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=9pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2mm, xshift=8pt},
+    boxed title style={colback=sfTeal, arc=2pt, boxrule=0pt},
+    title={#1}
+}
+
+\newtcolorbox{caekidbox}[1][กระบวนการสืบเสาะ แคะ คิด ค้น คาย ครบ]{
+    enhanced, breakable,
+    colback=mbCyan!5, colframe=mbCyan!80!black,
+    boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=9pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2mm, xshift=8pt},
+    boxed title style={colback=mbCyan!80!black, arc=2pt, boxrule=0pt},
+    title={#1}
+}
+
+\newtcolorbox{pcprojectbox}[1][โครงงานปฏิบัติการ 5P 1C และ 5B Model]{
+    enhanced, breakable,
+    colback=sfNavy!4, colframe=sfNavy,
+    boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=9pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2mm, xshift=8pt},
+    boxed title style={colback=sfNavy, arc=2pt, boxrule=0pt},
+    title={#1}
+}
+
+\newcommand{\chaiyapruekbadge}[2]{%
+    \tcbox[on line, arc=3pt, colback=cpGold!14, colframe=cpGold!70, boxrule=0.5pt,
+           left=5pt, right=5pt, top=1.5pt, bottom=1.5pt, fontupper=\footnotesize\bfseries\color{agriBrown}]%
+           {ชัยพฤกษ์โมเดล #1 (#2)}%
+}
+
+\newcommand{\qedexam}{\hfill$\blacksquare$}
+
+% Code Listings Styling
+\lstset{
+    backgroundcolor=\color{codeBg},
+    basicstyle=\ttfamily\footnotesize,
+    commentstyle=\thaifonttt\color{agriGreen!80!black},
+    keywordstyle=\bfseries\color{mbCyan!80!black},
+    stringstyle=\color{agriBrown},
+    frame=single,
+    rulecolor=\color{agriGrayLine},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=2,
+    xleftmargin=6pt,
+    xrightmargin=6pt
+}
+
+% ---------- 6. Indexing & Hyperref ----------
+\RequirePackage{imakeidx}
+\makeindex[columns=2, title={ดัชนีคำค้นและศัพท์วิชาการ (Subject Index)}, intoc]
+
+\RequirePackage[
+    colorlinks=true,
+    linkcolor=sfNavy,
+    citecolor=agriGreen,
+    urlcolor=mbCyan!80!black,
+    bookmarksnumbered=true,
+    unicode=true
+]{hyperref}

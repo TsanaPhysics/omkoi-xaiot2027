@@ -1,0 +1,220 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{omkoi_style}[2027/01/31 Omkoi STI Smart Farm xAIoT Academic B5 Style]
+
+% ---------- 1. Page Geometry (Standard Academic B5: 176 x 250 mm) ----------
+\RequirePackage[
+    paperwidth=176mm,
+    paperheight=250mm,
+    top=24mm,
+    bottom=24mm,
+    inner=25mm,
+    outer=20mm,
+    headsep=8mm,
+    footskip=12mm
+]{geometry}
+\setlength{\headheight}{15pt}
+
+% ---------- 2. Thai Typography & Fonts (XeLaTeX + Polyglossia + Sarabun) ----------
+\RequirePackage{fontspec}
+\RequirePackage{polyglossia}
+\setdefaultlanguage{thai}
+\setotherlanguage{english}
+
+\RequirePackage{etoolbox}
+\gappto\captionsthai{%
+    \renewcommand{\contentsname}{สารบัญ}%
+    \renewcommand{\listfigurename}{สารบัญภาพ}%
+    \renewcommand{\listtablename}{สารบัญตาราง}%
+    \renewcommand{\bibname}{เอกสารอ้างอิงและบรรณานุกรม}%
+    \renewcommand{\indexname}{ดัชนีคำค้นและศัพท์วิชาการ}%
+    \renewcommand{\figurename}{ภาพที่}%
+    \renewcommand{\tablename}{ตารางที่}%
+    \renewcommand{\appendixname}{ภาคผนวก}%
+}
+
+\setmainfont{Sarabun}[
+    UprightFont = * Regular,
+    BoldFont = * Bold,
+    ItalicFont = * Italic,
+    BoldItalicFont = * Bold Italic,
+    Scale = 1.0
+]
+\newfontfamily\thaifont{Sarabun}[
+    Script = Thai,
+    UprightFont = * Regular,
+    BoldFont = * Bold,
+    ItalicFont = * Italic,
+    BoldItalicFont = * Bold Italic,
+    Scale = 1.0
+]
+\newfontfamily\displayfont{Sarabun}[
+    UprightFont = * Regular,
+    BoldFont = * Bold,
+    Scale = 1.0
+]
+\setmonofont{Menlo}[Scale=0.84]
+\newfontfamily\thaifonttt{Sarabun}[
+    Script = Thai,
+    UprightFont = * Regular,
+    BoldFont = * Bold,
+    Scale = 0.92
+]
+
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 1pt minus 0.5pt
+\linespread{1.22}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{4pt plus 1.5pt minus 0.5pt}
+
+\tolerance=2000
+\emergencystretch=3em
+\hbadness=10000
+\clubpenalty=10000
+\widowpenalty=10000
+
+% ---------- 3. Colors ----------
+\RequirePackage[table]{xcolor}
+\definecolor{primaryColor}{HTML}{16352B}
+\definecolor{agriGreen}{HTML}{1D6B4F}
+\definecolor{agriLime}{HTML}{B9D78A}
+\definecolor{agriBrown}{HTML}{8C5A2B}
+\definecolor{agriRed}{HTML}{B91C1C}
+\definecolor{mbCyan}{HTML}{0E7490}
+\definecolor{agriGrayBox}{HTML}{F4F7F4}
+\definecolor{agriGrayLine}{HTML}{CBD5CE}
+\definecolor{slateDark}{HTML}{0F172A}
+\definecolor{sfNavy}{HTML}{0D1B2A}
+\definecolor{sfTeal}{HTML}{134E4A}
+\definecolor{sfAmber}{HTML}{F59E0B}
+
+% ---------- 4. Core Packages ----------
+\RequirePackage{indentfirst}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,tabularx,array,multirow}
+\RequirePackage{enumitem}
+\RequirePackage{float}
+\RequirePackage{caption}
+\captionsetup{labelsep=space, font=small, labelfont={bf,color=primaryColor}}
+\captionsetup[table]{labelsep=space}
+
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc,fadings}
+
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{listings}
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{agriGrayLine},
+    backgroundcolor=\color{agriGrayBox},
+    xleftmargin=6pt,
+    xrightmargin=6pt,
+    aboveskip=6pt,
+    belowskip=6pt,
+    showstringspaces=false
+}
+
+% ---------- 5. Section Styling (Clean Thai, No Colons) ----------
+\RequirePackage[indentafter]{titlesec}
+\titleformat{\chapter}[display]
+  {\displayfont\bfseries\color{primaryColor}}
+  {\large\color{agriGreen}บทที่ \thechapter}
+  {4pt}
+  {\fontsize{17}{22}\selectfont}
+  [\vspace{4pt}\color{agriGreen}\titlerule]
+\titlespacing*{\chapter}{0pt}{-10pt}{16pt}
+
+\titleformat{\section}
+  {\displayfont\bfseries\fontsize{13}{17}\selectfont\color{primaryColor}}
+  {\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{5pt plus 1pt}
+
+\titleformat{\subsection}
+  {\displayfont\bfseries\fontsize{11.5}{15}\selectfont\color{agriGreen}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{1.5em}{9pt plus 2pt minus 2pt}{4pt plus 1pt}
+
+% ---------- 6. Two-Page Spread Header & Footer ----------
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{agriGrayLine}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\displayfont\small\color{primaryColor!75}\thepage}
+\fancyhead[LE]{\displayfont\footnotesize\color{primaryColor!65}\leftmark}
+\fancyhead[RO]{\displayfont\footnotesize\color{primaryColor!65}คู่มือ Omkoi STI Smart Farm xAIoT by LEQs SciRBRU}
+\renewcommand{\chaptermark}[1]{\markboth{บทที่ \thechapter\ #1}{}}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \fancyfoot[C]{\displayfont\small\color{primaryColor!75}\thepage}
+}
+
+% ---------- 7. Academic Tcolorbox Palette ----------
+\newtcolorbox{keyconcept}[1][แนวคิดสำคัญ]{
+    enhanced, breakable,
+    colback=agriGrayBox, colframe=agriGreen,
+    boxrule=0.6pt, arc=3pt, left=10pt, right=10pt, top=10pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2mm, xshift=8pt},
+    boxed title style={colback=agriGreen, arc=2pt, boxrule=0pt},
+    title={#1}
+}
+
+\newtcolorbox{application}[1][การประยุกต์ใช้ในพื้นที่สูง]{
+    enhanced, breakable,
+    colback=agriBrown!6, colframe=agriBrown,
+    boxrule=0.6pt, arc=3pt, left=10pt, right=10pt, top=10pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2mm, xshift=8pt},
+    boxed title style={colback=agriBrown, arc=2pt, boxrule=0pt},
+    title={#1}
+}
+
+\newtcolorbox{worked}[1][ตัวอย่างการคำนวณ]{
+    enhanced, breakable,
+    colback=white, colframe=agriGreen!70,
+    boxrule=0.8pt, arc=3pt, left=10pt, right=10pt, top=10pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{agriGreen},
+    attach boxed title to top left={yshift=-2mm, xshift=8pt},
+    boxed title style={colback=white, arc=0pt, boxrule=0pt},
+    title={#1}
+}
+
+\newtcolorbox{pathogen}[1][คำเตือนด้านความปลอดภัยไฟฟ้า]{
+    enhanced, breakable,
+    colback=agriRed!6, colframe=agriRed,
+    boxrule=0.7pt, arc=3pt, left=10pt, right=10pt, top=10pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2mm, xshift=8pt},
+    boxed title style={colback=agriRed, arc=2pt, boxrule=0pt},
+    title={#1}
+}
+
+\newtcolorbox{deeplearningbox}[1][โครงสร้างแบบจำลองปัญญาประดิษฐ์ระดับขอบเครือข่าย]{
+    enhanced, breakable,
+    colback=mbCyan!6, colframe=mbCyan!85!black,
+    boxrule=0.7pt, arc=3pt, left=10pt, right=10pt, top=10pt, bottom=8pt,
+    fonttitle=\displayfont\bfseries\small\color{white},
+    attach boxed title to top left={yshift=-2mm, xshift=8pt},
+    boxed title style={colback=mbCyan!85!black, arc=2pt, boxrule=0pt},
+    title={#1}
+}
+
+% ---------- 8. Indexing & Hyperref ----------
+\RequirePackage{imakeidx}
+\makeindex[columns=2, title={ดัชนีคำค้นและศัพท์วิชาการ}, intoc]
+
+\RequirePackage[
+    colorlinks=true,
+    linkcolor=primaryColor,
+    citecolor=agriGreen,
+    urlcolor=mbCyan,
+    bookmarksnumbered=true,
+    pdfauthor={หน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS) คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี},
+    pdftitle={คู่มือประกอบการจัดกิจกรรม Omkoi STI Smart Farm xAIoT by LEQs SciRBRU}
+]{hyperref}

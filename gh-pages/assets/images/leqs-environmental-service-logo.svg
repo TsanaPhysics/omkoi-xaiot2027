@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 360" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">LEQs — หน่วยบริการวิเคราะห์สิ่งแวดล้อมเพื่อท้องถิ่น</title>
+  <desc id="logo-description">ตราสัญลักษณ์ภูเขาอมก๋อย หยดน้ำ ใบไม้ และเส้นข้อมูล สื่อถึงการวิเคราะห์สิ่งแวดล้อมเพื่อชุมชน</desc>
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#57b9a0"/>
+      <stop offset="1" stop-color="#138c83"/>
+    </linearGradient>
+    <clipPath id="landscape">
+      <circle cx="170" cy="180" r="115"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="170" cy="180" r="148" fill="#f7f8f0" stroke="#174c3e" stroke-width="8"/>
+  <circle cx="170" cy="180" r="130" fill="none" stroke="#d6aa59" stroke-width="2.5" stroke-dasharray="2 11" stroke-linecap="round"/>
+
+  <g clip-path="url(#landscape)">
+    <path d="M45 230 111 156l34 37 47-61 105 112v72H45Z" fill="#47745c"/>
+    <path d="m93 176 18-20 17 19-17-7Zm79-22 20-22 25 29-24-11Z" fill="#f7f8f0"/>
+    <path d="M40 232c42-19 71-9 101 0s60 10 92-1 48-15 76-5v84H40Z" fill="#dce8cf"/>
+    <path d="M54 258c42-17 68-4 101 4s67 1 101-10 41-9 59-4" fill="none" stroke="#138c83" stroke-width="9" stroke-linecap="round"/>
+    <path d="M67 280c38-12 66-2 92 4s67 1 102-8 39-8 50-5" fill="none" stroke="#71bba0" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <path d="M170 58c-21 29-39 49-39 70a39 39 0 0 0 78 0c0-21-18-41-39-70Z" fill="url(#water)" stroke="#174c3e" stroke-width="4"/>
+  <path d="M168 104c-9 12-15 20-15 30" fill="none" stroke="#e9f5e8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M170 151c-2-22 11-39 35-43-1 22-12 37-35 43Z" fill="#d6e8aa" stroke="#174c3e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="m171 147 23-32" fill="none" stroke="#47745c" stroke-width="2.5" stroke-linecap="round"/>
+
+  <circle cx="170" cy="180" r="148" fill="none" stroke="#174c3e" stroke-width="8"/>
+
+  <g font-family="'Noto Sans Thai', 'Tahoma', sans-serif">
+    <text x="365" y="146" fill="#174c3e" font-size="108" font-weight="800" letter-spacing="3">LEQs</text>
+    <path d="M372 174h630" stroke="#d6aa59" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="372" cy="174" r="6" fill="#138c83"/>
+    <text x="372" y="226" fill="#244a3c" font-size="37" font-weight="700">หน่วยบริการวิเคราะห์สิ่งแวดล้อม</text>
+    <text x="372" y="273" fill="#244a3c" font-size="37" font-weight="700">เพื่อท้องถิ่น</text>
+    <text x="374" y="315" fill="#658071" font-size="19" font-weight="600" letter-spacing="2.2">LOCAL ENVIRONMENTAL QUALITY SERVICE</text>
+  </g>
+</svg>

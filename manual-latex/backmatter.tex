@@ -1,0 +1,66 @@
+% =========================================================================
+% APPENDIX (ภาคผนวก)
+% =========================================================================
+\appendix
+\chapter{คู่มือการใช้งานระบบเว็บพอร์ทัลอบรมและรหัส PIN 4 หลัก}
+
+ผู้เข้าร่วมอบรมโรงเรียนอมก๋อยวิทยาคมทุกคนสามารถเข้าถึงสื่อการสอน แบบทดสอบก่อน-หลังเรียน แบบประเมินความพึงพอใจ และรับเกียรติบัตรฉบับจริงได้ผ่านเว็บพอร์ทัล \texttt{omkoi-xaiot2027} ตามขั้นตอน 5 ประการดังนี้
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=3pt]
+    \item \textbf{ยืนยันตัวตนด้วยรหัสและ PIN 4 หลัก} เข้าหน้า \texttt{pages/participants.php} กรอกรหัสประจำตัว (เช่น \texttt{OM01}--\texttt{OM40}) และรหัส PIN 4 หลักบนป้ายชื่อ หรือใช้แบบฟอร์มลงทะเบียนเพิ่มหน้างานเพื่อรับรหัสใหม่ทันที
+    \item \textbf{ทำแบบทดสอบก่อนเรียน (Pre-test)} เข้าหน้า \texttt{pages/pretest.php} ตอบคำถาม 10 ข้อเพื่อบันทึกฐานความรู้เดิม
+    \item \textbf{เรียนรู้ทั้ง 4 ฐานและดาวน์โหลดเอกสาร PDF} ศึกษาคู่มือเอกสาร PDF 5 เล่มในหน้า \texttt{pages/materials.php} ทดลองตรรกะใน \texttt{pages/coding.php} และตรวจระบบเดิมใน \texttt{pages/diagnostics.php}
+    \item \textbf{ทำแบบทดสอบหลังเรียนและแบบประเมิน} ทำ Post-test ที่ \texttt{pages/posttest.php} และแบบประเมินความพึงพอใจแบบไม่ระบุตัวตนที่ \texttt{pages/evaluation.php}
+    \item \textbf{รับเกียรติบัตรจริงและตรวจสอบคิวอาร์โค้ด} เมื่อทำครบทั้ง 3 ส่วน ระบบจะปลดล็อกเกียรติบัตรเลขที่ \texttt{LEQS-OMKOI-2570-XXX} ที่หน้า \texttt{pages/certificate.php} โดยอัตโนมัติ พร้อมตรวจสอบความถูกต้องย้อนหลังได้ที่หน้า \texttt{verify.php}
+\end{enumerate}
+
+% =========================================================================
+% GLOSSARY (อภิธานศัพท์สองภาษา)
+% =========================================================================
+\chapter*{อภิธานศัพท์ (Glossary)}
+\addcontentsline{toc}{chapter}{อภิธานศัพท์ (Glossary)}
+
+\begin{description}[leftmargin=1.2em, style=nextline, itemsep=4pt]
+    \item[\textbf{ความดันไอบกพร่อง (Vapor Pressure Deficit หรือ VPD)}]\index{ความดันไอบกพร่อง (VPD)} ผลต่างระหว่างปริมาณไอน้ำสูงสุดที่อากาศอุ้มได้ ณ อุณหภูมิหนึ่ง กับปริมาณไอน้ำที่มีอยู่จริงในอากาศ หน่วยเป็นกิโลปาสคาล ($\text{kPa}$) ใช้ประเมินแรงขับเคลื่อนการคายน้ำของพืช
+    \item[\textbf{ชัยพฤกษ์โมเดล (RBRU Chaiyapruek Model)}]\index{ชัยพฤกษ์โมเดล (Chaiyapruek Model)} กรอบการจัดการเรียนรู้เชิงรุกที่เน้นผู้เรียนเป็นสำคัญของมหาวิทยาลัยราชภัฏรำไพพรรณี ประกอบด้วย 8 รูปแบบการสอนย่อยทั้งภาคบรรยายและภาคปฏิบัติ
+    \item[\textbf{เซนเซอร์ตรวจวัด (Sensors)}]\index{เซนเซอร์ตรวจวัด (Sensors)} อุปกรณ์อิเล็กทรอนิกส์ที่แปลงปริมาณทางกายภาพ เช่น อุณหภูมิ ความชื้น หรือแสง ให้เป็นสัญญาณไฟฟ้าเพื่อส่งให้ไมโครคอนโทรลเลอร์ประมวลผล
+    \item[\textbf{นาฬิกาเวลาจริง (Real-Time Clock หรือ RTC)}]\index{นาฬิกาเวลาจริง (RTC)} วงจรนับวันและเวลาบนบอร์ดไมโครคอนโทรลเลอร์ที่มีถ่านสำรองไฟ (เช่น CR1220 3V) เพื่อให้การตั้งเวลารดน้ำยังคงแม่นยำแม้ไฟฟ้าดับ
+    \item[\textbf{แมกเนติกคอนแทคเตอร์ (Magnetic Contactor)}]\index{แมกเนติกคอนแทคเตอร์ (Contactor)} สวิตช์แม่เหล็กไฟฟ้าสำหรับตัดต่อวงจรไฟฟ้ากำลังกระแสสลับขนาดสูง เช่น มอเตอร์ปั๊มน้ำ เพื่อแยกออกจากวงจรควบคุมแรงดันต่ำ
+    \item[\textbf{ฮิสเทอรีซิส (Hysteresis Control)}]\index{ฮิสเทอรีซิส (Hysteresis Control)} เทคนิคการควบคุมระบบอัตโนมัติโดยกำหนดเกณฑ์เปิดและเกณฑ์ปิดแยกออกจากกันเป็นช่วงเผื่อ (Deadband) เพื่อป้องกันอุปกรณ์เปิด-ปิดถี่เกินไป
+    \item[\textbf{อุปกรณ์ทำงาน (Actuators)}]\index{อุปกรณ์ทำงาน (Actuators)} อุปกรณ์ปลายทางที่รับคำสั่งไฟฟ้ามาเปลี่ยนเป็นพลังงานกลหรือการกระทำจริงในโรงเรือน เช่น ปั๊มน้ำ วาล์วไฟฟ้า และพัดลม
+    \item[\textbf{Human-in-the-Loop}]\index{Human-in-the-Loop} แนวคิดการออกแบบระบบปัญญาประดิษฐ์ที่ให้มนุษย์มีส่วนร่วมตรวจสอบและตัดสินใจในขั้นตอนที่มีความเสี่ยงสูงด้านความปลอดภัย
+\end{description}
+
+% =========================================================================
+% REFERENCES (เอกสารอ้างอิง APA 7th)
+% =========================================================================
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{เอกสารอ้างอิงและบรรณานุกรม}
+
+\bibitem{globe2023}
+GLOBE Program. (2023). \textit{Atmosphere and soil protocol field guides for environmental observations}. National Aeronautics and Space Administration (NASA).
+
+\bibitem{hake1998}
+Hake, R. R. (1998). Interactive-engagement versus traditional methods A six-thousand-student survey of mechanics test data for introductory physics courses. \textit{American Journal of Physics}, 66(1), 64--74.
+
+\bibitem{nectec2022}
+National Electronics and Computer Technology Center (NECTEC). (2022). \textit{HandySense Open-Source Smart Farming System Technical Manual}. National Science and Technology Development Agency (NSTDA).
+
+\bibitem{shamshiri2021}
+Shamshiri, R. R., Kalantari, F., Ting, K. C., Thorp, K. R., Hameed, I. A., Weltzien, C., Ahmad, D., \& Shad, Z. M. (2021). Advances in greenhouse automation and controlled environment agriculture A transition to plant factories and urban agriculture. \textit{International Journal of Agricultural and Biological Engineering}, 11(1), 1--22.
+
+\bibitem{techitdheera2010}
+Techitdheera, W., Thassana, C., Pecharapa, W., \& Nukaew, J. (2010). Growth and characterization of $\text{Ni}_3\text{FeN}$ thin films by reactive gas timing RF magnetron sputtering. \textit{Proceedings of the 3rd International Nanoelectronics Conference (INEC)}, IEEE, 1151--1152.
+
+\bibitem{thassana2011}
+Thassana, C., \& Techitdheera, W. (2011). The Coulomb interaction and volume compression effect on spin and orbital magnetic moment of NiO. \textit{Journal of Nanoscience and Nanotechnology}, 11(12), 10900--10903.
+
+\bibitem{thassana2018}
+Thassana, C., Phuengkum, N., Srikongrug, S., Petpaiboon, J., \& Noenrimnong, W. (2018). The effect of zinc oxide nanoparticles on growth of sweet chilli. \textit{ASEAN Journal of Scientific and Technological Reports (AJSTR)}, 21(3), 51--57.
+
+\end{thebibliography}
+
+% =========================================================================
+% SUBJECT INDEX (MakeIndex)
+% =========================================================================
+\printindex

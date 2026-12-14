@@ -1,0 +1,21 @@
+\documentclass[11pt, twoside, openany]{book}
+\usepackage{omkoi_manual}
+
+\begin{document}
+
+% Frontmatter: Full-bleed 3D Cover, CIP/Copyright, Preface, Schedule & Chaiyapruek Mapping, TOC/LOF/LOT
+\frontmatter
+\input{frontmatter.tex}
+
+% Mainmatter: 4 Workshop Stations + Safety + Research Grounding
+\mainmatter
+\input{chapters/ch01_station1_hardware.tex}
+\input{chapters/ch02_station2_globe.tex}
+\input{chapters/ch03_station3_control.tex}
+\input{chapters/ch04_station4_xaiot.tex}
+
+% Backmatter: Appendix, Glossary, APA 7th References, Subject Index
+\backmatter
+\input{backmatter.tex}
+
+\end{document}

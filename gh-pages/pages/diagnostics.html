@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="อบรมเชิงปฏิบัติการ LEQs xAIoT สมาร์ทฟาร์มและการตรวจวัดสิ่งแวดล้อม โครงการอัจฉริยะเกษตรประณีตในโรงเรียน (STI) โรงเรียนอมก๋อยวิทยาคม โดย LEQS มหาวิทยาลัยราชภัฏรำไพพรรณี" />
+  <title>ตรวจทดสอบระบบเดิม HandySense | GLOBE xAIoT โรงเรียนอมก๋อยวิทยาคม</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/leqs-xaiot-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/site.css" />
+  <link rel="stylesheet" href="../assets/css/training-portal.css" />
+  <link rel="stylesheet" href="../assets/css/nextgen-theme.css" />
+      <link rel="stylesheet" href="../assets/css/diagnostics.css" />
+  </head>
+
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../assets/images/leqs-xaiot-logo.svg" alt="LEQs xAIoT — Local Environmental Quality Service" />
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span class="sr-only">เปิดเมนู</span>
+    </button>
+    <nav id="main-nav" class="main-nav" aria-label="เมนูหลัก">
+      <a href="../index.html">หน้าหลัก</a>
+      <a href="../index.html#schedule">กำหนดการ</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          บทเรียนและเครื่องมือ
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="../pages/materials.html"><span>คลังเอกสาร PDF (5 เล่ม)<small>คู่มือประกอบทั้ง 4 ฐาน</small></span></a>
+          <a href="../pages/assembly.html"><span>คู่มือจัดฐานปฏิบัติการ<small>ขั้นตอนทั้ง 4 ฐาน</small></span></a>
+          <a href="../pages/coding.html"><span>จำลองโค้ดและตรรกะ AIoT<small>ทดลองเงื่อนไขรดน้ำและ AI</small></span></a>
+          <a href="../pages/ar_xr_lab.html" class="nav-item-nextgen nav-item-ar"><span>AR / XR 3D Lab<small>จำลองโรงเรือน 3 มิติ &amp; ท่าทางมือ</small></span><em class="nav-pill-tag nav-tag-cyan">3D AR</em></a>
+          <a href="../pages/ai_deep_learning.html" class="nav-item-nextgen nav-item-ai"><span>AI Deep Learning Vision<small>วิเคราะห์ใบพืช &amp; เทรน TinyML MLP</small></span><em class="nav-pill-tag nav-tag-violet">AI</em></a>
+          <a href="../pages/diagnostics.html"><span>ตรวจระบบเดิม HandySense<small>ภาพภาคสนามและบันทึกตรวจเช็ก</small></span></a>
+          <a href="../pages/project.html"><span>ใบงานออกแบบโครงงาน<small>วางตัวแปรและเซนเซอร์ของกลุ่ม</small></span></a>
+          <a href="../pages/ai_assistant.html"><span>ผู้ช่วยตอบคำถาม (FAQ)<small>ค้นคำตอบเกี่ยวกับกิจกรรม</small></span></a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-trigger" aria-expanded="false">
+          ระบบประเมินและเกียรติบัตร
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+        <div class="nav-dropdown-menu">
+          <a href="../pages/participants.html"><span>รายชื่อ · ยืนยัน PIN · ลงทะเบียน<small>ผู้เข้าอบรม 40 คน &amp; หน้างาน</small></span></a>
+          <a href="../pages/pretest.html"><span>แบบทดสอบก่อนเรียน (Pre-test)<small>10 ข้อ ครอบคลุม 4 ฐาน</small></span></a>
+          <a href="../pages/posttest.html"><span>แบบทดสอบหลังเรียน (Post-test)<small>วัดความก้าวหน้าหลังอบรม</small></span></a>
+          <a href="../pages/evaluation.html"><span>แบบประเมินความพึงพอใจ<small>ไม่ระบุตัวตน (Anonymous)</small></span></a>
+          <a href="../pages/certificate.html"><span>รับเกียรติบัตรออนไลน์<small>ปลดล็อกอัตโนมัติพร้อม QR Verify</small></span></a>
+          <a href="../sys_report.html"><span>รายงานผลการดำเนินงาน<small>สรุปสถิติ Pre/Post &amp; ความพึงพอใจ</small></span></a>
+        </div>
+      </div>
+
+      <a href="../index.html#gallery">ภาพกิจกรรม</a>
+
+      
+      <a class="nav-cta-pill" href="https://org02.rbru.ac.th/public/omkoi-xaiot2027/smartfarm/index.php" data-smartfarm-link="display" target="_blank" rel="noopener noreferrer">Omkoi-STI ↗</a>
+    </nav>
+  </header>
+
+  <nav class="mobile-bottom-nav" aria-label="เมนูหลักด้านล่าง">
+    <a class="mobile-bottom-link" href="../index.html#top">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z" />
+      </svg>
+      <span>หน้าแรก</span>
+    </a>
+    <a class="mobile-bottom-link" href="../pages/participants.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm11 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+      </svg>
+      <span>ลงทะเบียน</span>
+    </a>
+    <a class="mobile-bottom-guide" href="../pages/materials.html" aria-label="LEQs xAIoT — คลังเอกสาร PDF">
+      <span class="mobile-guide-disc"><strong>LEQs</strong><small>PDF</small></span>
+      <span class="mobile-guide-label">เอกสาร</span>
+    </a>
+    <a class="mobile-bottom-link" href="../pages/pretest.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+      </svg>
+      <span>ทดสอบ</span>
+    </a>
+    <a class="mobile-bottom-link" href="../pages/certificate.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="8" r="5" />
+        <path d="M9 13 7 22l5-3 5 3-2-9" />
+      </svg>
+      <span>เกียรติบัตร</span>
+    </a>
+  </nav>
+<main class="diagnostics-page">
+  <section class="diag-hero">
+    <span class="kicker">Field Hardware Diagnostics · HandySense (NECTEC) · โรงเรียนอมก๋อยวิทยาคม</span>
+    <h1>ตรวจทดสอบระบบสมาร์ทฟาร์มเดิม</h1>
+    <p>ศูนย์รวมภาพถ่ายภาคสนาม รายการอุปกรณ์ 12 รายการ บันทึกผลการตรวจทดสอบภาคสนาม ตารางวิเคราะห์อาการเสีย และคู่มือใช้งาน HandySense Web App สำหรับบูรณาการในฐานที่ 1 และฐานที่ 3</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#diagnostic-log">บันทึกผลการตรวจทดสอบ <span>→</span></a>
+      <a class="button button-ghost" href="#handysense-guide">คู่มือ HandySense Web App</a>
+      <button class="button button-ghost" type="button" id="print-diagnostics">พิมพ์รายงานตรวจระบบ</button>
+    </div>
+  </section>
+
+  <section class="diag-container">
+    <!-- 1. High-Voltage Safety Notice -->
+    <div class="safety-banner" role="alert">
+      <div class="safety-icon" aria-hidden="true">⚡</div>
+      <div>
+        <strong>คำเตือนความปลอดภัยไฟฟ้าแรงดัน AC 220V (High-Voltage Safety Notice)</strong>
+        <p>ตู้ควบคุมปั๊มน้ำหลัก ตู้ควบคุมย่อย โมดูลจ่ายไฟ HIECUBE และวาล์วไฟฟ้า BV2012-32 ใช้ไฟฟ้ากระแสสลับ <b>AC 220V</b> ซึ่งมีอันตรายถึงชีวิต <b>ห้ามนักเรียนหรือผู้ไม่มีคุณสมบัติเปิดตู้ควบคุม วัดแรงดันไฟ หรือถอดเปลี่ยนอุปกรณ์ขณะมีไฟเด็ดขาด</b> ต้องตัดเบรกเกอร์หลัก (OFF) แขวนป้ายเตือน ตรวจวัดว่าไม่มีไฟด้วยเครื่องมือมาตรฐาน และดำเนินการโดยช่างไฟฟ้าหรือวิทยากรผู้รับผิดชอบเท่านั้น <em>ภาพถ่ายในหน้านี้ใช้เพื่อระบุตำแหน่งอุปกรณ์เท่านั้น ไม่ใช่ผังวงจรไฟฟ้า (Wiring Diagram)</em></p>
+      </div>
+    </div>
+
+    <!-- 2. Field Photos Gallery -->
+    <section id="field-gallery" class="diag-section">
+      <div class="diag-heading">
+        <span class="kicker">01 · Real Field Photos</span>
+        <h2>ภาพถ่ายอุปกรณ์ภาคสนามจริง (6 มุมมอง)</h2>
+        <p>คลิกที่ภาพเพื่อขยายดูรายละเอียดอุปกรณ์และตำแหน่งติดตั้งจริงภายในโรงเรือนโรงเรียนอมก๋อยวิทยาคม</p>
+      </div>
+      <div class="photo-grid">
+                  <figure class="photo-card">
+            <button
+              type="button"
+              class="photo-trigger"
+              data-lightbox-src="../assets/images/field/system-overview.jpg"
+              data-lightbox-title="ภาพรวมระบบสมาร์ทฟาร์มเดิมในโรงเรือน"
+              data-lightbox-caption="ตำแหน่งติดตั้งตู้ควบคุมหลัก ตู้ควบคุมย่อย และแนวท่อน้ำของโรงเรียนอมก๋อยวิทยาคม"
+            >
+              <img src="../assets/images/field/system-overview.jpg" alt="ภาพรวมระบบสมาร์ทฟาร์มเดิมในโรงเรือน" loading="lazy" />
+              <span class="photo-zoom-hint">คลิกขยาย</span>
+            </button>
+            <figcaption>
+              <strong>ภาพรวมระบบสมาร์ทฟาร์มเดิมในโรงเรือน</strong>
+              <span>ตำแหน่งติดตั้งตู้ควบคุมหลัก ตู้ควบคุมย่อย และแนวท่อน้ำของโรงเรียนอมก๋อยวิทยาคม</span>
+            </figcaption>
+          </figure>
+                  <figure class="photo-card">
+            <button
+              type="button"
+              class="photo-trigger"
+              data-lightbox-src="../assets/images/field/pump-control-cabinet.jpg"
+              data-lightbox-title="ตู้ควบคุมปั๊มน้ำหลัก (Main Pump Cabinet)"
+              data-lightbox-caption="ติดตั้งเบรกเกอร์ RMMADE DZ47-63 C32, แมกเนติกคอนแทคเตอร์ Mitsubishi S-T12, Thermal Overload และ CHANG BCH-110"
+            >
+              <img src="../assets/images/field/pump-control-cabinet.jpg" alt="ตู้ควบคุมปั๊มน้ำหลัก (Main Pump Cabinet)" loading="lazy" />
+              <span class="photo-zoom-hint">คลิกขยาย</span>
+            </button>
+            <figcaption>
+              <strong>ตู้ควบคุมปั๊มน้ำหลัก (Main Pump Cabinet)</strong>
+              <span>ติดตั้งเบรกเกอร์ RMMADE DZ47-63 C32, แมกเนติกคอนแทคเตอร์ Mitsubishi S-T12, Thermal Overload และ CHANG BCH-110</span>
+            </figcaption>
+          </figure>
+                  <figure class="photo-card">
+            <button
+              type="button"
+              class="photo-trigger"
+              data-lightbox-src="../assets/images/field/control-cabinet-detail.jpg"
+              data-lightbox-title="รายละเอียดการเดินสายภายในตู้ควบคุม"
+              data-lightbox-caption="จุดต่อสายไฟ AC 220V และรางสายไฟ (ใช้ระบุตำแหน่งอุปกรณ์เท่านั้น ไม่ใช่ผังวงจรไฟฟ้า)"
+            >
+              <img src="../assets/images/field/control-cabinet-detail.jpg" alt="รายละเอียดการเดินสายภายในตู้ควบคุม" loading="lazy" />
+              <span class="photo-zoom-hint">คลิกขยาย</span>
+            </button>
+            <figcaption>
+              <strong>รายละเอียดการเดินสายภายในตู้ควบคุม</strong>
+              <span>จุดต่อสายไฟ AC 220V และรางสายไฟ (ใช้ระบุตำแหน่งอุปกรณ์เท่านั้น ไม่ใช่ผังวงจรไฟฟ้า)</span>
+            </figcaption>
+          </figure>
+                  <figure class="photo-card">
+            <button
+              type="button"
+              class="photo-trigger"
+              data-lightbox-src="../assets/images/field/sub-control-relay-box.jpg"
+              data-lightbox-title="ตู้ควบคุมย่อยและรีเลย์ (Sub-Control Box)"
+              data-lightbox-caption="ชุด Wi-Fi Smart Switch, รีเลย์แบบเสียบขา MY2NJ / HH52P และแหล่งจ่ายไฟสวิตชิ่งตะแกรงเหล็ก"
+            >
+              <img src="../assets/images/field/sub-control-relay-box.jpg" alt="ตู้ควบคุมย่อยและรีเลย์ (Sub-Control Box)" loading="lazy" />
+              <span class="photo-zoom-hint">คลิกขยาย</span>
+            </button>
+            <figcaption>
+              <strong>ตู้ควบคุมย่อยและรีเลย์ (Sub-Control Box)</strong>
+              <span>ชุด Wi-Fi Smart Switch, รีเลย์แบบเสียบขา MY2NJ / HH52P และแหล่งจ่ายไฟสวิตชิ่งตะแกรงเหล็ก</span>
+            </figcaption>
+          </figure>
+                  <figure class="photo-card">
+            <button
+              type="button"
+              class="photo-trigger"
+              data-lightbox-src="../assets/images/field/esp32-handysense-board.jpg"
+              data-lightbox-title="บอร์ด HandySense ESP32 (ElecSensor.com)"
+              data-lightbox-caption="บอร์ดควบคุมหลักพร้อมโมดูลจ่ายไฟ HIECUBE HE05P15LR 5V 15W, ถ่าน RTC Panasonic CR1220 3V และรีเลย์ HKE HRS4H-S-DC5V 10A"
+            >
+              <img src="../assets/images/field/esp32-handysense-board.jpg" alt="บอร์ด HandySense ESP32 (ElecSensor.com)" loading="lazy" />
+              <span class="photo-zoom-hint">คลิกขยาย</span>
+            </button>
+            <figcaption>
+              <strong>บอร์ด HandySense ESP32 (ElecSensor.com)</strong>
+              <span>บอร์ดควบคุมหลักพร้อมโมดูลจ่ายไฟ HIECUBE HE05P15LR 5V 15W, ถ่าน RTC Panasonic CR1220 3V และรีเลย์ HKE HRS4H-S-DC5V 10A</span>
+            </figcaption>
+          </figure>
+                  <figure class="photo-card">
+            <button
+              type="button"
+              class="photo-trigger"
+              data-lightbox-src="../assets/images/field/valve-enclosure.jpg"
+              data-lightbox-title="ชุดวาล์วไฟฟ้า Motorized Ball Valve BV2012-32"
+              data-lightbox-caption="วาล์วมอเตอร์ไฟฟ้า AC 220V 6W มาตรฐานกันน้ำ IP54 แรงบิด 4 N.m ภายในกล่องป้องกัน"
+            >
+              <img src="../assets/images/field/valve-enclosure.jpg" alt="ชุดวาล์วไฟฟ้า Motorized Ball Valve BV2012-32" loading="lazy" />
+              <span class="photo-zoom-hint">คลิกขยาย</span>
+            </button>
+            <figcaption>
+              <strong>ชุดวาล์วไฟฟ้า Motorized Ball Valve BV2012-32</strong>
+              <span>วาล์วมอเตอร์ไฟฟ้า AC 220V 6W มาตรฐานกันน้ำ IP54 แรงบิด 4 N.m ภายในกล่องป้องกัน</span>
+            </figcaption>
+          </figure>
+              </div>
+    </section>
+
+    <!-- 3. 12-Item Equipment Inventory Table -->
+    <section id="inventory" class="diag-section">
+      <div class="diag-heading">
+        <span class="kicker">02 · Equipment Inventory</span>
+        <h2>บัญชีรายการอุปกรณ์ระบบเดิม (12 รายการ)</h2>
+        <p>จำแนกตามตู้ควบคุมและระบบย่อย เพื่อใช้ตรวจสอบความพร้อมก่อนเชื่อมโยงกับระบบ GLOBE xAIoT</p>
+      </div>
+      <div class="table-wrap">
+        <table class="diag-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>ชื่ออุปกรณ์ / รุ่น</th>
+              <th>ตำแหน่งติดตั้ง</th>
+              <th>พิกัด / สเปกหลัก</th>
+              <th>หน้าที่ในระบบ</th>
+            </tr>
+          </thead>
+          <tbody>
+                          <tr>
+                <td><span class="inv-num">01</span></td>
+                <td><strong>RMMADE DZ47-63 C32</strong></td>
+                <td>ตู้ปั๊มน้ำหลัก</td>
+                <td><code>MCB 32A AC 230/400V</code></td>
+                <td>เบรกเกอร์ตัดวงจรหลักป้องกันกระแสเกินและไฟฟ้าลัดวงจร</td>
+              </tr>
+                          <tr>
+                <td><span class="inv-num">02</span></td>
+                <td><strong>Mitsubishi S-T12</strong></td>
+                <td>ตู้ปั๊มน้ำหลัก</td>
+                <td><code>Magnetic Contactor</code></td>
+                <td>สะพานไฟแม่เหล็กตัด-ต่อกำลังไฟฟ้าให้มอเตอร์ปั๊มน้ำ</td>
+              </tr>
+                          <tr>
+                <td><span class="inv-num">03</span></td>
+                <td><strong>Thermal Overload Relay</strong></td>
+                <td>ตู้ปั๊มน้ำหลัก</td>
+                <td><code>ต่อร่วมกับ S-T12</code></td>
+                <td>ป้องกันมอเตอร์ปั๊มน้ำไหม้เมื่อกระแสสูงเกินพิกัดหรือใบพัดติดขัด</td>
+              </tr>
+                          <tr>
+                <td><span class="inv-num">04</span></td>
+                <td><strong>CHANG BCH-110 10A</strong></td>
+                <td>ตู้ปั๊มน้ำหลัก</td>
+                <td><code>เบรกเกอร์/สวิตช์ย่อย 10A</code></td>
+                <td>แยกวงจรควบคุมย่อยออกจากวงจรกำลังหลักของปั๊มน้ำ</td>
+              </tr>
+                          <tr>
+                <td><span class="inv-num">05</span></td>
+                <td><strong>Wi-Fi Smart Switch</strong></td>
+                <td>ตู้ควบคุมย่อย</td>
+                <td><code>AC 220V Wi-Fi Relay</code></td>
+                <td>สวิตช์ควบคุมระยะไกลผ่านเครือข่าย Wi-Fi สำหรับสั่งงานระบบน้ำ</td>
+              </tr>
+                          <tr>
+                <td><span class="inv-num">06</span></td>
+                <td><strong>MY2NJ / HH52P Relay</strong></td>
+                <td>ตู้ควบคุมย่อย</td>
+                <td><code>Plug-in Control Relay 8-Pin</code></td>
+                <td>รีเลย์ช่วยตัด-ต่อสัญญาณควบคุมระหว่างบอร์ด/สมาร์ทสวิตช์กับโหลด</td>
+              </tr>
+                          <tr>
+                <td><span class="inv-num">07</span></td>
+                <td><strong>ElecSensor.com ESP32 HandySense</strong></td>
+                <td>บอร์ด HandySense</td>
+                <td><code>ESP32 SoC + Wi-Fi/BLE</code></td>
+                <td>ไมโครคอนโทรลเลอร์หลักอ่านค่าเซนเซอร์และเชื่อม NETPIE 2020 / HandySense</td>
+              </tr>
+                          <tr>
+                <td><span class="inv-num">08</span></td>
+                <td><strong>HIECUBE HE05P15LR</strong></td>
+                <td>บอร์ด HandySense</td>
+                <td><code>AC-DC 5V 15W Power Module</code></td>
+                <td>แปลงไฟ AC 220V เป็นไฟตรง 5V เสถียรสำหรับจ่ายให้บอร์ด ESP32 และรีเลย์</td>
+              </tr>
+                          <tr>
+                <td><span class="inv-num">09</span></td>
+                <td><strong>Panasonic CR1220 3V</strong></td>
+                <td>บอร์ด HandySense</td>
+                <td><code>Lithium Coin Cell 3V</code></td>
+                <td>ถ่านสำรองวงจรนาฬิกาจริง (RTC) รักษาเวลาตั้งรดน้ำเมื่อไฟดับ</td>
+              </tr>
+                          <tr>
+                <td><span class="inv-num">10</span></td>
+                <td><strong>HKE HRS4H-S-DC5V 10A</strong></td>
+                <td>บอร์ด HandySense</td>
+                <td><code>PCB Relay Coil 5VDC / 10A</code></td>
+                <td>รีเลย์บนบอร์ด HandySense 4 ช่องสำหรับสั่งงานวาล์วหรือปั๊มย่อย</td>
+              </tr>
+                          <tr>
+                <td><span class="inv-num">11</span></td>
+                <td><strong>Motorized Ball Valve BV2012-32</strong></td>
+                <td>ระบบท่อน้ำ</td>
+                <td><code>AC 220V, 6W, IP54, 4 N.m</code></td>
+                <td>บอลวาล์วมอเตอร์ไฟฟ้าเปิด-ปิดน้ำแต่ละโซนในโรงเรือน</td>
+              </tr>
+                          <tr>
+                <td><span class="inv-num">12</span></td>
+                <td><strong>Metal Mesh Switching PSU</strong></td>
+                <td>ตู้ควบคุมย่อย</td>
+                <td><code>Switching Power Supply</code></td>
+                <td>แหล่งจ่ายไฟตรงสำหรับวงจรควบคุมและอุปกรณ์เสริมภายในตู้</td>
+              </tr>
+                      </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Field Diagnostic & Testing Log Form -->
+    <section id="diagnostic-log" class="diag-section">
+      <div class="diag-heading">
+        <span class="kicker">03 · Interactive Field Diagnostic Log</span>
+        <h2>บันทึกผลการตรวจทดสอบภาคสนาม</h2>
+        <p>บันทึกสถานะการตรวจเช็กแต่ละระบบย่อยลงฐานข้อมูล เพื่อใช้วางแผนซ่อมบำรุงและติดตามผลการปรับปรุงในวันอบรม</p>
+      </div>
+
+      <div class="status-summary" aria-label="สรุปสถานะการตรวจทดสอบ">
+        <article class="status-pill status-ok"><span>ปกติ (OK)</span><strong>0</strong></article>
+        <article class="status-pill status-warning"><span>เฝ้าระวัง (Warning)</span><strong>0</strong></article>
+        <article class="status-pill status-fault"><span>ชำรุด (Fault)</span><strong>0</strong></article>
+        <article class="status-pill status-untested"><span>ยังไม่ทดสอบ</span><strong>0</strong></article>
+      </div>
+
+      <div class="diag-log-grid">
+        <div class="diag-card">
+          <h3>เพิ่มบันทึกการตรวจทดสอบ</h3>
+                                
+                    
+          <form method="post" action="diagnostics.html#diagnostic-log" class="diag-form">
+<label>ชื่อผู้ตรวจทดสอบ / ทีม *
+              <input type="text" name="inspector_name" maxlength="120" required placeholder="เช่น ผศ.อรรถกร คำฉัตร / กลุ่มที่ 1" value="" />
+            </label>
+            <label>ระบบย่อยที่ตรวจสอบ *
+              <select name="subsystem" required>
+                                  <option value="pump_box" >
+                    ตู้ควบคุมปั๊มน้ำหลัก (MCB / Contactor / Overload)                  </option>
+                                  <option value="sub_box" >
+                    ตู้ควบคุมย่อย (Smart Switch / MY2NJ Relay / Switching PSU)                  </option>
+                                  <option value="esp32_board" selected>
+                    บอร์ด HandySense ESP32 (HIECUBE 5V / RTC CR1220 / HKE Relay)                  </option>
+                                  <option value="ball_valves" >
+                    ชุดวาล์วไฟฟ้า Motorized Ball Valve BV2012-32                  </option>
+                                  <option value="handysense_cloud" >
+                    ระบบ HandySense Web App / NETPIE 2020 / เซนเซอร์                  </option>
+                              </select>
+            </label>
+            <label>ผลการตรวจทดสอบ *
+              <select name="test_status" required>
+                                  <option value="ok" selected>
+                    ปกติ (OK)                  </option>
+                                  <option value="warning" >
+                    เฝ้าระวัง / ต้องปรับตั้ง (Warning)                  </option>
+                                  <option value="fault" >
+                    ชำรุด / ไม่ทำงาน (Fault)                  </option>
+                                  <option value="untested" >
+                    ยังไม่ทดสอบ (Untested)                  </option>
+                              </select>
+            </label>
+            <label>อาการ / ค่าที่วัดได้ / ผลการสังเกต *
+              <textarea name="symptoms" rows="3" maxlength="2000" required placeholder="เช่น วาล์วโซน 1 เปิด-ปิดปกติ, ถ่าน CR1220 แรงดันต่ำกว่า 2.7V ควรเปลี่ยนใหม่"></textarea>
+            </label>
+            <label>แนวทางแก้ไข / หมายเหตุ (ไม่บังคับ)
+              <textarea name="action_notes" rows="2" maxlength="2000" placeholder="เช่น เปลี่ยนถ่าน CR1220 และตั้งเวลาซิงก์ผ่าน NETPIE ใหม่"></textarea>
+            </label>
+            <label class="safety-check">
+              <input type="checkbox" name="safety_verified" value="1" required checked />
+              <span>ยืนยันว่าได้ตรวจสอบความปลอดภัยไฟฟ้า AC 220V และดำเนินการภายใต้การดูแลของผู้มีคุณสมบัติ</span>
+            </label>
+            <button class="button button-primary" type="submit">บันทึกผลการตรวจทดสอบ <span>→</span></button>
+          </form>
+        </div>
+
+        <div class="diag-card">
+          <h3>ประวัติการตรวจทดสอบล่าสุด (สูงสุด 20 รายการ)</h3>
+                      <p class="empty-log">ยังไม่มีบันทึกการตรวจทดสอบในระบบ เริ่มบันทึกผลครั้งแรกได้จากแบบฟอร์มด้านซ้าย</p>
+                  </div>
+      </div>
+    </section>
+
+    <!-- 5. Troubleshooting & Maintenance Matrix + Preventive Schedule + 5-Point Checklist -->
+    <section id="troubleshooting" class="diag-section">
+      <div class="diag-heading">
+        <span class="kicker">04 · Troubleshooting &amp; Preventive Maintenance</span>
+        <h2>ตารางวิเคราะห์อาการเสีย แผนบำรุงรักษา และเช็กลิสต์ก่อนซ่อม</h2>
+      </div>
+
+      <div class="matrix-grid">
+        <article class="matrix-card">
+          <h3>1. วาล์วไฟฟ้า BV2012-32 (AC 220V 6W IP54)</h3>
+          <ul>
+            <li><strong>อาการ:</strong> สั่งเปิดแล้วน้ำไม่ไหล หรือวาล์วค้างครึ่งทาง</li>
+            <li><strong>สาเหตุพบบ่อย:</strong> ตะกอน/ทรายติดในลูกบอลวาล์ว, น้ำซึมเข้าหัวขับ, แรงดันไฟ AC 220V ไม่ถึงขั้วต่อ</li>
+            <li><strong>แนวทางตรวจเช็ก:</strong> ตรวจตำแหน่งตัวชี้เปิด-ปิดบนหัววาล์ว, ฟังเสียงมอเตอร์, ตรวจสายไฟและซีลกันน้ำ IP54 (ตัดไฟก่อนถอดล้าง)</li>
+          </ul>
+        </article>
+        <article class="matrix-card">
+          <h3>2. บอร์ด ESP32 / RTC CR1220 / HIECUBE 5V</h3>
+          <ul>
+            <li><strong>อาการ:</strong> บอร์ดไม่ติด, รีสตาร์ทวนซ้ำ, เวลาตั้งรดน้ำเพี้ยนหลังไฟดับ หรือรีเลย์ HKE ไม่ดัง</li>
+            <li><strong>สาเหตุพบบ่อย:</strong> โมดูล HIECUBE HE05P15LR 5V 15W เสื่อม/แรงดันตก, ถ่าน Panasonic CR1220 3V หมด, ขั้วต่อหลวม</li>
+            <li><strong>แนวทางตรวจเช็ก:</strong> ตรวจไฟ LED สถานะบนบอร์ด, วัดแรงดันถ่าน CR1220 (ควร ≥ 2.8V), ทดสอบอ่าน Serial ผ่านพอร์ต USB CP2102</li>
+          </ul>
+        </article>
+        <article class="matrix-card">
+          <h3>3. Wi-Fi Smart Switch &amp; รีเลย์ MY2NJ / HH52P</h3>
+          <ul>
+            <li><strong>อาการ:</strong> สั่งผ่านแอปไม่ได้ ออฟไลน์บ่อย หรือรีเลย์มีเสียงแต็กแต่โหลดไม่ทำงาน</li>
+            <li><strong>สาเหตุพบบ่อย:</strong> สัญญาณ Wi-Fi 2.4GHz อ่อนในโรงเรือน, หน้าสัมผัสรีเลย์ MY2NJ/HH52P เป็นคราบเขม่า, Switching PSU จ่ายไฟไม่นิ่ง</li>
+            <li><strong>แนวทางตรวจเช็ก:</strong> ตรวจไฟสถานะ Wi-Fi, ตรวจความแน่นของฐานเสียบรีเลย์ 8 ขา, สังเกตสีหน้าสัมผัสผ่านฝาใสของรีเลย์</li>
+          </ul>
+        </article>
+        <article class="matrix-card">
+          <h3>4. ตู้ปั๊มน้ำหลัก &amp; Thermal Overload</h3>
+          <ul>
+            <li><strong>อาการ:</strong> ปั๊มน้ำไม่ทำงาน, เบรกเกอร์ทริป หรือ Thermal Overload ตัดวงจร</li>
+            <li><strong>สาเหตุพบบ่อย:</strong> ปั๊มเดินตัวเปล่า (Dry Run), ใบพัดติดขัด, กระแสมอเตอร์สูงเกินค่าที่ตั้งบน Overload, คอยล์ S-T12 เสื่อม</li>
+            <li><strong>แนวทางตรวจเช็ก:</strong> ตรวจสถานะทริปของ RMMADE DZ47-63 C32, CHANG BCH-110 10A และปุ่ม Reset บน Thermal Overload (ให้ช่างไฟฟ้าตรวจกระแสก่อนรีเซ็ต)</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="maint-grid">
+        <div class="diag-card">
+          <h3>แผนบำรุงรักษาเชิงป้องกัน (Preventive Maintenance)</h3>
+          <div class="pm-item">
+            <span class="pm-badge">รายเดือน</span>
+            <p>ทำความสะอาดฝุ่นภายนอกตู้ควบคุม ตรวจซีลยางกันน้ำ ตรวจไส้กรองน้ำก่อนเข้าวาล์ว BV2012-32 และทดสอบเปิด-ปิดทุกโซนผ่าน HandySense</p>
+          </div>
+          <div class="pm-item">
+            <span class="pm-badge">ทุก 6 เดือน</span>
+            <p>ตรวจความแน่นของขั้วต่อสายไฟ (ขณะตัดไฟหลัก), สังเกตคราบเขม่าบนรีเลย์ MY2NJ/HH52P และสอบเทียบค่าเซนเซอร์ความชื้นดิน/อุณหภูมิกับชุด GLOBE</p>
+          </div>
+          <div class="pm-item">
+            <span class="pm-badge">รายปี</span>
+            <p>ตรวจวัดหรือเปลี่ยนถ่านสำรอง RTC Panasonic CR1220 3V, ตรวจสภาพโมดูลจ่ายไฟ HIECUBE/Switching PSU และสำรองค่าตั้งระบบ NETPIE 2020</p>
+          </div>
+        </div>
+
+        <div class="diag-card">
+          <h3>เช็กลิสต์ 5 จุดก่อนดำเนินการซ่อมบำรุง (Pre-Repair Checklist)</h3>
+          <label class="diag-check-item"><input type="checkbox" /> 1. ตัดเบรกเกอร์หลัก (RMMADE DZ47-63 C32 และ CHANG BCH-110) ให้อยู่ในตำแหน่ง OFF และติดป้ายห้ามสับไฟ</label>
+          <label class="diag-check-item"><input type="checkbox" /> 2. ตรวจวัดแรงดันไฟฟ้าด้วยมัลติมิเตอร์หรือไขควงวัดไฟเพื่อยืนยันว่าไม่มีไฟ AC 220V ค้างในวงจร</label>
+          <label class="diag-check-item"><input type="checkbox" /> 3. ถ่ายภาพสภาพสายไฟและขั้วต่อเดิมเก็บไว้ทุกครั้งก่อนถอดสายหรือเปลี่ยนอุปกรณ์</label>
+          <label class="diag-check-item"><input type="checkbox" /> 4. ปิดวาล์วน้ำหลักและระบายแรงดันในท่อก่อนถอดตรวจเช็กบอลวาล์ว BV2012-32</label>
+          <label class="diag-check-item"><input type="checkbox" /> 5. สวมอุปกรณ์ป้องกันที่เหมาะสม ตรวจสอบว่ามือและพื้นบริเวณตู้แห้งสนิทก่อนจ่ายไฟทดสอบ</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HandySense Web App (NECTEC/NSTDA) Quick Guide -->
+    <section id="handysense-guide" class="diag-section">
+      <div class="diag-heading">
+        <span class="kicker">05 · HandySense Web App Quick Guide (NECTEC / NSTDA)</span>
+        <h2>คู่มือใช้งาน HandySense Web App และ NETPIE 2020</h2>
+        <p>แนวทางเชื่อมต่อและทดสอบบอร์ด HandySense เดิมของโรงเรียนเข้ากับแดชบอร์ดคลาวด์และการแจ้งเตือน</p>
+      </div>
+
+      <div class="hs-grid">
+        <article class="hs-card">
+          <span class="hs-step">STEP 01 · เข้าสู่ระบบ</span>
+          <h3>HandySense Dashboard &amp; NETPIE 2020</h3>
+          <p>เปิดเว็บแอปที่ <a href="https://dashboard.handysense.io" target="_blank" rel="noopener noreferrer">https://dashboard.handysense.io ↗</a> และเข้าสู่ระบบด้วยบัญชี <strong>NETPIE 2020</strong> ของโรงเรียนเพื่อดูข้อมูลโรงเรือนแบบเรียลไทม์</p>
+        </article>
+        <article class="hs-card">
+          <span class="hs-step">STEP 02 · การ์ดเซนเซอร์ 4 ค่า</span>
+          <h3>ติดตามสภาพแวดล้อมโรงเรือน</h3>
+          <ul>
+            <li>อุณหภูมิอากาศ (<strong>°C</strong>)</li>
+            <li>ความชื้นสัมพัทธ์อากาศ (<strong>%</strong>)</li>
+            <li>ความชื้นในดิน (<strong>%</strong>)</li>
+            <li>ความเข้มแสง (<strong>kLux</strong>)</li>
+          </ul>
+        </article>
+        <article class="hs-card">
+          <span class="hs-step">STEP 03 · สวิตช์ควบคุม 4 ช่อง</span>
+          <h3>3 โหมดการทำงานของระบบน้ำ</h3>
+          <ul>
+            <li><strong>Manual ON/OFF:</strong> สั่งเปิด-ปิดแต่ละโซนทันทีเพื่อทดสอบวาล์ว/ปั๊ม</li>
+            <li><strong>Timer:</strong> ตั้งเวลาเปิด-ปิดอัตโนมัติได้สูงสุด <strong>3 ช่วงเวลา</strong> ต่อวัน</li>
+            <li><strong>Auto (Min/Max):</strong> สั่งทำงานอัตโนมัติตามค่าเกณฑ์ต่ำสุด–สูงสุดของเซนเซอร์</li>
+          </ul>
+        </article>
+        <article class="hs-card">
+          <span class="hs-step">STEP 04 · ตั้งค่า USB &amp; แจ้งเตือน</span>
+          <h3>USB Serial (CP2102), Line Notify และสมุดบันทึก</h3>
+          <ul>
+            <li>เชื่อมต่อสาย USB เข้าบอร์ด ESP32 และติดตั้งไดรเวอร์ <code>CP2102 USB to UART Bridge Controller</code> เพื่อตั้งค่า Wi-Fi / Device Key</li>
+            <li>ตั้งค่าการแจ้งเตือนผ่าน <strong>Line Notify</strong> เมื่อค่าเซนเซอร์เกินเกณฑ์หรืออุปกรณ์ออฟไลน์</li>
+            <li>ใช้เมนู <strong>สมุดบันทึก (Logbook)</strong> จดบันทึกการเพาะปลูกและเปรียบเทียบกับข้อมูล GLOBE</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </section>
+</main>
+
+<dialog id="photo-lightbox" class="photo-lightbox" aria-labelledby="lightbox-title">
+  <button class="dialog-close" type="button" aria-label="ปิดภาพขยาย">×</button>
+  <img id="lightbox-image" src="" alt="" />
+  <div class="lightbox-caption">
+    <h3 id="lightbox-title"></h3>
+    <p id="lightbox-text"></p>
+  </div>
+</dialog>
+
+<script src="../assets/js/diagnostics.js" defer></script>
+    <footer class="site-footer" aria-label="ส่วนท้ายเว็บไซต์">
+      <div class="site-footer-inner">
+        <div class="site-footer-grid">
+          <!-- Column 1: Brand & Partnership -->
+          <div class="footer-col">
+            <a class="footer-brand-wrap" href="../index.html">
+              <img class="footer-logo-img" src="../assets/images/leqs-xaiot-logo.svg" alt="LEQs xAIoT — Local Environmental Quality Service" />
+            </a>
+            <p class="footer-desc">
+              ศูนย์การเรียนรู้และอบรมเชิงปฏิบัติการ <strong>GLOBE LEQs xAIoT</strong> ภายใต้โครงการอัจฉริยะเกษตรประณีตในโรงเรียน (Science Technology Innovation : STI)
+              ความร่วมมือระหว่าง <strong>คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี (LEQS)</strong> และ <strong>โรงเรียนอมก๋อยวิทยาคม จังหวัดเชียงใหม่</strong>
+            </p>
+            <div class="footer-partner-pills">
+              <span>LEQS RBRU</span>
+              <span>โรงเรียนอมก๋อยวิทยาคม</span>
+              <span>GLOBE xAIoT</span>
+            </div>
+          </div>
+
+          <!-- Column 2: เมนูหลัก & บทเรียน -->
+          <div class="footer-col">
+            <h3 class="footer-heading">เมนูหลักและบทเรียน</h3>
+            <ul class="footer-link-list">
+              <li><a href="../index.html">หน้าหลักโครงการ</a></li>
+              <li><a href="https://org02.rbru.ac.th/public/omkoi-xaiot2027/smartfarm/index.php" data-smartfarm-link="display" target="_blank" rel="noopener noreferrer">Omkoi-STI (Smart Farm สด) ↗</a></li>
+              <li><a href="../pages/materials.html">คลังเอกสารคู่มือ PDF</a></li>
+              <li><a href="../pages/assembly.html">คู่มือจัดฐานปฏิบัติการ 4 ฐาน</a></li>
+              <li><a href="../pages/coding.html">จำลองโค้ดและตรรกะ AIoT</a></li>
+              <li><a href="../pages/diagnostics.html">ตรวจระบบเดิม HandySense</a></li>
+              <li><a href="../pages/project.html">ใบงานออกแบบโครงงาน</a></li>
+              <li><a href="../pages/ai_assistant.html">ผู้ช่วยตอบคำถาม (FAQ)</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: ระบบประเมิน ติดต่อ & ผู้ดูแลระบบ -->
+          <div class="footer-col">
+            <h3 class="footer-heading">ระบบประเมินและข้อมูลติดต่อ</h3>
+            <ul class="footer-link-list">
+              <li><a href="../pages/participants.html">ประกาศรายชื่อ · ยืนยัน PIN · ลงทะเบียน</a></li>
+              <li><a href="../pages/pretest.html">แบบทดสอบก่อนเรียน (Pre-test)</a></li>
+              <li><a href="../pages/posttest.html">แบบทดสอบหลังเรียน (Post-test)</a></li>
+              <li><a href="../pages/evaluation.html">แบบประเมินความพึงพอใจ</a></li>
+              <li><a href="../pages/certificate.html">ดาวน์โหลดเกียรติบัตรออนไลน์</a></li>
+              <li><a href="../verify.html">ตรวจสอบเกียรติบัตร (QR Verify)</a></li>
+              <li><a href="../sys_report.html">📊 รายงานผลการดำเนินงาน</a></li>
+            </ul>
+            <div class="footer-contact-box">
+              <strong>โรงเรียนอมก๋อยวิทยาคม จังหวัดเชียงใหม่</strong>
+              <span>หมู่ 1 ต.อมก๋อย อ.อมก๋อย จ.เชียงใหม่ 50310</span>
+              <span>โทร. 0 5346 7061 · <a href="mailto:admin@omkoi.ac.th">admin@omkoi.ac.th</a> · <a href="https://omkoi.ac.th/" target="_blank" rel="noopener">omkoi.ac.th</a></span>
+            </div>
+            <div class="footer-admin-links">
+              <a href="../admin/login.html">🔐 ผู้ดูแลระบบอบรม (Admin)</a>
+              <a href="../pages/evaluation_admin.html">💗 จัดการคำถามแบบประเมิน</a>
+              <a href="https://org02.rbru.ac.th/public/omkoi-xaiot2027/smartfarm/admin.php" data-smartfarm-link="admin" target="_blank" rel="noopener noreferrer">⚙️ Smart Farm Admin</a>
+            </div>
+          </div>
+
+          <!-- Column 4: พิกัดศูนย์การเรียนรู้ (2 แห่ง) -->
+          <div class="footer-col">
+            <h3 class="footer-heading">พิกัดศูนย์การเรียนรู้</h3>
+            <div class="footer-map-tabs" role="tablist" aria-label="เลือกพิกัดแผนที่">
+              <button type="button" class="footer-map-tab is-active" data-footer-map="omkoi" aria-selected="true">ร.ร.อมก๋อยวิทยาคม</button>
+              <button type="button" class="footer-map-tab" data-footer-map="leqs" aria-selected="false">LEQS มรภ.รำไพพรรณี</button>
+            </div>
+            <p id="footer-map-label" class="footer-map-label">ห้องศูนย์นวัตกรรมและเทคโนโลยีเพื่อการศึกษา<br />โรงเรียนอมก๋อยวิทยาคม อ.อมก๋อย จ.เชียงใหม่</p>
+            <div class="footer-map-frame">
+              <iframe
+                id="footer-map-iframe"
+                title="แผนที่โรงเรียนอมก๋อยวิทยาคม อำเภออมก๋อย จังหวัดเชียงใหม่"
+                src="https://maps.google.com/maps?q=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%AD%E0%B8%A1%E0%B8%81%E0%B9%8B%E0%B8%AD%E0%B8%A2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%84%E0%B8%A1+%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B8%AD%E0%B8%A1%E0%B8%81%E0%B9%8B%E0%B8%AD%E0%B8%A2+%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="footer-map-links">
+              <a
+                class="footer-map-btn"
+                href="https://www.google.com/maps/search/?api=1&query=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%AD%E0%B8%A1%E0%B8%81%E0%B9%8B%E0%B8%AD%E0%B8%A2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%84%E0%B8%A1+%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88"
+                target="_blank"
+                rel="noopener noreferrer"
+              >📍 ร.ร.อมก๋อยวิทยาคม ↗</a>
+              <a
+                class="footer-map-btn"
+                href="https://www.google.com/maps/search/?api=1&query=%E0%B8%84%E0%B8%93%E0%B8%B0%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%84%E0%B9%82%E0%B8%99%E0%B9%82%E0%B8%A5%E0%B8%A2%E0%B8%B5+%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A5%E0%B8%B1%E0%B8%A2%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%A0%E0%B8%B1%E0%B8%8F%E0%B8%A3%E0%B8%B3%E0%B9%84%E0%B8%9E%E0%B8%9E%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%B5"
+                target="_blank"
+                rel="noopener noreferrer"
+              >📍 LEQS มรภ.รำไพพรรณี ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="site-footer-bottom">
+          <span>© พ.ศ. 2570 หน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS) คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี</span>
+          <span>ร่วมกับ โรงเรียนอมก๋อยวิทยาคม จังหวัดเชียงใหม่ · <a href="https://chewa.rbru.ac.th" target="_blank" rel="noopener">chewa.rbru.ac.th</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="station-dialog">
+      <button class="dialog-close" type="button" aria-label="ปิด">×</button>
+      <span id="dialog-number" class="dialog-number">01</span>
+      <h2 id="dialog-title">ชื่อฐาน</h2>
+      <p id="dialog-description"></p>
+      <ul id="dialog-list"></ul>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite">คัดลอกลิงก์แล้ว</div>
+    <script src="../assets/js/config.js" defer></script>
+    <script src="../assets/js/gh_diagnostics.js" defer></script>
+    <script src="../assets/js/site.js" defer></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // Dropdown click support (mobile + touch)
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            var parent = btn.closest('.nav-dropdown');
+            var isOpen = parent.classList.contains('is-open');
+            document.querySelectorAll('.nav-dropdown.is-open').forEach(function (el) {
+              el.classList.remove('is-open');
+              var t = el.querySelector('.nav-dropdown-trigger');
+              if (t) t.setAttribute('aria-expanded', 'false');
+            });
+            if (!isOpen) {
+              parent.classList.add('is-open');
+              btn.setAttribute('aria-expanded', 'true');
+            }
+          });
+        });
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest('.nav-dropdown')) {
+            document.querySelectorAll('.nav-dropdown.is-open').forEach(function (el) {
+              el.classList.remove('is-open');
+            });
+          }
+        });
+
+        // Footer dual-location map switcher (Omkoi School / LEQS RBRU)
+        var mapIframe = document.getElementById('footer-map-iframe');
+        var mapLabel = document.getElementById('footer-map-label');
+        var mapTabs = document.querySelectorAll('[data-footer-map]');
+        if (mapIframe && mapLabel && mapTabs.length) {
+          var mapLocations = {
+            omkoi: {
+              label: 'ห้องศูนย์นวัตกรรมและเทคโนโลยีเพื่อการศึกษา<br />โรงเรียนอมก๋อยวิทยาคม อ.อมก๋อย จ.เชียงใหม่',
+              title: 'แผนที่โรงเรียนอมก๋อยวิทยาคม อำเภออมก๋อย จังหวัดเชียงใหม่',
+              src: 'https://maps.google.com/maps?q=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%AD%E0%B8%A1%E0%B8%81%E0%B9%8B%E0%B8%AD%E0%B8%A2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%84%E0%B8%A1+%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B8%AD%E0%B8%A1%E0%B8%81%E0%B9%8B%E0%B8%AD%E0%B8%A2+%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88&t=&z=14&ie=UTF8&iwloc=&output=embed'
+            },
+            leqs: {
+              label: 'หน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS)<br />คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี จ.จันทบุรี',
+              title: 'แผนที่คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี',
+              src: 'https://maps.google.com/maps?q=%E0%B8%84%E0%B8%93%E0%B8%B0%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%84%E0%B9%82%E0%B8%99%E0%B9%82%E0%B8%A5%E0%B8%A2%E0%B8%B5+%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A5%E0%B8%B1%E0%B8%A2%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%A0%E0%B8%B1%E0%B8%8F%E0%B8%A3%E0%B8%B3%E0%B9%84%E0%B8%9E%E0%B8%9E%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%B5&t=&z=15&ie=UTF8&iwloc=&output=embed'
+            }
+          };
+          mapTabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+              var key = tab.getAttribute('data-footer-map');
+              var loc = mapLocations[key];
+              if (!loc) return;
+              mapTabs.forEach(function (t) {
+                var active = (t === tab);
+                t.classList.toggle('is-active', active);
+                t.setAttribute('aria-selected', active ? 'true' : 'false');
+              });
+              mapLabel.innerHTML = loc.label;
+              mapIframe.title = loc.title;
+              mapIframe.src = loc.src;
+            });
+          });
+        }
+
+        // Gallery lightbox
+        var lb = document.getElementById('gallery-lightbox');
+        if (lb) {
+          var lbImg = document.getElementById('lightbox-img');
+          var lbTitle = document.getElementById('lightbox-title');
+          var lbCap = document.getElementById('lightbox-caption');
+          var lbClose = document.getElementById('lightbox-close');
+          document.querySelectorAll('[data-lightbox-src]').forEach(function (card) {
+            card.addEventListener('click', function () {
+              lbImg.src = card.getAttribute('data-lightbox-src') || '';
+              lbImg.alt = card.getAttribute('data-lightbox-title') || '';
+              lbTitle.textContent = card.getAttribute('data-lightbox-title') || '';
+              lbCap.textContent = card.getAttribute('data-lightbox-caption') || '';
+              lb.showModal();
+            });
+          });
+          if (lbClose) lbClose.addEventListener('click', function () { lb.close(); });
+          lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+        }
+      });
+    </script>
+  </body>
+</html>

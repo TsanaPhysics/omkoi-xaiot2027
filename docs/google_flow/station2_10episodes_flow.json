@@ -1,0 +1,122 @@
+[
+  {
+    "station_id": 2,
+    "episode": 1,
+    "filename": "station2_ep01.mp4",
+    "title_th": "เปิดตัวฐานที่ 2: ดอยอมก๋อยกับภารกิจ GLOBE",
+    "speaker_name": "ผศ.ดร.ณมนรัก คำฉัตร",
+    "reference_image": "assets/images/speakers/ghibli_pixar_namonrak.jpg",
+    "narration_th": "สวัสดีค่ะน้องๆ อมก๋อยวิทยาคม ยินดีต้อนรับสู่ฐานที่สอง มาฝึกวัดสิ่งแวดล้อมตามมาตรฐานโครงการโกลบกันค่ะ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animation style matching the character appearance and outfit in the reference image, cinematic 16:9 widescreen. Misty early morning on the lush Omkoi mountain highlands in northern Thailand, golden sunrise rays piercing cool blue mountain fog over pine hills and a tidy school smart greenhouse in the background. The Thai female professor smiles warmly at the camera while holding a GLOBE field observation clipboard and a sleek handheld digital environmental sensor, a gentle morning breeze moving her hair and dew-kissed leaves. Smooth slow cinematic push-in camera movement with shallow depth of field. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Slow cinematic push-in, eye-level medium shot",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 2,
+    "episode": 2,
+    "filename": "station2_ep02.mp4",
+    "title_th": "3 หลักมาตรฐานการตรวจวัดสิ่งแวดล้อม GLOBE",
+    "speaker_name": "ผศ.ดร.จิรภัทร จันทมาลี",
+    "reference_image": "assets/images/speakers/ghibli_pixar_jirapat.jpg",
+    "narration_th": "หลักโกลบเน้นสามข้อ คือ วัดตรงเวลา วางเครื่องมือในจุดบังแดดระบายอากาศ และสอบเทียบให้แม่นยำค่ะ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animation style matching the character appearance and outfit in the reference image, cinematic 16:9 widescreen. Crisp morning sunlight on a green school weather lawn with a classic white slatted Stevenson screen weather shelter and ventilated sensor radiation shield beside the highland mountains. The Thai female professor stands beside the white Stevenson screen, gently opening its louvered door to inspect a reference thermometer and nodding with friendly confidence while gesturing clearly with one hand. Smooth lateral tracking shot moving right to reveal the weather station instruments and misty valley. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Smooth lateral tracking right, medium wide shot",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 2,
+    "episode": 3,
+    "filename": "station2_ep03.mp4",
+    "title_th": "ตั้งคำถามชวนคิด: ปริศนาราแป้งในโรงเรือนช่วงเช้า",
+    "speaker_name": "ผศ.ดร.ณมนรัก คำฉัตร",
+    "reference_image": "assets/images/speakers/ghibli_pixar_namonrak.jpg",
+    "narration_th": "เคยสงสัยไหมคะ ทำไมพืชในโรงเรือนบนดอยมักเกิดราแป้งตอนเช้า ทั้งที่เราไม่ได้รดน้ำมากเลย",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animation style matching the character appearance and outfit in the reference image, cinematic 16:9 widescreen. Inside a luminous highland school greenhouse at dawn, soft diffused morning mist drifting outside the translucent roof while tiny sparkling water droplets rest on lush green vegetable leaves. The Thai female professor leans gently toward a row of potted seedlings, examining a dew-covered leaf with a curious, thoughtful expression and a magnifying loupe in hand. Gentle orbital arc camera movement around the professor and shimmering wet foliage. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Gentle orbital arc, medium close-up",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 2,
+    "episode": 4,
+    "filename": "station2_ep04.mp4",
+    "title_th": "รู้จักค่าความดันไอบกพร่อง (VPD) และสมการเทเตนส์",
+    "speaker_name": "ผศ.ดร.จิรภัทร จันทมาลี",
+    "reference_image": "assets/images/speakers/ghibli_pixar_jirapat.jpg",
+    "narration_th": "คำตอบอยู่ที่ค่าความดันไอบกพร่อง หรือวีพีดี ที่รวมอุณหภูมิและความชื้นเพื่อบอกการคายน้ำของพืชค่ะ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animation style matching the character appearance and outfit in the reference image, cinematic 16:9 widescreen. Bright airy smart greenhouse bathed in soft sky-blue and warm morning sunlight, delicate translucent mist and glowing water vapor particles gently rising from healthy green plant leaves into the air. The Thai female professor holds a digital thermo-hygrometer near the plant canopy, gesturing smoothly upward with her other hand to illustrate moisture moving from leaf to air with an encouraging smile. Slow upward crane tilt transitioning from the leaves to the professor's smiling face. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Slow upward tilt-crane, medium shot",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 2,
+    "episode": 5,
+    "filename": "station2_ep05.mp4",
+    "title_th": "อ่านค่า VPD 4 โซน: รู้ทันเชื้อราและพืชเครียดน้ำ",
+    "speaker_name": "ผศ.ดร.ณมนรัก คำฉัตร",
+    "reference_image": "assets/images/speakers/ghibli_pixar_namonrak.jpg",
+    "narration_th": "ถ้าวีพีดีต่ำกว่าศูนย์จุดสี่จะชื้นจัดเสี่ยงเชื้อรา ควรเปิดพัดลม แต่ถ้าเกินหนึ่งจุดหกพืชจะขาดน้ำค่ะ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animation style matching the character appearance and outfit in the reference image, cinematic 16:9 widescreen. Inside the Omkoi smart greenhouse with bright golden-blue daylight streaming through clear panels; overhead ventilation fans begin spinning gently in the background as cool mist clears from the lush green crop rows. The Thai female professor stands beside a mounted greenhouse environmental sensor node, glancing up at the spinning exhaust fan and giving an approving, cheerful nod toward the healthy plants. Smooth dolly-left glide showcasing the sensor node, thriving seedlings, and ventilation airflow. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Smooth dolly-left glide, medium wide shot",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 2,
+    "episode": 6,
+    "filename": "station2_ep06.mp4",
+    "title_th": "ลุยภาคสนาม 3 จุดรอบโรงเรียน: กลางแจ้ง ใต้ร่มไม้ และโรงเรือน",
+    "speaker_name": "ผศ.ดร.จิรภัทร จันทมาลี",
+    "reference_image": "assets/images/speakers/ghibli_pixar_jirapat.jpg",
+    "narration_th": "ได้เวลาลงมือค้นคว้าจริง วัดข้อมูลสามจุด คือ กลางแจ้ง ใต้ร่มไม้ และในโรงเรือน อย่างละสามซ้ำค่ะ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animation style matching the character appearance and outfit in the reference image, cinematic 16:9 widescreen. Scenic sunlit highland school campus in Omkoi showing a sunlit open grass meadow, a cool dappled shade area under tall green trees, and a modern greenhouse nearby against mountain ridges. The Thai female professor walks cheerfully along a stone garden path carrying a portable GLOBE field kit case and tripod sensor stand, pointing warmly toward the tree shade and greenhouse learning zones. Smooth steadicam follow shot moving gracefully beside her. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Smooth steadicam follow shot, wide-to-medium",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 2,
+    "episode": 7,
+    "filename": "station2_ep07.mp4",
+    "title_th": "เทคนิคการวัดอุณหภูมิ ความชื้น และความเข้มแสงอย่างถูกวิธี",
+    "speaker_name": "ผศ.ดร.ณมนรัก คำฉัตร",
+    "reference_image": "assets/images/speakers/ghibli_pixar_namonrak.jpg",
+    "narration_th": "ถือเซนเซอร์ห่างตัวและพ้นความร้อนสะท้อน รอให้ค่าคงที่ก่อนบันทึก เพื่อลดความคลาดเคลื่อนนะคะ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animation style matching the character appearance and outfit in the reference image, cinematic 16:9 widescreen. Under dappled morning sunlight beneath lush highland trees beside the school field, soft sunbeams filtering through moving green foliage. The Thai female professor carefully extends a handheld digital lux meter and thermo-hygrometer probe at arm's length away from her body, holding it steady while patiently observing the probe sensor head with focused professionalism and a gentle smile. Slow smooth push-in focusing on her steady posture and the gleaming handheld sensor. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Slow smooth push-in, medium close-up",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 2,
+    "episode": 8,
+    "filename": "station2_ep08.mp4",
+    "title_th": "ตรวจคุณภาพข้อมูลเซนเซอร์ด้วยค่า Bias และ %RSD",
+    "speaker_name": "ผศ.ดร.จิรภัทร จันทมาลี",
+    "reference_image": "assets/images/speakers/ghibli_pixar_jirapat.jpg",
+    "narration_th": "วัดเสร็จแล้วต้องเช็กความแม่นและความเที่ยง ค่าไบแอสและอาร์เอสดีต้องน้อยกว่าห้าเปอร์เซ็นต์ค่ะ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animation style matching the character appearance and outfit in the reference image, cinematic 16:9 widescreen. Clean wooden outdoor field table beside the Omkoi greenhouse bathed in soft warm late-morning light, arranged neatly with three calibrated soil and air sensor probes beside a laboratory reference meter and a clean glass water beaker. The Thai female professor sits attentively at the field table, comparing a handheld sensor probe side-by-side with the reference instrument and jotting careful checkmarks on a paper notebook with a satisfied smile. Gentle slow pan from the aligned calibration sensors up to her focused expression. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Gentle slow pan and tilt-up, medium shot",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 2,
+    "episode": 9,
+    "filename": "station2_ep09.mp4",
+    "title_th": "แลกเปลี่ยนผล 3 พื้นที่ เชื่อมโยงสู่ฐานข้อมูล GLOBE โลก",
+    "speaker_name": "ผศ.ดร.ณมนรัก คำฉัตร",
+    "reference_image": "assets/images/speakers/ghibli_pixar_namonrak.jpg",
+    "narration_th": "นำค่าจากสามพื้นที่มาเปรียบเทียบกับเพื่อนๆ แล้วเชื่อมโยงสู่ฐานข้อมูลสิ่งแวดล้อมโกลบระดับโลกกันค่ะ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animation style matching the character appearance and outfit in the reference image, cinematic 16:9 widescreen. Bright sunlit outdoor pavilion overlooking the panoramic green mountains of Omkoi under a clear sky with soft drifting white clouds. The Thai female professor holds a sleek tablet showing colorful abstract blue-and-green terrain contours without letters, smiling warmly and gesturing inclusively as if leading an interactive student group discussion beside a miniature terrestrial globe on the wooden table. Smooth gentle arc dolly around the pavilion revealing the vast highland horizon. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Smooth gentle arc dolly, medium wide shot",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 2,
+    "episode": 10,
+    "filename": "station2_ep10.mp4",
+    "title_th": "สรุปฐานที่ 2 พร้อมก้าวสู่ฐานที่ 3 ระบบควบคุมโรงเรือน",
+    "speaker_name": "ผศ.ดร.จิรภัทร จันทมาลี",
+    "reference_image": "assets/images/speakers/ghibli_pixar_jirapat.jpg",
+    "narration_th": "ข้อมูลที่แม่นยำจากมือน้องๆ คือหัวใจของเกษตรอัจฉริยะ พร้อมแล้วไปลุยฐานที่สามกันต่อเลยค่ะ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animation style matching the character appearance and outfit in the reference image, cinematic 16:9 widescreen. Golden afternoon sunlight across the Omkoi highland school campus with a vibrant blue sky, fluffy cumulus clouds, rolling emerald mountains, the white GLOBE weather shelter, and the glistening smart greenhouse ahead. The Thai female professor looks up briefly at the bright highland sky, then turns to the camera with an inspiring, joyful smile and gestures warmly with an open hand toward the smart greenhouse entrance. Smooth cinematic dolly-out camera movement revealing the entire highland learning station in warm golden light. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Smooth cinematic dolly-out, medium-to-wide establishing shot",
+    "duration_sec": 8
+  }
+]

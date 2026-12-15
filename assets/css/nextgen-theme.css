@@ -718,12 +718,84 @@ body {
 .metric-strip article:nth-child(4) strong { color: #c084fc; }
 
 /* Luminous Glassmorphism Station Cards */
+.station-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
 .station-card {
-  background: rgba(255, 255, 255, 0.78);
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(22, 53, 43, 0.11);
   box-shadow: 0 12px 30px rgba(7, 20, 28, 0.05);
+}
+
+.station-card .station-icon {
+  width: 60px;
+  height: 60px;
+  margin: 14px 0 16px;
+}
+
+.station-card .station-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.station-card p {
+  min-height: 0;
+  margin-bottom: 14px;
+}
+
+.station-video-wrap {
+  position: relative;
+  z-index: 2;
+  margin: auto 0 14px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #071921;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 12px 26px rgba(7, 20, 28, 0.14);
+}
+
+.station-video-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e2e8f0;
+  background: linear-gradient(90deg, #0b222a 0%, #112d3b 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.station-green .station-video-label span:first-child { color: #34d399; }
+.station-blue .station-video-label span:first-child { color: #38bdf8; }
+.station-orange .station-video-label span:first-child { color: #fbbf24; }
+.station-purple .station-video-label span:first-child { color: #c084fc; }
+
+.station-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #071921;
+}
+
+.station-card .station-link {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+@media (max-width: 820px) {
+  .station-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .station-green { border-top: 4px solid #10b981; }

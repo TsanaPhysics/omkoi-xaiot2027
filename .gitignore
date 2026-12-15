@@ -32,3 +32,8 @@ manual-latex/*.toc
 manual-latex/*.lof
 manual-latex/*.lot
 manual-latex/*.out
+
+# Raw Google Flow clips & local preview drafts (only commit web-optimized Master videos)
+assets/videos/flow_clips/*.mp4
+assets/videos/station*_preview.*
+assets/images/speakers/sq_scene_*.png

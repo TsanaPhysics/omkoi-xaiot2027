@@ -1,0 +1,111 @@
+{
+  "station_id": 4,
+  "title": "ฐานที่ 4: GLOBE xAIoT จากข้อมูลเซนเซอร์สู่แดชบอร์ดและ AI",
+  "subtitle": "LEQS · RBRU × โรงเรียนอมก๋อยวิทยาคม",
+  "theme_color": "#8b5cf6",
+  "accent_color": "#a78bfa",
+  "speakers": [
+    {
+      "id": "s1",
+      "name": "ผศ.ดร.ชีวะ ทัศนา",
+      "role": "วิทยากร GLOBE xAIoT & AI",
+      "image": "assets/images/speakers/ghibli_pixar_chewa.jpg",
+      "gender": "male"
+    },
+    {
+      "id": "s2",
+      "name": "ผศ.ดร.จิรภัทร จันทมาลี",
+      "role": "วิทยากรวิเคราะห์ข้อมูล & AI",
+      "image": "assets/images/speakers/ghibli_pixar_jirapat.jpg",
+      "gender": "female"
+    }
+  ],
+  "flow_slots": {
+    "intro": "assets/videos/flow_clips/station4_intro.mp4",
+    "outro": "assets/videos/flow_clips/station4_outro.mp4"
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "flow_or_speakers",
+      "flow_slot": "intro",
+      "speaker_id": "s1",
+      "heading": "ยินดีต้อนรับสู่ฐานที่ 4: GLOBE xAIoT",
+      "bullets": [
+        "เปลี่ยนตัวเลขเซนเซอร์สู่แดชบอร์ดและ AI",
+        "ห้องเรียนเกษตรอัจฉริยะ โรงเรียนอมก๋อยวิทยาคม"
+      ],
+      "narration": "สวัสดีครับน้อง ๆ โรงเรียนอมก๋อยวิทยาคม ยินดีต้อนรับสู่ฐานที่ 4 เราจะเปลี่ยนตัวเลขจากเซนเซอร์ในโรงเรือน ให้กลายเป็นแดชบอร์ดและผู้ช่วย AI กันครับ",
+      "target_sec": 10
+    },
+    {
+      "id": "pipeline",
+      "type": "infographic",
+      "flow_slot": null,
+      "speaker_id": "s2",
+      "heading": "5 ขั้นตอนเส้นทางข้อมูล GLOBE xAIoT",
+      "bullets": [
+        "1. เซนเซอร์วัด Temp · RH · Soil · Light",
+        "2. บอร์ด ESP32 ส่ง JSON + API Key ผ่าน Wi-Fi",
+        "3. จัดเก็บฐานข้อมูล MySQL ผ่าน Smart Farm API"
+      ],
+      "narration": "สวัสดีค่ะ เส้นทางข้อมูลเริ่มจากเซนเซอร์วัดอุณหภูมิ ความชื้น และแสง จากนั้นบอร์ด ESP32 จะส่งข้อมูลแบบ JSON พร้อมรหัสยืนยันตัวตนขึ้นฐานข้อมูลแบบเรียลไทม์ค่ะ",
+      "target_sec": 10
+    },
+    {
+      "id": "dashboard_ai",
+      "type": "infographic",
+      "flow_slot": null,
+      "speaker_id": "s1",
+      "heading": "แดชบอร์ดเรียลไทม์ & AI วิเคราะห์แนวโน้ม",
+      "bullets": [
+        "แสดงค่า KPI ค่า VPD และกราฟแนวโน้มสด",
+        "AI พยากรณ์ความเสี่ยงโรคพืชและแจ้งเตือน",
+        "สนับสนุนการตัดสินใจที่อธิบายเหตุผลได้ (xAIoT)"
+      ],
+      "narration": "เมื่อข้อมูลขึ้นแดชบอร์ดแล้ว เราจะเห็นกราฟแนวโน้มและค่า VPD ทันที โดยมี AI ช่วยวิเคราะห์ความเสี่ยงโรคพืชและเสนอคำแนะนำที่อธิบายเหตุผลได้ครับ",
+      "target_sec": 10
+    },
+    {
+      "id": "hitl_safety",
+      "type": "highlight",
+      "flow_slot": null,
+      "speaker_id": "s2",
+      "heading": "หลักความปลอดภัย Human-in-the-Loop",
+      "bullets": [
+        "ระวัง Garbage In, Garbage Out เมื่อเซนเซอร์หลุดหรือเพี้ยน",
+        "AI มองไม่เห็นท่อน้ำแตก ปั๊มแห้ง หรือคนหน้างาน",
+        "ใช้ Safety Guard คู่กับการยืนยันจากมนุษย์เสมอ"
+      ],
+      "narration": "แต่จำไว้นะคะ เราไม่ปล่อยให้ AI เปิดปั๊มน้ำเองลำพัง เพราะถ้าสายเซนเซอร์หลุดอาจสั่งรดน้ำท่วมได้ ต้องมีระบบป้องกันและให้มนุษย์ตรวจสอบเสมอค่ะ",
+      "target_sec": 10
+    },
+    {
+      "id": "project_5p1c",
+      "type": "infographic",
+      "flow_slot": null,
+      "speaker_id": "s1",
+      "heading": "ออกแบบโครงงานกลุ่ม PC 5P 1C + 5B",
+      "bullets": [
+        "P1-P2: ระบุปัญหาโรงเรือนและเลือกตัวแปรเซนเซอร์",
+        "P3-P4: วางผังควบคุม Hysteresis และทดสอบกับ AI",
+        "P5: นำเสนอ 3 นาที เพื่อขยายผลจริงในโรงเรียน"
+      ],
+      "narration": "ท้ายฐาน น้อง ๆ จะได้จับกลุ่มออกแบบโครงงานสมาร์ทฟาร์มตามกรอบ 5P 1C ตั้งแต่ตั้งโจทย์ วางผังควบคุม ทดสอบบนแดชบอร์ด จนถึงนำเสนอแนวคิดจริงครับ",
+      "target_sec": 10
+    },
+    {
+      "id": "outro",
+      "type": "flow_or_speakers",
+      "flow_slot": "outro",
+      "speaker_id": "s2",
+      "heading": "พร้อมสร้างนวัตกรรมเกษตรอัจฉริยะไปด้วยกัน!",
+      "bullets": [
+        "ผสานวิทยาศาสตร์ข้อมูลกับ AI อย่างรับผิดชอบ",
+        "พบกันที่ฐานที่ 4 GLOBE xAIoT"
+      ],
+      "narration": "มาเรียนรู้การใช้ข้อมูลและ AI อย่างชาญฉลาดและปลอดภัย เพื่อพัฒนาแปลงเกษตรของโรงเรียนอมก๋อยวิทยาคมไปด้วยกันนะคะ แล้วพบกันที่ฐานที่ 4 ค่ะ",
+      "target_sec": 10
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "station_id": 3,
+    "episode": 1,
+    "filename": "station3_ep01.mp4",
+    "title_th": "เปิดตัวฐานที่ 3: โรงเรือนอัจฉริยะอมก๋อย",
+    "speaker_name": "ผศ.อรรถกร คำฉัตร",
+    "reference_image": "assets/images/speakers/ghibli_pixar_attakorn.jpg",
+    "narration_th": "สวัสดีครับน้อง ๆ ยินดีต้อนรับสู่ฐานที่ 3 การควบคุมสภาพแวดล้อมและระบบน้ำอัตโนมัติในโรงเรือนครับ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animated style, cinematic 16:9 widescreen, warm morning sunlight filtering into the Omkoi highland smart greenhouse surrounded by misty mountain ridges. Starting from the reference character, the friendly Thai male lecturer smiles warmly and gestures openly toward lush raised lettuce beds as fine overhead misting sprinklers begin to shimmer in golden-orange light. Smooth slow camera dolly-in with shallow depth of field and natural expressive hand movement. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Slow cinematic dolly-in (medium wide to medium shot)",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 3,
+    "episode": 2,
+    "filename": "station3_ep02.mp4",
+    "title_th": "เปรียบเทียบระบบรดน้ำ 3 โหมด: Manual, Timer และ Auto",
+    "speaker_name": "ผศ.ดร.ณมนรัก คำฉัตร",
+    "reference_image": "assets/images/speakers/ghibli_pixar_namonrak.jpg",
+    "narration_th": "ในฐานนี้เราจะเปรียบเทียบการรดน้ำ 3 โหมด ทั้งสั่งเอง ตั้งเวลา และอัตโนมัติตามเซนเซอร์ค่ะ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animated style, cinematic 16:9 widescreen, bright soft daylight inside the Omkoi highland smart greenhouse. Starting from the reference character, the friendly Thai female lecturer stands beside a clean irrigation demo workbench displaying a manual toggle switch, a mechanical timer dial, and a soil moisture probe inserted in a potted seedling, gesturing smoothly from left to right as each device catches warm amber rim light. Smooth horizontal tracking pan across the workbench with crisp focus. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Smooth left-to-right tracking pan",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 3,
+    "episode": 3,
+    "filename": "station3_ep03.mp4",
+    "title_th": "ทำไมเกณฑ์จุดเดียวทำให้ปั๊มตัดต่อถี่ (Chattering)",
+    "speaker_name": "ผศ.อรรถกร คำฉัตร",
+    "reference_image": "assets/images/speakers/ghibli_pixar_attakorn.jpg",
+    "narration_th": "ถ้าตั้งเกณฑ์เปิดปิดจุดเดียว สัญญาณแกว่งจะทำให้ปั๊มน้ำตัดต่อถี่จนมอเตอร์ร้อนและเสียหายได้ครับ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animated style, cinematic 16:9 widescreen, slightly dramatic warm amber and cool shadow lighting inside the Omkoi highland smart greenhouse pump bay. Starting from the reference character, the Thai male lecturer leans thoughtfully toward an industrial water pump and electrical contactor relay box whose amber indicator light blinks rapidly on and off, shaking his head gently in caution while pointing at the vibrating pump housing. Smooth slight push-in camera move focusing from his expressive face to the blinking relay. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Gentle push-in with rack focus to pump relay",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 3,
+    "episode": 4,
+    "filename": "station3_ep04.mp4",
+    "title_th": "หลักการควบคุมแบบฮิสเทอรีซิส (Hysteresis Deadband)",
+    "speaker_name": "ผศ.ดร.ณมนรัก คำฉัตร",
+    "reference_image": "assets/images/speakers/ghibli_pixar_namonrak.jpg",
+    "narration_th": "วิธีแก้คือฮิสเทอรีซิสค่ะ เปิดปั๊มเมื่อความชื้นต่ำกว่า 40 เปอร์เซ็นต์ และปิดเมื่อถึง 70 เปอร์เซ็นต์",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animated style, cinematic 16:9 widescreen, clean luminous daylight inside the Omkoi highland smart greenhouse. Starting from the reference character, the smiling Thai female lecturer demonstrates a steady range with both hands spaced calmly apart beside a thriving planter bed with a glowing emerald-and-orange soil moisture sensor probe, while a gentle steady mist settles over the soil before calmly stopping. Smooth gentle arc orbit around the lecturer and planter with soft bokeh background. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Smooth gentle arc orbit (medium shot)",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 3,
+    "episode": 5,
+    "filename": "station3_ep05.mp4",
+    "title_th": "รู้จักวาล์วบอลมอเตอร์ไฟฟ้า BV2012-32",
+    "speaker_name": "ผศ.อรรถกร คำฉัตร",
+    "reference_image": "assets/images/speakers/ghibli_pixar_attakorn.jpg",
+    "narration_th": "นี่คือวาล์วไฟฟ้า BV2012-32 ใช้แบ่งโซนรดน้ำ โดยใช้เวลาหมุนเปิดปิดสนิทราว 5 ถึง 8 วินาทีครับ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animated style, cinematic 16:9 widescreen, warm crisp studio-natural light inside the Omkoi highland smart greenhouse pipe manifold area. Starting from the reference character, the Thai male lecturer kneels beside a neatly plumbed blue-and-orange PVC irrigation manifold and points proudly to a compact brass-and-blue motorized electric ball valve as its actuator indicator slowly rotates from closed to open position. Smooth slow crane-down into a detailed close-up of the motorized valve and pipes. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Slow crane-down to hero close-up of motorized valve",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 3,
+    "episode": 6,
+    "filename": "station3_ep06.mp4",
+    "title_th": "ลำดับปลอดภัยเปิดวาล์วก่อนปั๊ม (Valve-Before-Pump)",
+    "speaker_name": "ผศ.ดร.ณมนรัก คำฉัตร",
+    "reference_image": "assets/images/speakers/ghibli_pixar_namonrak.jpg",
+    "narration_th": "เพื่อป้องกันแรงดันน้ำตีกลับ ต้องเปิดวาล์วไฟฟ้าก่อน 8 วินาที แล้วจึงเปิดปั๊ม และปิดปั๊มก่อนวาล์วค่ะ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animated style, cinematic 16:9 widescreen, warm afternoon sunlight inside the Omkoi highland smart greenhouse. Starting from the reference character, the Thai female lecturer counts one then two smoothly on her fingers beside a transparent demonstration pipe section: first the motorized ball valve opens cleanly, then smooth pressurized water glides steadily through the clear pipe without turbulence or shock. Smooth lateral tracking shot following the water flow from valve to irrigation line. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Smooth lateral tracking shot along water pipe",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 3,
+    "episode": 7,
+    "filename": "station3_ep07.mp4",
+    "title_th": "คำนวณปริมาณน้ำหยดและเวลาปลอดภัย Max Runtime",
+    "speaker_name": "ผศ.อรรถกร คำฉัตร",
+    "reference_image": "assets/images/speakers/ghibli_pixar_attakorn.jpg",
+    "narration_th": "แปลงสลัด 80 ต้น ใช้เวลารดน้ำหยด 6 นาที รวม 16 ลิตร ช่วยประหยัดน้ำและป้องกันรากเน่าครับ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animated style, cinematic 16:9 widescreen, sunlit Omkoi highland smart greenhouse with long tidy rows of fresh green lettuce seedlings. Starting from the reference character, the Thai male lecturer crouches gently beside a drip-irrigation line, observing crystal-clear water droplets dripping rhythmically from precision emitters onto dark moist soil at the base of vibrant green leaves. Smooth low-angle gliding dolly shot moving down the lettuce row with glistening sunlit water drops. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Low-angle gliding dolly along drip-irrigation row",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 3,
+    "episode": 8,
+    "filename": "station3_ep08.mp4",
+    "title_th": "ฝึกปฏิบัติขั้น Drills: จำลองตรรกะบนหน้าเว็บ",
+    "speaker_name": "ผศ.ดร.ณมนรัก คำฉัตร",
+    "reference_image": "assets/images/speakers/ghibli_pixar_namonrak.jpg",
+    "narration_th": "ขั้น Drills น้อง ๆ จะได้ฝึกเลื่อนค่าความชื้นจำลองบนหน้าเว็บ เพื่อสังเกตการเปลี่ยนสถานะในช่วง Deadband ค่ะ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animated style, cinematic 16:9 widescreen, bright airy learning table inside the Omkoi highland smart greenhouse. Starting from the reference character, the Thai female lecturer holds a sleek modern tablet displaying colorful abstract glowing green and orange slider bars (no readable letters), nodding warmly as she glides her finger across a virtual control slider while lush greenhouse plants frame the sunlit glass background. Smooth over-the-shoulder gently orbiting camera movement. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Gentle orbiting medium close-up over tablet",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 3,
+    "episode": 9,
+    "filename": "station3_ep09.mp4",
+    "title_th": "ลงมือจริงขั้น Action: ตั้งกฎบนตู้ HandySense",
+    "speaker_name": "ผศ.อรรถกร คำฉัตร",
+    "reference_image": "assets/images/speakers/ghibli_pixar_attakorn.jpg",
+    "narration_th": "จากนั้นลงมือขั้น Action ตั้งกฎ Auto และ Timer บนตู้ควบคุม HandySense จริง พร้อมตรวจเช็กระบบน้ำครับ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animated style, cinematic 16:9 widescreen, crisp golden-daylight inside the Omkoi highland smart greenhouse. Starting from the reference character, the Thai male lecturer stands confidently beside an open wall-mounted weatherproof smart farm control cabinet with neatly wired ESP32 HandySense board and glowing green status LEDs; he taps a clean control button and turns with a satisfied smile as sprinklers softly activate across the greenhouse aisle behind him. Smooth pull-back revealing both the control box and active irrigation. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Smooth pull-back from control cabinet to greenhouse aisle",
+    "duration_sec": 8
+  },
+  {
+    "station_id": 3,
+    "episode": 10,
+    "filename": "station3_ep10.mp4",
+    "title_th": "สรุปฐานที่ 3: โรงเรือนประหยัดน้ำและปลอดภัย",
+    "speaker_name": "ผศ.ดร.ณมนรัก คำฉัตร",
+    "reference_image": "assets/images/speakers/ghibli_pixar_namonrak.jpg",
+    "narration_th": "มาสนุกกับการออกแบบโรงเรือนประหยัดน้ำและปลอดภัย แล้วพบกับพวกเราสองคนที่ฐานที่ 3 นะคะ",
+    "flow_prompt_en": "3D Pixar-Ghibli hybrid animated style, cinematic 16:9 widescreen, warm golden-hour sunset rays streaming across the Omkoi highland smart greenhouse with scenic misty northern mountains visible outside the glass. Starting from the reference character, the Thai female lecturer holds a sleek tablet, looks up with a radiant encouraging smile, and waves warmly beside rows of thriving freshly watered seedlings glistening with fine dew droplets. Smooth cinematic crane pull-back bathing the entire smart greenhouse in warm amber light. No on-screen text, no subtitles, no spoken dialogue, gentle natural ambient sound only.",
+    "camera": "Smooth cinematic crane pull-back (golden hour finale)",
+    "duration_sec": 8
+  }
+]

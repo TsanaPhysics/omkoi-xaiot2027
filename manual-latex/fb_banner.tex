@@ -1,0 +1,110 @@
+\documentclass{article}
+\usepackage[paperwidth=192mm, paperheight=108mm, margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{thai}
+\setotherlanguage{english}
+\setmainfont{Sarabun}[
+    UprightFont = * Regular,
+    BoldFont = * Bold,
+    ItalicFont = * Italic,
+    BoldItalicFont = * Bold Italic
+]
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 1pt minus 0.5pt
+
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{fadings, shadows, positioning, calc}
+
+\definecolor{fbDeep}{HTML}{071A14}
+\definecolor{fbTeal}{HTML}{10B981}
+\definecolor{fbCyan}{HTML}{38BDF8}
+\definecolor{fbGold}{HTML}{F59E0B}
+\definecolor{fbWarm}{HTML}{FDE68A}
+
+\pagestyle{empty}
+
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay]
+  % 1. Full-bleed 16:9 3D Pixar-Ghibli Artwork
+  \begin{scope}
+    \clip (current page.south west) rectangle (current page.north east);
+    \node[anchor=center, inner sep=0pt] at (current page.center) {%
+      \includegraphics[width=\paperwidth, height=\paperheight]{figures/fb_banner_art.jpg}%
+    };
+  \end{scope}
+
+  % 2. Smooth Left-to-Right Emerald-Slate Gradient Scrim (stops cleanly before leftmost speaker at x=7.1cm)
+  \fill[fbDeep!98!black, opacity=0.94, path fading=east]
+    (current page.south west) rectangle ([xshift=10.2cm]current page.north west);
+  \fill[fbDeep!96!black, opacity=0.78, path fading=east]
+    (current page.south west) rectangle ([xshift=8.2cm]current page.north west);
+
+  % Subtle bottom fade under 4 speakers
+  \fill[fbDeep!96!black, opacity=0.84, path fading=north]
+    ([xshift=6.8cm]current page.south west) rectangle ([yshift=1.9cm]current page.south east);
+
+  % 3. Top Luminous Accent Bar
+  \fill[left color=fbTeal, right color=fbGold]
+    (current page.north west) rectangle ([yshift=-0.14cm]current page.north east);
+
+  % 4. Top Project Pill Badge (2-line compact pill fitting inside x=0.65..7.05cm)
+  \node[anchor=north west, xshift=0.65cm, yshift=-0.55cm, align=left,
+        fill=fbTeal!32!fbDeep, draw=fbGold!90, line width=0.85pt,
+        rounded corners=8pt, inner xsep=8pt, inner ysep=4pt,
+        text=fbWarm, font=\bfseries\fontsize{7.4}{10}\selectfont]
+    at (current page.north west)
+    {โครงการอัจฉริยะเกษตรประณีตในโรงเรียน\\Science Technology Innovation (STI)};
+
+  % 5. Main Headline (Dual-Layer Drop Shadow)
+  \node[anchor=north west, xshift=0.68cm, yshift=-1.82cm, align=left,
+        text=black!90, font=\bfseries\fontsize{20.5}{24}\selectfont]
+    at (current page.north west)
+    {GLOBE LEQs xAIoT};
+  \node[anchor=north west, xshift=0.65cm, yshift=-1.78cm, align=left,
+        text=white, font=\bfseries\fontsize{20.5}{24}\selectfont]
+    at (current page.north west)
+    {GLOBE LEQs xAIoT};
+
+  % Accent Cyan/Gold Underline
+  \fill[left color=fbCyan, right color=fbGold, rounded corners=1pt]
+    ([xshift=0.65cm, yshift=-2.78cm]current page.north west)
+    rectangle ([xshift=6.55cm, yshift=-2.87cm]current page.north west);
+
+  % 6. Official Workshop Thai Title (clean natural Thai wrap, 4 balanced lines)
+  \node[anchor=north west, xshift=0.65cm, yshift=-3.10cm, align=left, text width=6.75cm,
+        text=white!96, font=\bfseries\fontsize{8.6}{12.8}\selectfont]
+    at (current page.north west)
+    {อบรมเชิงปฏิบัติการการประยุกต์ใช้อินเทอร์เน็ตของสรรพสิ่งและปัญญาประดิษฐ์ (AIoT) ในสมาร์ทฟาร์ม เชื่อมโยงการตรวจวัดสิ่งแวดล้อมภายใต้การเปลี่ยนแปลงสภาพภูมิอากาศ};
+
+  % 7. Event Date & Venue Glass Card (clean gap below subtitle)
+  \node[anchor=north west, xshift=0.65cm, yshift=-5.88cm, align=left, text width=6.35cm,
+        fill=fbDeep!85!white, fill opacity=0.78, text opacity=1,
+        draw=fbTeal!75, line width=0.8pt, rounded corners=8pt,
+        inner xsep=8pt, inner ysep=6pt,
+        text=white, font=\fontsize{8.3}{12.2}\selectfont]
+    at (current page.north west)
+    {\textcolor{fbWarm}{\textbf{วันอาทิตย์ที่ ๓๑ มกราคม พ.ศ. ๒๕๗๐}}\\[-1pt]
+     ณ ห้องศูนย์นวัตกรรมและเทคโนโลยีเพื่อการศึกษา\\
+     \textbf{โรงเรียนอมก๋อยวิทยาคม อ.อมก๋อย จ.เชียงใหม่}};
+
+  % 8. Organizer Footer on Bottom Left (clean 2 lines)
+  \node[anchor=south west, xshift=0.65cm, yshift=0.42cm, align=left, text width=6.75cm,
+        text=white!90, font=\fontsize{7.3}{10.8}\selectfont]
+    at (current page.south west)
+    {\textcolor{fbTeal!75!white}{\textbf{หน่วยบริการวิเคราะห์คุณภาพสิ่งแวดล้อมเพื่อท้องถิ่น (LEQS)}}\\
+     คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยราชภัฏรำไพพรรณี};
+
+  % 9. 4 Speakers Nameplate Strip under the 4 Speakers (Bottom Right)
+  \node[anchor=south east, xshift=-0.45cm, yshift=0.35cm, align=center,
+        fill=fbDeep!92!black, fill opacity=0.80, text opacity=1,
+        draw=fbGold!80, line width=0.7pt, rounded corners=7pt,
+        inner xsep=9pt, inner ysep=4.5pt,
+        text=white, font=\bfseries\fontsize{7.6}{11}\selectfont]
+    at (current page.south east)
+    {\textcolor{fbWarm}{คณะวิทยากร LEQS มรภ.รำไพพรรณี}\\
+     ผศ.อรรถกร คำฉัตร \ • \ ผศ.ดร.ชีวะ ทัศนา \ • \ ผศ.ดร.ณมนรัก คำฉัตร \ • \ ผศ.ดร.จิรภัทร จันทมาลี};
+\end{tikzpicture}
+\end{document}

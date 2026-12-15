@@ -1,0 +1,6 @@
+{
+  "project_id": "omkoi-xaiot2027",
+  "mode": "auto",
+  "gas_webapp_url": "",
+  "note": "Paste your deployed Google Apps Script Web App URL (ending with /exec) into gas_webapp_url to enable live Google Sheets cloud database on GitHub Pages."
+}

@@ -17,3 +17,18 @@ manual/latex/*.fdb_latexmk
 manual/latex/*.synctex.gz
 smartfarm/uploads/snapshots/*
 !smartfarm/uploads/snapshots/.gitkeep
+
+# GitHub Pages build output & local temp files
+dist/
+.DS_Store
+*.sqlite*
+.env
+manual-latex/*.aux
+manual-latex/*.log
+manual-latex/*.idx
+manual-latex/*.ind
+manual-latex/*.ilg
+manual-latex/*.toc
+manual-latex/*.lof
+manual-latex/*.lot
+manual-latex/*.out
